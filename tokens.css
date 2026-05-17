@@ -1,0 +1,113 @@
+/* ============================================================
+   PoliMi × Marangoni — Design System Tokens
+   "Atelier × Studio"
+   ============================================================ */
+
+:root {
+  /* ---------- Color: Paper & Ink ---------- */
+  --paper: #F4F0E8;          /* bone / unbleached paper */
+  --paper-2: #EAE3D5;        /* warmer cream — section blocks */
+  --paper-3: #FBF8F2;        /* near-white — surfaces */
+  --ink: #131110;            /* deep ink, not pure black */
+  --ink-2: #2A2624;          /* secondary ink */
+  --ink-mute: #6B6258;       /* muted captions / meta */
+  --rule: #1311101A;         /* 10% ink — hairlines */
+  --rule-strong: #13111033;
+
+  /* ---------- Color: Accents ---------- */
+  --rosso: #8C2A1F;          /* deep Italian red — primary accent */
+  --rosso-ink: #5B1812;      /* darker rosso for hover/depth */
+  --acciaio: #4A5560;        /* steel — engineering nod */
+  --ottone: #B08A4A;         /* brass — secondary warmth */
+
+  /* ---------- Type families ---------- */
+  --font-display: "DM Serif Display", "Cormorant Garamond", "Times New Roman", Times, serif;
+  --font-body: "Neue Haas Grotesk Text", "Inter", "Helvetica Neue", Arial, sans-serif;
+  --font-mono: "JetBrains Mono", "IBM Plex Mono", ui-monospace, Menlo, monospace;
+
+  /* ---------- Type scale (1920×1080 deck base) ---------- */
+  --t-display-xl: 168px;     /* hero / cover */
+  --t-display-l: 120px;
+  --t-display-m: 88px;
+  --t-display-s: 64px;
+  --t-title: 44px;
+  --t-subtitle: 32px;
+  --t-body-l: 26px;
+  --t-body: 22px;
+  --t-caption: 16px;
+  --t-meta: 13px;            /* mono labels, page numbers */
+
+  /* ---------- Line heights ---------- */
+  --lh-tight: 0.92;
+  --lh-display: 1.02;
+  --lh-title: 1.12;
+  --lh-body: 1.45;
+  --lh-loose: 1.6;
+
+  /* ---------- Tracking ---------- */
+  --tr-display: -0.02em;
+  --tr-tight: -0.01em;
+  --tr-normal: 0;
+  --tr-label: 0.18em;        /* all-caps labels */
+  --tr-mono: 0.04em;
+
+  /* ---------- Spacing (8pt grid) ---------- */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+  --s-11: 160px;
+
+  /* ---------- Layout ---------- */
+  --slide-w: 1920px;
+  --slide-h: 1080px;
+  --margin-x: 96px;          /* slide outer margin */
+  --margin-y: 72px;
+  --col-count: 12;
+  --col-gap: 24px;
+
+  /* ---------- Borders / radii ---------- */
+  --hairline: 1px;
+  --hairline-strong: 2px;
+  --r-none: 0;
+  --r-xs: 2px;
+  --r-s: 4px;                /* used sparingly */
+  /* Note: this system uses sharp corners by default — radii reserved for chips/inputs */
+
+  /* ---------- Shadow (used very sparingly) ---------- */
+  --shadow-paper: 0 1px 0 var(--rule), 0 24px 60px -30px #13111022;
+}
+
+/* ---------- Base ---------- */
+html, body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-body);
+  font-size: var(--t-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* ---------- Type primitives ---------- */
+.t-display-xl { font-family: var(--font-display); font-weight: 400; font-size: var(--t-display-xl); line-height: var(--lh-tight); letter-spacing: var(--tr-display); }
+.t-display-l  { font-family: var(--font-display); font-weight: 400; font-size: var(--t-display-l);  line-height: var(--lh-display); letter-spacing: var(--tr-display); }
+.t-display-m  { font-family: var(--font-display); font-weight: 400; font-size: var(--t-display-m);  line-height: var(--lh-display); letter-spacing: var(--tr-display); }
+.t-display-s  { font-family: var(--font-display); font-weight: 400; font-size: var(--t-display-s);  line-height: var(--lh-display); letter-spacing: var(--tr-tight); }
+.t-title      { font-family: var(--font-body);    font-weight: 500; font-size: var(--t-title);      line-height: var(--lh-title); letter-spacing: var(--tr-tight); }
+.t-subtitle   { font-family: var(--font-body);    font-weight: 400; font-size: var(--t-subtitle);   line-height: var(--lh-title); }
+.t-body-l     { font-family: var(--font-body);    font-weight: 400; font-size: var(--t-body-l);     line-height: var(--lh-body); }
+.t-body       { font-family: var(--font-body);    font-weight: 400; font-size: var(--t-body);       line-height: var(--lh-body); }
+.t-caption    { font-family: var(--font-display); font-weight: 400; font-style: italic; font-size: var(--t-caption); line-height: var(--lh-body); color: var(--ink-mute); }
+.t-meta       { font-family: var(--font-mono);    font-weight: 400; font-size: var(--t-meta); line-height: 1.4; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); }
+.t-label      { font-family: var(--font-body);    font-weight: 500; font-size: var(--t-meta); line-height: 1.2; letter-spacing: var(--tr-label); text-transform: uppercase; }
+
+/* ---------- Hairline rule ---------- */
+hr.rule { border: 0; border-top: var(--hairline) solid var(--ink); opacity: 1; margin: 0; }
+hr.rule-mute { border: 0; border-top: var(--hairline) solid var(--rule-strong); margin: 0; }

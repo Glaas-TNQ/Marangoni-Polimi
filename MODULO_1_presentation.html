@@ -1,0 +1,2153 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Modulo 1 — Digital Mindset · PoliMi × Marangoni</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  /* ============================================================
+     Reveal.js shell + design system overrides
+     ============================================================ */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--ink); height: 100%; }
+
+  /* Neutralize reveal.js defaults so design tokens win */
+  .reveal { font-family: var(--font-body); font-size: 22px; font-weight: 400; color: var(--ink); }
+  .reveal-viewport { background: var(--ink); }
+  .reveal .slides { text-align: left; }
+  /* Override only padding + inheritance — leave reveal's position/display/dims alone */
+  .reveal .slides > section, .reveal .slides > section > section {
+    padding: var(--margin-y) var(--margin-x);
+    line-height: inherit;
+    font-weight: inherit;
+  }
+  /* Bump specificity to (0,0,2,1) so flex layout wins on equal terms with reveal's own rule */
+  .reveal section.slide {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+    font-family: inherit; font-weight: 400; line-height: 0.95; letter-spacing: -0.02em;
+    text-transform: none; text-shadow: none; margin: 0; color: inherit;
+  }
+  .reveal p { margin: 0; line-height: 1.45; }
+  .reveal ul, .reveal ol, .reveal dl { display: block; padding: 0; margin: 0; list-style: none; }
+  .reveal li { padding: 0; margin: 0; }
+  .reveal blockquote {
+    font-style: normal; box-shadow: none; padding: 0; margin: 0;
+    background: transparent; quotes: none; width: auto; display: block;
+  }
+  .reveal q { quotes: none; }
+  .reveal table { border-collapse: collapse; margin: 0; }
+  .reveal table th, .reveal table td { border: 0; }
+  .reveal section img, .reveal section svg { box-shadow: none; border: none; background: transparent; max-width: none; max-height: none; }
+  .reveal a { color: inherit; text-decoration: none; }
+  .reveal code { font-family: var(--font-mono); }
+  .reveal em { font-style: italic; }
+  .reveal strong { font-weight: 500; }
+
+  .slide {
+    width: 100%;
+    height: 100%;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding: var(--margin-y) var(--margin-x);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ---------- Chrome on every slide ---------- */
+  .slide .chrome-top {
+    position: absolute;
+    top: 32px; left: 96px; right: 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .slide .chrome-top .crest {
+    font-family: var(--font-display);
+    font-size: 16px;
+    color: var(--ink);
+    text-transform: none;
+    letter-spacing: -0.01em;
+  }
+  .slide .chrome-top .crest .x {
+    font-style: italic;
+    color: var(--rosso);
+    padding: 0 4px;
+  }
+  .slide .chrome-bot {
+    position: absolute;
+    bottom: 32px; left: 96px; right: 96px;
+    display: flex;
+    justify-content: space-between;
+    align-items: end;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-top: 16px;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  /* dark + rosso variants */
+  .slide.dark { background: var(--ink); color: var(--paper); }
+  .slide.dark .chrome-top, .slide.dark .chrome-bot { color: #ffffff99; }
+  .slide.dark .chrome-bot { border-top-color: #ffffff22; }
+  .slide.dark .chrome-top .crest { color: var(--paper); }
+  .slide.dark .chrome-top .crest .x { color: #E8C9A1; }
+
+  .slide.rosso { background: var(--rosso); color: var(--paper); }
+  .slide.rosso .chrome-top, .slide.rosso .chrome-bot { color: #ffffffaa; }
+  .slide.rosso .chrome-bot { border-top-color: #ffffff33; }
+  .slide.rosso .chrome-top .crest { color: var(--paper); }
+  .slide.rosso .chrome-top .crest .x { color: var(--paper); font-style: italic; }
+
+  .slide.cream { background: var(--paper-2); }
+  .slide.paper3 { background: var(--paper-3); }
+
+  /* ---------- Headline blocks ---------- */
+  .eyebrow {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .slide.dark .eyebrow { color: #ffffffaa; }
+  .slide.rosso .eyebrow { color: #ffffffcc; }
+
+  h1.display { font-family: var(--font-display); font-weight: 400; line-height: 0.92; letter-spacing: -0.025em; margin: 0; }
+  h2.display { font-family: var(--font-display); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; margin: 0; }
+  h3.display { font-family: var(--font-display); font-weight: 400; line-height: 1.0; letter-spacing: -0.015em; margin: 0; }
+  .it-rosso { font-style: italic; color: var(--rosso); }
+  .slide.dark .it-rosso { color: #E8C9A1; }
+  .slide.rosso .it-rosso { color: var(--paper); font-style: italic; }
+
+  /* Page body container — gives consistent vertical rhythm */
+  .body-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 24px;
+    padding-bottom: 24px;
+    min-height: 0;
+  }
+
+  /* ============================================================
+     SLIDE-SPECIFIC LAYOUTS
+     ============================================================ */
+
+  /* ---- Cover ---- */
+  .cover-grid {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 96px;
+    align-items: end;
+    height: 100%;
+  }
+  .cover-grid .lead h1 {
+    font-size: 220px;
+    line-height: 0.86;
+  }
+  .cover-grid .lead h1 .x {
+    font-style: italic;
+    color: #E8C9A1;
+    padding: 0 12px;
+  }
+  .cover-grid .meta {
+    border-top: var(--hairline) solid #ffffff33;
+    padding-top: 24px;
+    margin-bottom: 64px;
+  }
+  .cover-grid .meta .sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.35;
+    margin: 0 0 32px;
+    color: #ffffffd5;
+  }
+  .cover-grid dl {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 24px;
+    margin: 0;
+  }
+  .cover-grid dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: #ffffff80; margin-bottom: 6px; }
+  .cover-grid dd { margin: 0; font-family: var(--font-body); font-size: 18px; }
+
+  /* ---- Objective bullets ---- */
+  .obj-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    gap: 96px;
+    align-items: start;
+  }
+  .obj-grid h2 { font-size: 112px; }
+  .obj-list { list-style: none; padding: 0; margin: 16px 0 0; }
+  .obj-list li {
+    display: grid;
+    grid-template-columns: 64px 1fr;
+    gap: 24px;
+    padding: 24px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .obj-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .obj-list .n { font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono); color: var(--ink-mute); }
+  .obj-list .t { font-family: var(--font-body); font-size: 26px; line-height: 1.35; }
+
+  /* ---- Question / interactive ---- */
+  .q-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 64px;
+    align-items: center;
+    text-align: left;
+    height: 100%;
+  }
+  .q-grid h2 {
+    font-size: 160px;
+    line-height: 0.9;
+    max-width: 1500px;
+  }
+  .q-options {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .q-card {
+    border: var(--hairline) solid var(--ink);
+    background: var(--paper-3);
+    padding: 32px;
+    aspect-ratio: 5/3;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .q-card .qn {
+    font-family: var(--font-display);
+    font-size: 96px;
+    line-height: 0.9;
+    color: var(--ink);
+  }
+  .q-card .ql {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .q-card.rosso { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+  .q-card.rosso .qn { color: var(--paper); }
+  .q-card.rosso .ql { color: #ffffffcc; }
+
+  /* ---- Hero stat slide (47s, 2h21m, etc) ---- */
+  .stat-hero {
+    display: grid;
+    grid-template-columns: 1.4fr 1fr;
+    gap: 96px;
+    align-items: end;
+    height: 100%;
+  }
+  .stat-hero .num {
+    font-family: var(--font-display);
+    font-size: 520px;
+    line-height: 0.82;
+    letter-spacing: -0.04em;
+  }
+  .stat-hero .num .unit {
+    font-size: 120px;
+    color: var(--rosso);
+    font-style: italic;
+    padding-left: 12px;
+  }
+  .stat-hero .side {
+    padding-bottom: 48px;
+  }
+  .stat-hero .side .lab {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 40px;
+    line-height: 1.2;
+    margin: 0 0 32px;
+    color: var(--ink-2);
+    max-width: 600px;
+  }
+  .stat-hero .side ul { list-style: none; padding: 0; margin: 0; }
+  .stat-hero .side ul li {
+    display: grid;
+    grid-template-columns: 80px 1fr;
+    gap: 16px;
+    padding: 14px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    font-family: var(--font-body);
+    font-size: 20px;
+    align-items: baseline;
+  }
+  .stat-hero .side ul li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .stat-hero .side ul li .yr {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: var(--tr-mono);
+    color: var(--ink-mute);
+  }
+
+  .source {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 32px;
+  }
+  .slide.dark .source, .slide.rosso .source { color: #ffffff99; }
+
+  /* ---- Two column body w/ side data ---- */
+  .two-col {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 96px;
+    align-items: start;
+  }
+  .two-col h2 { font-size: 96px; line-height: 0.95; }
+  .two-col .lede {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 28px;
+    line-height: 1.35;
+    color: var(--ink-2);
+    margin: 32px 0 0;
+    max-width: 700px;
+  }
+  .data-list { list-style: none; padding: 0; margin: 0; }
+  .data-list li {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 32px;
+    padding: 20px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .data-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .data-list .big {
+    font-family: var(--font-display);
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    min-width: 220px;
+  }
+  .data-list .big .it { font-style: italic; color: var(--rosso); }
+  .data-list .lab {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.4;
+    color: var(--ink-2);
+  }
+  .slide.dark .data-list .big { color: var(--paper); }
+  .slide.dark .data-list .lab { color: #ffffffcc; }
+  .slide.dark .data-list li { border-top-color: #ffffff22; }
+  .slide.dark .data-list li:last-child { border-bottom-color: #ffffff22; }
+
+  /* ---- Section divider ---- */
+  .section-div {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .section-div .top-line {
+    font-family: var(--font-mono);
+    font-size: 14px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: #ffffffcc;
+  }
+  .section-div .num-huge {
+    font-family: var(--font-display);
+    font-size: 48px;
+    color: #ffffffcc;
+    margin-bottom: 32px;
+  }
+  .section-div h2 {
+    font-size: 220px;
+    line-height: 0.88;
+    letter-spacing: -0.025em;
+    max-width: 1500px;
+  }
+  .section-div h2 .it { font-style: italic; }
+  .section-div .sub {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 32px;
+    line-height: 1.35;
+    margin: 32px 0 0;
+    max-width: 900px;
+    color: #ffffffe0;
+  }
+
+  /* ---- Map / world bubble visual ---- */
+  .world {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 64px;
+    align-items: center;
+  }
+  .world .bub-wrap {
+    position: relative;
+    aspect-ratio: 16/10;
+    border: var(--hairline) solid var(--ink);
+    background: var(--paper-3);
+    padding: 32px;
+  }
+  .bub-wrap::before {
+    content: "";
+    position: absolute;
+    inset: 16px;
+    border: var(--hairline) dashed var(--rule-strong);
+  }
+  .bub {
+    position: absolute;
+    border-radius: 50%;
+    background: var(--rosso);
+    opacity: 0.9;
+    color: var(--paper);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-align: center;
+    line-height: 1.2;
+  }
+  .bub .v {
+    font-family: var(--font-display);
+    font-size: 22px;
+    letter-spacing: -0.01em;
+  }
+  .bub-wrap .ax {
+    position: absolute;
+    bottom: 16px;
+    left: 32px;
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ---- Three-platform table (networking/discovery/entertainment) ---- */
+  .tri-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 48px;
+  }
+  .tri-card {
+    border: var(--hairline) solid var(--ink);
+    background: var(--paper-3);
+    padding: 40px 32px;
+    aspect-ratio: 3/4;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .tri-card.dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tri-card.rosso-c { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+  .tri-card .num-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    opacity: 0.7;
+  }
+  .tri-card h3 {
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 0.95;
+    margin: 16px 0;
+    letter-spacing: -0.015em;
+  }
+  .tri-card .desc {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.45;
+    opacity: 0.9;
+    margin: 0 0 24px;
+  }
+  .tri-card .ex {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    padding-top: 16px;
+    border-top: var(--hairline) solid currentColor;
+    opacity: 0.7;
+  }
+
+  /* ---- Big number table ---- */
+  .platform-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+  .platform-cell {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 32px;
+    background: var(--paper-3);
+    border: var(--hairline) solid var(--ink);
+  }
+  .platform-cell .name {
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 1;
+  }
+  .platform-cell .stat-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+  }
+  .platform-cell .v {
+    font-family: var(--font-display);
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.015em;
+  }
+  .platform-cell .l {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+
+  /* ---- Quote slide ---- */
+  .pull-quote-slide {
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: start;
+  }
+  .pull-quote-slide blockquote {
+    font-family: var(--font-display);
+    font-style: italic;
+    font-size: 96px;
+    line-height: 1.1;
+    letter-spacing: -0.015em;
+    margin: 0;
+    max-width: 1500px;
+    quotes: none;
+  }
+  .pull-quote-slide blockquote::before { content: "" "" ""; padding-right: 8px; color: var(--rosso); }
+  .pull-quote-slide .attr {
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-top: 48px;
+    border-top: var(--hairline) solid var(--ink);
+    padding-top: 16px;
+    width: 600px;
+  }
+
+  /* ---- Brand case grid (RedNote slide 15) ---- */
+  .brand-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .brand-card {
+    border: var(--hairline) solid var(--ink);
+    background: var(--paper-3);
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  .brand-card .b-name {
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 1;
+    margin: 0 0 8px;
+  }
+  .brand-card .b-tag {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 32px;
+  }
+  .brand-card .b-action {
+    font-family: var(--font-body);
+    font-size: 17px;
+    line-height: 1.45;
+    color: var(--ink-2);
+    margin: 0 0 auto;
+  }
+  .brand-card .b-result {
+    font-family: var(--font-display);
+    font-size: 56px;
+    line-height: 1;
+    letter-spacing: -0.015em;
+    color: var(--rosso);
+    margin-top: 32px;
+  }
+  .brand-card .b-result .small {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    display: block;
+    margin-top: 8px;
+  }
+
+  /* ---- Bar chart (TikTok Shop GMV) ---- */
+  .barchart {
+    display: grid;
+    grid-template-columns: 80px 1fr 80px 1fr;
+    gap: 48px;
+    height: 100%;
+    align-items: end;
+  }
+  .barchart-vis {
+    grid-column: span 4;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 32px;
+    align-items: end;
+    height: 480px;
+    border-bottom: var(--hairline-strong) solid var(--ink);
+    padding-bottom: 0;
+  }
+  .bc-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+  }
+  .bc-bar .barv {
+    width: 100%;
+    background: var(--ink);
+    position: relative;
+  }
+  .bc-bar.rosso-b .barv { background: var(--rosso); }
+  .bc-bar .barv::before {
+    content: attr(data-v);
+    position: absolute;
+    top: -52px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 1;
+    color: var(--ink);
+  }
+  .bc-bar .barv::after {
+    content: attr(data-yr);
+    position: absolute;
+    bottom: -36px;
+    left: 0;
+    right: 0;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tr-mono);
+    color: var(--ink-mute);
+  }
+
+  /* ---- Comparison table (slide 9 etc) ---- */
+  .cmp {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    margin-top: 32px;
+    border: var(--hairline) solid var(--ink);
+  }
+  .cmp .col {
+    padding: 32px;
+    border-right: var(--hairline) solid var(--ink);
+  }
+  .cmp .col:last-child { border-right: 0; }
+  .cmp .h {
+    font-family: var(--font-mono);
+    font-size: 12px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-bottom: 16px;
+    margin-bottom: 16px;
+    border-bottom: var(--hairline) solid var(--ink);
+  }
+  .cmp h3 {
+    font-family: var(--font-display);
+    font-size: 56px;
+    line-height: 0.95;
+    margin: 0 0 24px;
+    letter-spacing: -0.015em;
+  }
+  .cmp ul { list-style: none; padding: 0; margin: 0; }
+  .cmp ul li {
+    font-family: var(--font-body);
+    font-size: 18px;
+    line-height: 1.4;
+    padding: 12px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .cmp ul li:first-child { border-top: 0; }
+  .cmp .col.rosso-c { background: var(--rosso); color: var(--paper); border-color: var(--ink); }
+  .cmp .col.rosso-c .h { color: #ffffffcc; border-bottom-color: #ffffff44; }
+  .cmp .col.rosso-c ul li { border-top-color: #ffffff33; }
+
+  /* ---- Big content matrix (slide 16) ---- */
+  .matrix {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 32px;
+    margin-top: 32px;
+  }
+  .matrix-cell {
+    border: var(--hairline) solid var(--ink);
+    padding: 32px;
+    background: var(--paper-3);
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .matrix-cell h3 {
+    font-family: var(--font-display);
+    font-size: 44px;
+    line-height: 1;
+    margin: 0;
+    letter-spacing: -0.01em;
+  }
+  .matrix-cell .role {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--rosso);
+  }
+  .matrix-cell ul { list-style: none; padding: 0; margin: 0; }
+  .matrix-cell ul li {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.45;
+    padding: 10px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    color: var(--ink-2);
+  }
+  .matrix-cell ul li:first-child { border-top: 0; }
+
+  /* ---- Funnel diagram ---- */
+  .funnel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 80px;
+    align-items: center;
+    margin-top: 32px;
+  }
+  .funnel-vis {
+    border: var(--hairline) solid var(--ink);
+    background: var(--paper-3);
+    padding: 24px;
+    height: 320px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .funnel-old {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+  .funnel-stage {
+    text-align: center;
+    border: var(--hairline) solid var(--ink);
+    padding: 14px 24px;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    background: var(--paper);
+  }
+  .funnel-stage.s1 { width: 90%; }
+  .funnel-stage.s2 { width: 70%; }
+  .funnel-stage.s3 { width: 50%; }
+  .funnel-stage.s4 { width: 30%; background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+
+  .messy {
+    position: relative;
+    height: 100%;
+    width: 100%;
+    border: var(--hairline) dashed var(--rule-strong);
+    padding: 16px;
+  }
+  .messy .node {
+    position: absolute;
+    width: 84px; height: 84px;
+    border-radius: 50%;
+    border: var(--hairline) solid var(--ink);
+    background: var(--paper);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    text-align: center;
+    line-height: 1.1;
+    color: var(--ink-mute);
+  }
+  .messy .node.rosso-n { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+
+  /* ---- Trends 3 col (slide 24) ---- */
+  .trend-table {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+    margin-top: 32px;
+  }
+  .trend-cell {
+    background: var(--paper-3);
+    border: var(--hairline) solid var(--ink);
+    padding: 32px;
+    display: flex;
+    flex-direction: column;
+    aspect-ratio: 4/5;
+  }
+  .trend-cell .t-num {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    margin-bottom: 24px;
+  }
+  .trend-cell h3 {
+    font-family: var(--font-display);
+    font-size: 48px;
+    line-height: 1;
+    margin: 0 0 24px;
+    letter-spacing: -0.01em;
+  }
+  .trend-cell .body {
+    font-family: var(--font-body);
+    font-size: 16px;
+    line-height: 1.5;
+    color: var(--ink-2);
+    flex: 1;
+  }
+  .trend-cell .footnote {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-top: 16px;
+    border-top: var(--hairline) solid var(--rule-strong);
+    margin-top: auto;
+  }
+
+  /* ---- Benchmark table (slide 26) ---- */
+  .bench {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 32px;
+    font-family: var(--font-body);
+  }
+  .bench th, .bench td {
+    text-align: left;
+    padding: 20px 16px;
+    border-bottom: var(--hairline) solid var(--rule-strong);
+  }
+  .bench th {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    color: var(--ink-mute);
+    border-bottom: var(--hairline) solid var(--ink);
+    padding-bottom: 12px;
+  }
+  .bench td.s {
+    font-family: var(--font-display);
+    font-size: 28px;
+    line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .bench tr.us td { background: var(--paper-2); border-left: 4px solid var(--rosso); }
+  .bench tr.us td:first-child { font-weight: 500; }
+  .bench .pct-bar {
+    display: inline-block;
+    height: 6px;
+    background: var(--ink);
+    vertical-align: middle;
+    margin-right: 12px;
+  }
+  .bench tr.us .pct-bar { background: var(--rosso); }
+
+  /* ---- Closing slide list ---- */
+  .closing-list {
+    list-style: none;
+    padding: 0;
+    margin: 32px 0 0;
+    counter-reset: ci;
+  }
+  .closing-list li {
+    counter-increment: ci;
+    display: grid;
+    grid-template-columns: 96px 1fr;
+    gap: 32px;
+    padding: 28px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .closing-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .closing-list li::before {
+    content: counter(ci, decimal-leading-zero);
+    font-family: var(--font-display);
+    font-size: 64px;
+    line-height: 0.9;
+    color: var(--rosso);
+    font-style: italic;
+  }
+  .closing-list .t {
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 1.15;
+    letter-spacing: -0.01em;
+  }
+  .slide.dark .closing-list li { border-top-color: #ffffff22; }
+  .slide.dark .closing-list li:last-child { border-bottom-color: #ffffff22; }
+  .slide.dark .closing-list li::before { color: #E8C9A1; }
+
+  /* ---- Image placeholder utility ---- */
+  .img-ph {
+    background:
+      repeating-linear-gradient(
+        135deg,
+        var(--paper-2) 0 12px,
+        var(--paper-3) 12px 24px
+      );
+    border: var(--hairline) solid var(--ink);
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .img-ph::before {
+    content: "";
+    position: absolute;
+    inset: 12px;
+    border: var(--hairline) dashed var(--rule-strong);
+  }
+  .img-ph .lab {
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: var(--tr-mono);
+    text-transform: uppercase;
+    background: var(--paper);
+    padding: 4px 10px;
+    color: var(--ink-mute);
+    position: relative;
+    z-index: 1;
+  }
+
+  /* ---- Trust bars (slide 22) ---- */
+  .trust-bars { margin-top: 32px; }
+  .trust-row {
+    display: grid;
+    grid-template-columns: 320px 1fr 80px;
+    gap: 32px;
+    align-items: center;
+    padding: 18px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .trust-row:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .trust-row .lab {
+    font-family: var(--font-body);
+    font-size: 22px;
+    line-height: 1.2;
+  }
+  .trust-row .bar {
+    height: 24px;
+    background: var(--paper-3);
+    border: var(--hairline) solid var(--rule-strong);
+    position: relative;
+  }
+  .trust-row .bar > span {
+    position: absolute;
+    inset: 0 auto 0 0;
+    background: var(--ink);
+  }
+  .trust-row.r .bar > span { background: var(--rosso); }
+  .trust-row .v {
+    font-family: var(--font-display);
+    font-size: 36px;
+    line-height: 1;
+    text-align: right;
+  }
+
+  /* ---- Hero divider (50%/50% caption + visual) ---- */
+  .hero-with-quote {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    gap: 96px;
+    align-items: end;
+    height: 100%;
+  }
+
+  /* ---- Reveal.js controls + slide number, design-system styled ---- */
+  .reveal .controls { color: var(--ink); }
+  .reveal .controls button { opacity: 0.55; }
+  .reveal .controls button:hover { opacity: 1; }
+  .reveal .progress { color: var(--rosso); height: 3px; background: rgba(0,0,0,0.06); }
+  .reveal .slide-number {
+    background: var(--ink); color: var(--paper);
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    padding: 8px 14px; border-radius: 0; right: 24px; bottom: 24px;
+  }
+  .reveal .slide-number a { color: var(--paper); }
+  /* Backdrop slides default to ink — slides paint their own backgrounds */
+  .reveal .backgrounds .slide-background-content { background: var(--ink); }
+
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ SLIDE 1 — COVER ============================================================ -->
+<section class="slide dark" id="s1">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Modulo 1 / 4 · Atelier × Studio</div>
+  </div>
+  <div class="cover-grid">
+    <div class="lead">
+      <div class="eyebrow" style="margin-bottom:32px;">§ 01 — Connessioni Digitali</div>
+      <h1 class="display">Digital<br/>Mindset<span class="x">.</span></h1>
+    </div>
+    <div class="meta">
+      <p class="sub">Come la trasformazione digitale ha ridefinito comunicazione e consumi — con focus fashion ed education.</p>
+      <dl>
+        <div><dt>Programma</dt><dd>Connessioni Digitali</dd></div>
+        <div><dt>Durata</dt><dd>2h · 100 min + 20 Q&amp;A</dd></div>
+        <div><dt>Audience</dt><dd>Istituto Marangoni</dd></div>
+        <div><dt>Edition</dt><dd>2026 / 2027</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Edition · April 2026</div>
+    <div>N° 001 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 2 — OBIETTIVI ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 00 · Intro</div>
+  </div>
+  <div class="body-wrap">
+    <div class="obj-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Obiettivi della sessione</div>
+        <h2 class="display">Cosa<br/>portate <span class="it-rosso">a casa</span><br/>in 2 ore.</h2>
+      </div>
+      <ol class="obj-list">
+        <li><span class="n">01</span><span class="t">Capire perché l'<em>attenzione</em> è la valuta più scarsa del 2026.</span></li>
+        <li><span class="n">02</span><span class="t">Distinguere social <em>networking</em>, <em>discovery</em> ed <em>entertainment platform</em>.</span></li>
+        <li><span class="n">03</span><span class="t">Leggere la platform economy: chi guadagna, come, a spese di chi.</span></li>
+        <li><span class="n">04</span><span class="t">Riconoscere i comportamenti Gen Z su fashion e luxury.</span></li>
+        <li><span class="n">05</span><span class="t">Applicare tutto questo al posizionamento di una scuola di moda.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Modulo 1 · Digital Mindset</div>
+    <div>N° 002 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 3 — DOMANDA ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Interactive · alzata di mano</div>
+  </div>
+  <div class="body-wrap">
+    <div class="q-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">Punto di partenza — una domanda</div>
+        <h2 class="display">Quanto dura<br/>la vostra <span class="it-rosso">attenzione</span><br/>su uno schermo?</h2>
+      </div>
+      <div class="q-options">
+        <div class="q-card"><div class="ql">Opzione · A</div><div class="qn">&lt; 1<span style="font-size:48px; color:var(--ink-mute);">min</span></div><div class="ql">meno di un minuto</div></div>
+        <div class="q-card"><div class="ql">Opzione · B</div><div class="qn">1 – 3<span style="font-size:48px; color:var(--ink-mute);">min</span></div><div class="ql">tra uno e tre minuti</div></div>
+        <div class="q-card rosso"><div class="ql">Opzione · C</div><div class="qn">&gt; 3<span style="font-size:48px; color:#ffffffcc;">min</span></div><div class="ql">oltre tre minuti</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Slide interattiva · 2 min</div>
+    <div>N° 003 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 4 — 47 SECONDI ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Frammentazione dell'attenzione</div>
+  </div>
+  <div class="body-wrap">
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">Il crollo dell'attention span</div>
+        <div class="num">47<span class="unit">sec.</span></div>
+      </div>
+      <div class="side">
+        <p class="lab">Tempo medio di attenzione su un singolo schermo, 2024.</p>
+        <ul>
+          <li><span class="yr">2004</span><span>150 secondi</span></li>
+          <li><span class="yr">2012</span><span>75 secondi</span></li>
+          <li><span class="yr">2016 — 24</span><span>47 secondi</span></li>
+          <li><span class="yr">Recovery</span><span>25 minuti per recuperare la concentrazione</span></li>
+        </ul>
+        <div class="source">Gloria Mark · UC Irvine × Microsoft Research · "Attention Span" 2023</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 004 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 5 — 2H 21M ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Tempo digitale</div>
+  </div>
+  <div class="body-wrap">
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">Tempo medio globale sui social, 2025</div>
+        <div class="num" style="font-size:380px;">2<span style="font-size:120px; padding: 0 12px; color:var(--ink-mute);">h</span>21<span style="font-size:120px; padding-left:12px; color:var(--ink-mute);">m</span></div>
+      </div>
+      <div class="side">
+        <p class="lab">Cinque miliardi di identità social, sette piattaforme a testa.</p>
+        <ul>
+          <li><span class="yr">5,24 mld</span><span>identità social attive (+4,1% YoY)</span></li>
+          <li><span class="yr">6,7</span><span>piattaforme usate al mese, in media</span></li>
+          <li><span class="yr">7,76</span><span>piattaforme — donne 16-24</span></li>
+          <li><span class="yr">3h 32m</span><span>Filippine — caso massimo</span></li>
+          <li><span class="yr">~1h 48m</span><span>Italia · 2h 13m USA</span></li>
+        </ul>
+        <div class="source">We Are Social × Meltwater · Digital 2025 · GWI Q4 2024</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 005 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 6 — GEN Z ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Gen Z</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Il caso estremo</div>
+        <h2 class="display">La Gen&nbsp;Z vive<br/>sullo schermo —<br/>e vuole <span class="it-rosso">staccarsi</span>.</h2>
+        <p class="lede">Sei ore al giorno, diciannove aperture di TikTok, e l'86% che dice "voglio smettere". Una contraddizione che è anche un'opportunità di posizionamento.</p>
+        <div class="source">TTS Vibes · eMarketer 2025 · DataReportal × GWI 2025</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">152<span style="font-size:32px; color:var(--ink-mute); padding-left:8px;">min</span></div><div class="lab">al giorno su TikTok per gli under-26</div></li>
+        <li><div class="big">10,85<span style="font-size:32px; color:var(--ink-mute); padding-left:8px;">min</span></div><div class="lab">durata sessione media · 19 aperture / giorno</div></li>
+        <li><div class="big">5<span style="font-size:32px; color:var(--ink-mute); padding-left:8px;">ore</span></div><div class="lab">al giorno sui social per i teenager</div></li>
+        <li><div class="big"><span class="it">86%</span></div><div class="lab">dichiara di voler ridurre l'uso dei social</div></li>
+        <li><div class="big"><span class="it">67%</span></div><div class="lab">riconosce un impatto negativo sulla salute mentale</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 006 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 7 — News ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Il flusso delle news</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">News, USA 2025</div>
+        <h2 class="display">Per la prima volta<br/>i social <span class="it-rosso">superano</span><br/>la TV come fonte<br/>di news.</h2>
+        <p class="lede">Implicazione diretta per il fashion journalism: il brand non parla più tramite la rivista, parla con l'algoritmo che la rivista ha pubblicato.</p>
+        <div class="source">Reuters Institute · Digital News Report 2025</div>
+      </div>
+      <div>
+        <div class="trust-bars">
+          <div class="trust-row r">
+            <div class="lab">Social media</div>
+            <div class="bar"><span style="width:54%"></span></div>
+            <div class="v">54%</div>
+          </div>
+          <div class="trust-row">
+            <div class="lab">TV</div>
+            <div class="bar"><span style="width:50%"></span></div>
+            <div class="v">50%</div>
+          </div>
+          <div class="trust-row">
+            <div class="lab">Siti news</div>
+            <div class="bar"><span style="width:48%"></span></div>
+            <div class="v">48%</div>
+          </div>
+          <div class="trust-row r">
+            <div class="lab">News in formato video sui social</div>
+            <div class="bar"><span style="width:65%"></span></div>
+            <div class="v">65%</div>
+          </div>
+          <div class="trust-row">
+            <div class="lab">18-24 — social come fonte primaria</div>
+            <div class="bar"><span style="width:44%"></span></div>
+            <div class="v">44%</div>
+          </div>
+          <div class="trust-row">
+            <div class="lab">Non distingue il vero dal falso online</div>
+            <div class="bar"><span style="width:58%"></span></div>
+            <div class="v">58%</div>
+          </div>
+        </div>
+        <p style="font-family:var(--font-display); font-style:italic; font-size:22px; line-height:1.4; color:var(--ink-2); margin-top:24px;">TikTok è la rete news in crescita più rapida — +4 punti YoY.</p>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 007 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 8 — VOLUME ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Volume</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Quanto contenuto produciamo, ogni giorno</div>
+      <h2 class="display" style="font-size:96px; max-width:1500px;">Il volume<br/>che generiamo è <span class="it-rosso">ingestibile</span>.</h2>
+    </div>
+    <div class="platform-table" style="margin-top:64px;">
+      <div class="platform-cell">
+        <div class="name">YouTube</div>
+        <div class="stat-row"><div class="v">20<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">M</span></div><div class="l">video al giorno</div></div>
+        <div class="stat-row"><div class="v">200<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">B+</span></div><div class="l">view al giorno · Shorts</div></div>
+      </div>
+      <div class="platform-cell" style="background:var(--ink); color:var(--paper); border-color:var(--ink);">
+        <div class="name">TikTok</div>
+        <div class="stat-row"><div class="v" style="color:var(--paper);">~34<span style="font-size:24px; color:#ffffff99; padding-left:6px;">M</span></div><div class="l" style="color:#ffffff99;">video al giorno</div></div>
+        <div class="stat-row"><div class="v" style="color:#E8C9A1; font-style:italic;">For You</div><div class="l" style="color:#ffffff99;">il feed che decide tutto</div></div>
+      </div>
+      <div class="platform-cell" style="background:var(--rosso); color:var(--paper); border-color:var(--rosso);">
+        <div class="name">Instagram</div>
+        <div class="stat-row"><div class="v" style="color:var(--paper);">~95<span style="font-size:24px; color:#ffffffaa; padding-left:6px;">M</span></div><div class="l" style="color:#ffffffaa;">tra foto e video al giorno</div></div>
+        <div class="stat-row"><div class="v" style="color:#ffffffe0; font-family:var(--font-display); font-style:italic;">Reels</div><div class="l" style="color:#ffffffaa;">primo formato per scoperta</div></div>
+      </div>
+    </div>
+    <div style="margin-top:48px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: 1.4fr 1fr; gap:48px; align-items:center;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:36px; line-height:1.25; margin:0; color:var(--ink-2);">La scarsità non è il contenuto.<br/>È l'<span style="color:var(--rosso); font-style:italic;">attenzione</span>.</p>
+      <div class="source">YouTube Press · Alphabet 10-K 2025 · Business of Apps 2025 · SocialRails 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 008 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 9 — TRE LOGICHE ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Tre tipi di piattaforma</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Non tutte le piattaforme servono alla stessa cosa</div>
+      <h2 class="display" style="font-size:96px;">Tre logiche.<br/>Tre <span class="it-rosso">piattaforme</span>.</h2>
+    </div>
+    <div class="tri-grid">
+      <div class="tri-card">
+        <div class="num-tag">N° 01 — Networking</div>
+        <div>
+          <h3>Networking</h3>
+          <p class="desc">Logica <em>graph</em>: chi conosci. Identità e relazioni, segnale debole sul commercio.</p>
+        </div>
+        <div class="ex">Facebook · LinkedIn · WhatsApp</div>
+      </div>
+      <div class="tri-card dark">
+        <div class="num-tag">N° 02 — Discovery</div>
+        <div>
+          <h3>Discovery</h3>
+          <p class="desc">Logica <em>search/intent</em>: ispirazione e ricerca prodotto. Lifetime di un Pin: ~3,9 mesi.</p>
+        </div>
+        <div class="ex">Pinterest · Xiaohongshu · RedNote</div>
+      </div>
+      <div class="tri-card rosso-c">
+        <div class="num-tag">N° 03 — Entertainment</div>
+        <div>
+          <h3>Entertain<span style="font-style:italic;">·</span>ment</h3>
+          <p class="desc">Logica <em>For You</em>: l'algoritmo ottimizza watch-time. I follower non contano più — conta il completion rate.</p>
+        </div>
+        <div class="ex">TikTok · Reels · YouTube Shorts</div>
+      </div>
+    </div>
+    <p style="font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.4; margin-top:32px; color:var(--ink-2); max-width:1300px;">Il passaggio storico dal graph-based all'interest-based è del 2018, con TikTok. Da allora ogni piattaforma rincorre il For You.</p>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre tipi di piattaforma</div>
+    <div>N° 009 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 10 — Entertainment numbers ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Entertainment platforms</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Entertainment platforms · i numeri</div>
+        <h2 class="display">L'algoritmo<br/>decide <span class="it-rosso">cosa vedi</span>.</h2>
+        <p class="lede">YouTube cattura il 13,1% del tempo TV americano: la prima piattaforma globale, davanti a tutte le tv via cavo. Reels e Shorts seguono la stessa logica.</p>
+        <div class="source">Backlinko · DataReportal 2025 · Meta 2025 · Nielsen × We Are Social Digital 2026</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">1,59<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">B</span></div><div class="lab">TikTok MAU · 95 minuti / giorno globali</div></li>
+        <li><div class="big">2<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">B+</span></div><div class="lab">utenti Instagram · Reels +35% engagement vs. video standard</div></li>
+        <li><div class="big">2,53<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">B</span></div><div class="lab">YouTube MAU</div></li>
+        <li><div class="big"><span class="it">13,1%</span></div><div class="lab">share del tempo TV totale USA · YouTube #1</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre tipi di piattaforma</div>
+    <div>N° 010 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 11 — NETWORKING ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Networking platforms</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Networking platforms</div>
+        <h2 class="display">Le reti del lavoro<br/>e della <span class="it-rosso">vita reale</span>.</h2>
+        <p class="lede">Facebook resta il social più popolato del pianeta; LinkedIn è il motore B2B. Per una scuola di moda, LinkedIn è il canale per parlare ai futuri datori di lavoro degli studenti.</p>
+        <div class="source">Meta Q4 2024 · LinkedIn Official 2025</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">3,07<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">B</span></div><div class="lab">Facebook MAU</div></li>
+        <li><div class="big">1<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">B+</span></div><div class="lab">membri LinkedIn · 310M MAU</div></li>
+        <li><div class="big">$17,81<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">B</span></div><div class="lab">ricavi LinkedIn FY2025 · +9% YoY</div></li>
+        <li><div class="big"><span class="it">80%</span></div><div class="lab">dei lead B2B social arriva da LinkedIn</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre tipi di piattaforma</div>
+    <div>N° 011 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 12 — DISCOVERY ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Discovery platforms</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Discovery platforms</div>
+        <h2 class="display">Pinterest, il <span class="it-rosso">search</span><br/>visivo che non<br/>scade.</h2>
+        <p class="lede">Un Pin sopravvive in media 3,88 mesi: 100x più lungo di un post Instagram. Pinterest non è un social, è una libreria d'intenti.</p>
+        <div class="source">Pinterest 2025 · Sprout Social 2025</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">570 — 619<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">M</span></div><div class="lab">Pinterest MAU · +12% YoY</div></li>
+        <li><div class="big"><span class="it">42%</span></div><div class="lab">utenti Pinterest sono Gen Z</div></li>
+        <li><div class="big">3,88<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">mesi</span></div><div class="lab">lifetime medio di un Pin · vs ore degli altri social</div></li>
+        <li><div class="big">2 ×</div><div class="lab">spesa media Pinterest user vs. altri social</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre tipi di piattaforma</div>
+    <div>N° 012 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 13 — Gen Z search behaviour ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Pull-quote</div>
+  </div>
+  <div class="pull-quote-slide" style="padding-top:80px;">
+    <div class="eyebrow" style="margin-bottom:48px;">La Gen Z cerca sui social, non su Google</div>
+    <blockquote>Quasi il <span class="it-rosso">40%</span> dei giovani 18-24, quando cerca un posto per pranzare, va su TikTok o Instagram.</blockquote>
+    <div class="attr">Prabhakar Raghavan · SVP Google · Fortune Brainstorm Tech 2022</div>
+
+    <div style="margin-top:64px; display:grid; grid-template-columns: 1fr 1fr 1fr; gap:32px; width:100%;">
+      <div style="border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+        <div class="eyebrow" style="margin-bottom:12px;">Aggiornamento 2025</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:1; letter-spacing:-0.015em;"><span class="it-rosso">41%</span></div>
+        <div style="font-family:var(--font-body); font-size:18px; color:var(--ink-2); margin-top:8px;">Gen Z usa i social come prima fonte di ricerca</div>
+      </div>
+      <div style="border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+        <div class="eyebrow" style="margin-bottom:12px;">Product discovery</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:1; letter-spacing:-0.015em;">60%</div>
+        <div style="font-family:var(--font-body); font-size:18px; color:var(--ink-2); margin-top:8px;">avviene su TikTok, Instagram, YouTube</div>
+      </div>
+      <div style="border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+        <div class="eyebrow" style="margin-bottom:12px;">Implicazione</div>
+        <div style="font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.3; color:var(--ink);">Se la vostra scuola non è ricercabile sui social, per la Gen Z <em style="color:var(--rosso);">non esiste</em>.</div>
+      </div>
+    </div>
+    <div class="source" style="margin-top:32px;">Sprout Social · 2026 Social Statistics Report</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre tipi di piattaforma</div>
+    <div>N° 013 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 14 — RedNote ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · RedNote · Caso cruciale fashion</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Xiaohongshu / RedNote</div>
+        <h2 class="display" style="color:var(--paper);">300 milioni<br/>di utenti.<br/><span style="color:#E8C9A1; font-style:italic;">Donne. Fashion-driven.</span></h2>
+        <p class="lede" style="color:#ffffffd0;">La gennaio 2025: il ban TikTok USA spinge RedNote al primo posto su App Store per dieci giorni. È l'app che ridefinisce il marketing del lusso.</p>
+        <div class="source">Business of Fashion 2024-2025 · Similarweb / Reuters 2025</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">300<span style="font-size:24px; color:#ffffff99; padding-left:6px;">M+</span></div><div class="lab">MAU · 95%+ sotto i 34 anni · 90%+ donne</div></li>
+        <li><div class="big">$17<span style="font-size:24px; color:#ffffff99; padding-left:6px;">B</span></div><div class="lab">valutazione · gennaio 2025</div></li>
+        <li><div class="big" style="color:#E8C9A1; font-style:italic;">#1</div><div class="lab">App Store USA per 10 giorni · ban TikTok</div></li>
+        <li><div class="big">+200%</div><div class="lab">YoY downloads · picco 1,3M DAU USA</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre tipi di piattaforma</div>
+    <div>N° 014 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 15 — Luxury su RedNote ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Luxury × RedNote</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Cosa fanno le maison di lusso</div>
+      <h2 class="display" style="font-size:88px; max-width:1500px;">Il luxury parla cinese,<br/>prima ancora che <span class="it-rosso">inglese</span>.</h2>
+    </div>
+
+    <div class="brand-grid">
+      <div class="brand-card">
+        <div class="b-name">Louis Vuitton</div>
+        <div class="b-tag">Livestream pre-fall 2024 · Shanghai</div>
+        <div class="b-action">Diretta dalla Bund: il primo livestream record per il luxury occidentale su una piattaforma cinese.</div>
+        <div class="b-result">470K<span class="small">visitatori unici · record luxury</span></div>
+      </div>
+      <div class="brand-card">
+        <div class="b-name">Chanel</div>
+        <div class="b-tag">Account ufficiale · gennaio 2025</div>
+        <div class="b-action">Apre con il debutto Métiers d'Art di Hangzhou: scelta di città non casuale, il marketing è geografia.</div>
+        <div class="b-result">3.150<span class="small">follower in un weekend · primo video</span></div>
+      </div>
+      <div class="brand-card">
+        <div class="b-name">Burberry</div>
+        <div class="b-tag">"Plant-based outfits" + flash mob</div>
+        <div class="b-action">Campagna integrata digitale + retail experience nello Zhongshan Park: la viralità come strumento di brand-building, non solo di vendita.</div>
+        <div class="b-result">3<span style="font-size:24px;"> miliardi</span><span class="small">view · campagna integrata</span></div>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:flex; flex-wrap:wrap; gap:8px; align-items:center;">
+      <span style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-right:16px;">Anche presenti:</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Hermès</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Dior</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Prada</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Gucci</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Valentino</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Balenciaga</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Fendi</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Cartier</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Tiffany</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Bottega Veneta</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Saint Laurent</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Givenchy</span><span style="color:var(--ink-mute);">·</span>
+      <span style="font-family:var(--font-display); font-size:18px;">Celine</span>
+    </div>
+    <div class="source" style="margin-top:16px;">BoF 2024-2025 · WWD 2025 · Fashion China Agency 2025</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre tipi di piattaforma</div>
+    <div>N° 015 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 16 — 3 brand 3 logiche ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Tre brand, tre logiche</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Come si abita ciascuna categoria</div>
+      <h2 class="display" style="font-size:88px;">Tre brand fashion,<br/>tre <span class="it-rosso">logiche</span> diverse.</h2>
+    </div>
+    <div class="matrix">
+      <div class="matrix-cell">
+        <div class="role">Entertainment</div>
+        <h3>Jacquemus</h3>
+        <ul>
+          <li>1,7M follower TikTok</li>
+          <li>6,5M IG brand · 7,5M founder</li>
+          <li>Campagna AI "Le Bambino Paris CGI": 2M+ view su TikTok</li>
+          <li>Ricavi ~€270M · 2023</li>
+        </ul>
+      </div>
+      <div class="matrix-cell">
+        <div class="role">Entertainment + Discovery</div>
+        <h3>Miu Miu</h3>
+        <ul>
+          <li>Brand of the Year Lyst Index 2022, 2023, 2024</li>
+          <li>#1 in 3 quarter su 4 nel 2024</li>
+          <li>Vendite +93% H1 2024 (Prada Group)</li>
+          <li>Driver: micro-mini gonne virali su TikTok</li>
+        </ul>
+      </div>
+      <div class="matrix-cell">
+        <div class="role">Discovery</div>
+        <h3>Burberry</h3>
+        <ul>
+          <li>Campagna RedNote 2025: 3 miliardi di view</li>
+          <li>Heritage british + storytelling cinese</li>
+          <li>L'editoriale come format nativo della piattaforma</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre tipi di piattaforma</div>
+    <div>N° 016 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 17 — REVENUE PLATFORMS ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Platform economy</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Da dove arrivano i soldi</div>
+        <h2 class="display" style="color:var(--paper);">Chi paga la festa?<br/>Gli <span class="it-rosso">inserzionisti</span>.<br/>Cosa vendono<br/>le piattaforme?<br/>La vostra <span class="it-rosso">attenzione</span>.</h2>
+        <div class="source" style="margin-top:32px; color:#ffffff99;">Alphabet 10-K 2025 · eMarketer 2025-2026 · Meta 2024</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big" style="color:var(--paper);">$165<span style="font-size:24px; color:#ffffff99; padding-left:6px;">B</span></div><div class="lab">Meta · ad revenue 2024</div></li>
+        <li><div class="big" style="color:var(--paper);">$36,15<span style="font-size:24px; color:#ffffff99; padding-left:6px;">B</span></div><div class="lab">YouTube · +14,6% YoY</div></li>
+        <li><div class="big" style="color:var(--paper);">$23,6<span style="font-size:24px; color:#ffffff99; padding-left:6px;">B</span></div><div class="lab">TikTok 2025 · proiezione $33-34B nel 2026</div></li>
+        <li><div class="big" style="color:var(--paper);">$17,81<span style="font-size:24px; color:#ffffff99; padding-left:6px;">B</span></div><div class="lab">LinkedIn FY2025</div></li>
+        <li><div class="big" style="color:var(--paper);">$4,22<span style="font-size:24px; color:#ffffff99; padding-left:6px;">B</span></div><div class="lab">Pinterest 2025 · +14% YoY</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Platform economy</div>
+    <div>N° 017 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 18 — CREATOR ECONOMY ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Creator economy</div>
+  </div>
+  <div class="body-wrap">
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">Creator economy</div>
+        <div class="num" style="font-size:340px;">$480<span class="unit" style="font-size:80px;">B</span></div>
+        <p style="font-family:var(--font-display); font-style:italic; font-size:32px; line-height:1.3; max-width:900px; margin-top:16px;">Proiezione 2027 · CAGR ~14% dal 2023.</p>
+      </div>
+      <div class="side">
+        <ul>
+          <li><span class="yr">2023</span><span>$250 miliardi · base di partenza</span></li>
+          <li><span class="yr">2027</span><span>$480 miliardi · proiezione</span></li>
+          <li><span class="yr">50M</span><span>creator globali</span></li>
+          <li><span class="yr">~4%</span><span>professionisti · oltre $100K all'anno</span></li>
+          <li><span class="yr">70%</span><span>dei revenue creator viene da brand deals</span></li>
+          <li><span class="yr">$4,1B</span><span>pagato da TikTok ai creator nel 2024</span></li>
+          <li><span class="yr">$5,7B</span><span>proiezione TikTok 2025</span></li>
+        </ul>
+        <div class="source">Goldman Sachs Research 2023 · TTS Vibes 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Platform economy</div>
+    <div>N° 018 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 19 — TIKTOK SHOP GMV ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Social commerce</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">GMV TikTok Shop · traiettoria</div>
+      <h2 class="display" style="font-size:88px;">Il gigante <span class="it-rosso">silenzioso</span><br/>del commerce.</h2>
+    </div>
+
+    <div style="margin-top:64px; height:380px; display:grid; grid-template-columns: repeat(4, 1fr); gap:48px; align-items:end; padding:0 0 60px; border-bottom: var(--hairline-strong) solid var(--ink); position:relative;">
+      <div style="display:flex; flex-direction:column; align-items:center; gap:0; position:relative; height: 70px;">
+        <div style="font-family:var(--font-display); font-size:44px; line-height:1; margin-bottom:8px;">$11<span style="font-size:18px; color:var(--ink-mute); padding-left:4px;">B</span></div>
+        <div style="background:var(--ink); width:80%; height:50px;"></div>
+        <div style="position:absolute; bottom:-32px; font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); color:var(--ink-mute);">2023</div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:0; position:relative; height: 160px;">
+        <div style="font-family:var(--font-display); font-size:44px; line-height:1; margin-bottom:8px;">$33,2<span style="font-size:18px; color:var(--ink-mute); padding-left:4px;">B</span></div>
+        <div style="background:var(--ink); width:80%; height:140px;"></div>
+        <div style="position:absolute; bottom:-32px; font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); color:var(--ink-mute);">2024 · +202%</div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:0; position:relative; height: 280px;">
+        <div style="font-family:var(--font-display); font-size:44px; line-height:1; margin-bottom:8px;">$66<span style="font-size:18px; color:var(--ink-mute); padding-left:4px;">B</span></div>
+        <div style="background:var(--rosso); width:80%; height:260px;"></div>
+        <div style="position:absolute; bottom:-32px; font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); color:var(--ink-mute);">2025</div>
+      </div>
+      <div style="display:flex; flex-direction:column; align-items:center; gap:0; position:relative; height: 380px;">
+        <div style="font-family:var(--font-display); font-size:44px; line-height:1; margin-bottom:8px;">$112,2<span style="font-size:18px; color:var(--ink-mute); padding-left:4px;">B</span></div>
+        <div style="background:var(--rosso); width:80%; height:360px; opacity:0.4; border:var(--hairline-strong) dashed var(--rosso);"></div>
+        <div style="position:absolute; bottom:-32px; font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); color:var(--ink-mute);">2026 · forecast</div>
+      </div>
+    </div>
+
+    <div style="margin-top:80px; display:grid; grid-template-columns: repeat(4, 1fr); gap:24px;">
+      <div><div style="font-family:var(--font-display); font-size:44px; line-height:1; letter-spacing:-0.015em;"><span class="it-rosso">18,2%</span></div><div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-top:8px;">Social commerce USA · TikTok Shop</div></div>
+      <div><div style="font-family:var(--font-display); font-size:44px; line-height:1; letter-spacing:-0.015em;">53,2<span style="font-size:18px; color:var(--ink-mute); padding-left:4px;">M</span></div><div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-top:8px;">TikTok shoppers USA · 2025</div></div>
+      <div><div style="font-family:var(--font-display); font-size:44px; line-height:1; letter-spacing:-0.015em;">8 — 12<span style="font-size:18px; color:var(--ink-mute); padding-left:4px;">%</span></div><div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-top:8px;">Conversion rate · vs 2-4% e-commerce trad.</div></div>
+      <div><div style="font-family:var(--font-display); font-size:44px; line-height:1; letter-spacing:-0.015em;">$2,49<span style="font-size:18px; color:var(--ink-mute); padding-left:4px;">B</span></div><div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-top:8px;">Beauty GMV · solo H1 2025</div></div>
+    </div>
+    <div class="source" style="margin-top:24px;">Resourcera · eMarketer 2025-2026</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Platform economy</div>
+    <div>N° 019 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 20 — Brands esplosi ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Algorithm-driven brands</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Brand di nicchia esplosi grazie alle piattaforme</div>
+      <h2 class="display" style="font-size:88px;">Quando la piattaforma<br/><span class="it-rosso">riscrive</span> il valore di un brand.</h2>
+    </div>
+    <div style="margin-top:48px; display:grid; grid-template-columns: repeat(5, 1fr); gap:24px;">
+      <div style="background: var(--paper-3); border: var(--hairline) solid var(--ink); padding:24px; display:flex; flex-direction:column; gap:16px; aspect-ratio: 3/4;">
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute);">Diesel</div>
+        <div style="font-family:var(--font-display); font-size:28px; line-height:1; letter-spacing:-0.01em; margin-top:auto;">Glenn Martens</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:0.9; letter-spacing:-0.02em; color:var(--rosso); font-style:italic;">+13,1%</div>
+        <div style="font-family:var(--font-body); font-size:14px; line-height:1.4; color:var(--ink-2);">vendite 2023 · OTB chiude a €1,9B · Gen Z = 35% clientela</div>
+      </div>
+      <div style="background: var(--paper-3); border: var(--hairline) solid var(--ink); padding:24px; display:flex; flex-direction:column; gap:16px; aspect-ratio: 3/4;">
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute);">Maison Margiela</div>
+        <div style="font-family:var(--font-display); font-size:28px; line-height:1; letter-spacing:-0.01em; margin-top:auto;">Tabi</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:0.9; letter-spacing:-0.02em; color:var(--rosso); font-style:italic;">+342%</div>
+        <div style="font-family:var(--font-body); font-size:14px; line-height:1.4; color:var(--ink-2);">ricerche · sett. 2023 · post "Tabi Swiper" virale</div>
+      </div>
+      <div style="background: var(--paper-3); border: var(--hairline) solid var(--ink); padding:24px; display:flex; flex-direction:column; gap:16px; aspect-ratio: 3/4;">
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute);">Puma</div>
+        <div style="font-family:var(--font-display); font-size:28px; line-height:1; letter-spacing:-0.01em; margin-top:auto;">Speedcat</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:0.9; letter-spacing:-0.02em; color:var(--rosso); font-style:italic;">+532%</div>
+        <div style="font-family:var(--font-body); font-size:14px; line-height:1.4; color:var(--ink-2);">ricerche · ago. 2024 · TikTok virality</div>
+      </div>
+      <div style="background: var(--paper-3); border: var(--hairline) solid var(--ink); padding:24px; display:flex; flex-direction:column; gap:16px; aspect-ratio: 3/4;">
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute);">UGG</div>
+        <div style="font-family:var(--font-display); font-size:28px; line-height:1; letter-spacing:-0.01em; margin-top:auto;">Classic</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:0.9; letter-spacing:-0.02em; color:var(--rosso); font-style:italic;">+358%</div>
+        <div style="font-family:var(--font-body); font-size:14px; line-height:1.4; color:var(--ink-2);">ricerche · Q4 2024</div>
+      </div>
+      <div style="background: var(--ink); color:var(--paper); border: var(--hairline) solid var(--ink); padding:24px; display:flex; flex-direction:column; gap:16px; aspect-ratio: 3/4;">
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:#ffffffaa;">Coach (Tapestry)</div>
+        <div style="font-family:var(--font-display); font-size:28px; line-height:1; letter-spacing:-0.01em; margin-top:auto;">Brooklyn bag</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:0.9; letter-spacing:-0.02em; color:#E8C9A1; font-style:italic;">+332%</div>
+        <div style="font-family:var(--font-body); font-size:14px; line-height:1.4; color:#ffffffcc;">demand YoY · prodotto più caldo Q4 2024</div>
+      </div>
+    </div>
+    <div class="source" style="margin-top:32px;">WWD 2024 · Lyst Index 2024</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Platform economy</div>
+    <div>N° 020 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 21 — FUNNEL ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Nuovi comportamenti</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Dal funnel al messy middle</div>
+      <h2 class="display" style="font-size:88px;">Il funnel<br/>non <span class="it-rosso">esiste</span> più.</h2>
+    </div>
+    <div class="funnel-grid">
+      <div class="funnel-vis">
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-bottom:24px;">— modello classico</div>
+        <div class="funnel-old">
+          <div class="funnel-stage s1">Awareness</div>
+          <div class="funnel-stage s2">Consideration</div>
+          <div class="funnel-stage s3">Intent</div>
+          <div class="funnel-stage s4">Purchase</div>
+        </div>
+      </div>
+      <div class="funnel-vis">
+        <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-bottom:24px;">— Messy middle · McKinsey/Google</div>
+        <div class="messy">
+          <div class="node" style="top:12%; left:10%;">TikTok</div>
+          <div class="node rosso-n" style="top:38%; left:42%;">AI<br/>chat</div>
+          <div class="node" style="top:8%; right:14%;">Reddit</div>
+          <div class="node" style="top:62%; right:10%;">Reels</div>
+          <div class="node" style="top:68%; left:18%;">Friend</div>
+          <div class="node" style="top:30%; left:70%;">RedNote</div>
+          <div class="node" style="bottom:8%; left:46%;">Pinterest</div>
+          <svg style="position:absolute; inset:0; width:100%; height:100%; pointer-events:none;">
+            <defs>
+              <marker id="arr" markerWidth="6" markerHeight="6" refX="3" refY="3" orient="auto">
+                <path d="M0,0 L6,3 L0,6 z" fill="var(--rule-strong)"/>
+              </marker>
+            </defs>
+            <path d="M150 100 Q 280 220, 380 250" stroke="var(--rule-strong)" fill="none" stroke-dasharray="3 4" marker-end="url(#arr)"/>
+            <path d="M380 250 Q 480 180, 560 100" stroke="var(--rule-strong)" fill="none" stroke-dasharray="3 4" marker-end="url(#arr)"/>
+            <path d="M380 250 Q 530 320, 620 380" stroke="var(--rule-strong)" fill="none" stroke-dasharray="3 4" marker-end="url(#arr)"/>
+            <path d="M380 250 Q 250 300, 220 380" stroke="var(--rule-strong)" fill="none" stroke-dasharray="3 4" marker-end="url(#arr)"/>
+            <path d="M380 250 Q 580 270, 580 240" stroke="var(--rule-strong)" fill="none" stroke-dasharray="3 4" marker-end="url(#arr)"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:32px; display:grid; grid-template-columns: 1fr 1fr 1fr; gap:32px;">
+      <div style="border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+        <div class="eyebrow" style="margin-bottom:8px;">Fiducia AI</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:1; letter-spacing:-0.015em;">40%+</div>
+        <div style="font-family:var(--font-body); font-size:16px; color:var(--ink-2); margin-top:8px;">giudica AI più affidabile della pubblicità a pagamento</div>
+      </div>
+      <div style="border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+        <div class="eyebrow" style="margin-bottom:8px;">Diffidenti</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:1; letter-spacing:-0.015em;">15%</div>
+        <div style="font-family:var(--font-body); font-size:16px; color:var(--ink-2); margin-top:8px;">considera l'AI <em>meno</em> affidabile della pubblicità</div>
+      </div>
+      <div style="border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+        <div class="eyebrow" style="margin-bottom:8px;">Adoption fashion exec</div>
+        <div style="font-family:var(--font-display); font-size:56px; line-height:1; letter-spacing:-0.015em;">35%+</div>
+        <div style="font-family:var(--font-body); font-size:16px; color:var(--ink-2); margin-top:8px;">usa GenAI per customer service e product discovery</div>
+      </div>
+    </div>
+    <div class="source" style="margin-top:24px;">McKinsey × BoF · State of Fashion 2026</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Comportamenti</div>
+    <div>N° 021 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 22 — TRUST ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Trust</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Brand vs Creator vs Peers</div>
+      <h2 class="display" style="font-size:88px;">Di chi si fidano<br/><span class="it-rosso">davvero</span>.</h2>
+    </div>
+    <div class="trust-bars" style="margin-top:48px;">
+      <div class="trust-row r"><div class="lab">Si fida dei brand che usa</div><div class="bar"><span style="width:80%"></span></div><div class="v">80%</div></div>
+      <div class="trust-row"><div class="lab">"La mia esperienza" come riferimento principale</div><div class="bar"><span style="width:70%"></span></div><div class="v">70%</div></div>
+      <div class="trust-row r"><div class="lab">Si fida di un creator <em>più</em> del brand stesso</div><div class="bar"><span style="width:60%"></span></div><div class="v">60%</div></div>
+      <div class="trust-row"><div class="lab">"L'esperienza di altri"</div><div class="bar"><span style="width:59%"></span></div><div class="v">59%</div></div>
+      <div class="trust-row"><div class="lab">Si fida di "ciò che dice il brand"</div><div class="bar"><span style="width:50%"></span></div><div class="v">50%</div></div>
+    </div>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:48px; align-items:center;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:32px; line-height:1.3; margin:0; color:var(--ink-2);">94% delle organizzazioni: l'<em style="color:var(--rosso); font-style:italic;">influencer marketing</em> supera l'advertising digitale tradizionale.<br/><span style="font-style:normal; color:var(--ink); font-family:var(--font-body); font-size:20px;">ROI 2x – 3x.</span></p>
+      <div class="source">Edelman Trust Barometer 2025 · Sprout Social 2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Comportamenti</div>
+    <div>N° 022 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 23 — DE-INFLUENCING ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · De-influencing</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">De-influencing &amp; underconsumption</div>
+        <h2 class="display">La Gen&nbsp;Z dice<br/><span class="it-rosso">basta</span><br/>(in pubblico).</h2>
+        <p class="lede">Il consumo ostentato perde appeal in alcuni segmenti — ma la dupe culture rimane fortissima. Sono due correnti che convivono: ne parliamo nella prossima.</p>
+        <div class="source">CouponFollow / eMarketer 2024 · Sprout Social 2024</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">3 su 5</div><div class="lab">Gen Z segue il trend underconsumption · 60%</div></li>
+        <li><div class="big">44,9<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">M</span></div><div class="lab">post #underconsumption · metà 2024</div></li>
+        <li><div class="big">+1.150%</div><div class="lab">ricerche Google · in poche settimane</div></li>
+        <li><div class="big">63%</div><div class="lab">Gen Z ha pianificato un "social media detox" nel 2024</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Comportamenti</div>
+    <div>N° 023 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 24 — Quiet luxury / dupe / resale ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Tre tendenze contraddittorie</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Quiet luxury · Dupe culture · Resale</div>
+      <h2 class="display" style="font-size:88px;">Tre tendenze<br/>che <span class="it-rosso">convivono</span>.</h2>
+    </div>
+    <div class="trend-table">
+      <div class="trend-cell">
+        <div class="t-num">N° 01</div>
+        <h3>Quiet luxury</h3>
+        <div class="body">
+          <p style="margin:0 0 16px;">Personal luxury globale <strong>-2% nel 2024</strong>: primo calo in 15 anni.</p>
+          <p style="margin:0;">Vincono i brand silenziosi: <em>Brunello Cucinelli</em>, <em>Loro Piana</em> doppia cifra.</p>
+        </div>
+        <div class="footnote">Bain — Altagamma 2024</div>
+      </div>
+      <div class="trend-cell" style="background: var(--ink); color: var(--paper); border-color: var(--ink);">
+        <div class="t-num" style="color:#ffffff99;">N° 02</div>
+        <h3>Dupe culture</h3>
+        <div class="body" style="color:#ffffffd0;">
+          <p style="margin:0 0 16px;">#dupe TikTok: <strong>oltre 6 miliardi di view</strong>.</p>
+          <p style="margin:0;">70% Gen Z ha acquistato un dupe nell'ultimo anno. Il caso Lululemon Dupe Swap LA 2024: 1.000 partecipanti, 50% nuovi clienti.</p>
+        </div>
+        <div class="footnote" style="color:#ffffff99; border-top-color:#ffffff22;">Morning Consult 2024 · YouGov</div>
+      </div>
+      <div class="trend-cell" style="background: var(--rosso); color: var(--paper); border-color: var(--rosso);">
+        <div class="t-num" style="color:#ffffffaa;">N° 03</div>
+        <h3>Resale luxury</h3>
+        <div class="body" style="color:#ffffffe0;">
+          <p style="margin:0 0 16px;"><strong>$32,47 miliardi</strong> nel 2024.</p>
+          <p style="margin:0;">Proiezione $50,06 miliardi nel 2030 · CAGR 7,48%.</p>
+        </div>
+        <div class="footnote" style="color:#ffffffaa; border-top-color:#ffffff33;">Arizton 2025</div>
+      </div>
+    </div>
+    <div class="source" style="margin-top:24px;">Bain — Altagamma 2024-2025 · BoF — McKinsey State of Fashion 2026</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Comportamenti</div>
+    <div>N° 024 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 25 — STUDENTS DECISION ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Focus fashion education</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Come gli studenti scelgono una scuola di moda</div>
+        <h2 class="display">Il percorso di un<br/><span class="it-rosso">prospect</span> Marangoni.</h2>
+        <p class="lede">Sette-otto secondi di attenzione media: il primo frame conta più dell'intero brochure. Il virtual tour vale più di un Open Day per chi non può venire a Milano.</p>
+        <div class="source">Pew Research 2024 · RNL E-Expectations 2025 · EAB 2024-2025</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">90%+</div><div class="lab">teen USA usa social ogni giorno</div></li>
+        <li><div class="big">56%</div><div class="lab">i social contano <em>di più</em> all'inizio della scelta</div></li>
+        <li><div class="big">77%</div><div class="lab">usa virtual tour · 1 su 5 dice che aumenta significativamente la probabilità di candidarsi</div></li>
+        <li><div class="big">7—8<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">sec</span></div><div class="lab">attention span Gen Z · contenuti brevi e diretti</div></li>
+        <li><div class="big">1,41%</div><div class="lab">CTR partner TikTok in higher ed · vs 0,84% media piattaforma</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Focus education</div>
+    <div>N° 025 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 26 — BENCHMARK ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Benchmark sociale</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Rilevazione · aprile 2026</div>
+      <h2 class="display" style="font-size:88px;">Marangoni vs<br/>competitor — <span class="it-rosso">dove siamo</span>.</h2>
+    </div>
+    <table class="bench" style="margin-top:32px;">
+      <thead>
+        <tr>
+          <th>Scuola</th>
+          <th style="text-align:right;">Instagram (HQ)</th>
+          <th style="width:340px;">— peso visivo</th>
+          <th style="text-align:right;">TikTok (follower)</th>
+          <th style="text-align:right;">TikTok like</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr class="us">
+          <td><span class="s">Istituto Marangoni</span><br/><span style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); color:var(--ink-mute); text-transform:uppercase;">Milano · HQ</span></td>
+          <td style="text-align:right;"><span class="s">328K</span></td>
+          <td><span class="pct-bar" style="width:328px;"></span></td>
+          <td style="text-align:right;"><span class="s">175,5K</span></td>
+          <td style="text-align:right;"><span class="s">1,6M</span></td>
+        </tr>
+        <tr>
+          <td><span class="s">London College of Fashion</span></td>
+          <td style="text-align:right;"><span class="s">209K</span></td>
+          <td><span class="pct-bar" style="width:209px;"></span></td>
+          <td style="text-align:right; color:var(--ink-mute);">n/d</td>
+          <td style="text-align:right; color:var(--ink-mute);">n/d</td>
+        </tr>
+        <tr>
+          <td><span class="s">Parsons</span></td>
+          <td style="text-align:right;"><span class="s">175K</span></td>
+          <td><span class="pct-bar" style="width:175px;"></span></td>
+          <td style="text-align:right; color:var(--ink-mute);">n/d</td>
+          <td style="text-align:right; color:var(--ink-mute);">n/d</td>
+        </tr>
+        <tr>
+          <td><span class="s">Central Saint Martins</span></td>
+          <td style="text-align:right;"><span class="s">164K</span></td>
+          <td><span class="pct-bar" style="width:164px;"></span></td>
+          <td style="text-align:right; color:var(--ink-mute);">minima</td>
+          <td style="text-align:right; color:var(--ink-mute);">—</td>
+        </tr>
+        <tr>
+          <td><span class="s">Polimoda</span></td>
+          <td style="text-align:right;"><span class="s">123K</span></td>
+          <td><span class="pct-bar" style="width:123px;"></span></td>
+          <td style="text-align:right;"><span class="s">29K</span></td>
+          <td style="text-align:right; color:var(--ink-mute);">—</td>
+        </tr>
+        <tr>
+          <td><span class="s">IED</span></td>
+          <td style="text-align:right;"><span class="s">120K</span></td>
+          <td><span class="pct-bar" style="width:120px;"></span></td>
+          <td style="text-align:right;"><span class="s">165,5K</span></td>
+          <td style="text-align:right;"><span class="s">788,8K</span></td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: repeat(3, 1fr); gap:32px;">
+      <div><div class="eyebrow" style="margin-bottom:8px;">Lettura veloce</div><div style="font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.3; color:var(--ink);">Leader IG nel cluster italiano.</div></div>
+      <div><div class="eyebrow" style="margin-bottom:8px;">Su TikTok</div><div style="font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.3; color:var(--ink);">Paritari con IED.</div></div>
+      <div><div class="eyebrow" style="margin-bottom:8px;">Globale IG</div><div style="font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.3; color:var(--rosso);">Sotto al cluster anglosassone.</div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Focus education</div>
+    <div>N° 026 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 27 — UNIVERSITY CASES ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Higher ed case study</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Tre case study di higher ed che hanno fatto bene</div>
+      <h2 class="display" style="font-size:88px;">Come usano <span class="it-rosso">TikTok</span><br/>le università<br/>che attirano studenti.</h2>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-card">
+        <div class="b-name">University of Kentucky</div>
+        <div class="b-tag">Tradizioni di campus</div>
+        <div class="b-action">Strategia su micro-rituali e linguaggio nativo: hashtag #thingsthatjustmakesense come format ricorrente.</div>
+        <div class="b-result">~600M<span class="small">view hashtag · 66,2K follower · 1,1M like</span></div>
+      </div>
+      <div class="brand-card">
+        <div class="b-name">Newcastle University</div>
+        <div class="b-tag">UK · campagna paid TikTok</div>
+        <div class="b-action">"Personal Statement Guide" — un formato utility (how-to) anziché brand. Il contenuto serve, prima ancora che convince.</div>
+        <div class="b-result">1,1M<span class="small">reach in 2 settimane · 7K+ click landing</span></div>
+      </div>
+      <div class="brand-card">
+        <div class="b-name">Strathclyde University</div>
+        <div class="b-tag">Pre-deadline UCAS</div>
+        <div class="b-action">Timing tattico: la campagna parte due settimane prima della chiusura iscrizioni.</div>
+        <div class="b-result">1,47M<span class="small">impression nella finestra critica</span></div>
+      </div>
+    </div>
+    <div class="source" style="margin-top:24px;">Terminalfour case study · TikTok for Business</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Focus education</div>
+    <div>N° 027 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 28 — CHIUSURA ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Chiusura · Modulo 1</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:24px;">Cinque cose da ricordare lunedì mattina</div>
+      <h2 class="display" style="color:var(--paper); font-size:120px;">Cosa portate<br/><span class="it-rosso">a casa</span>.</h2>
+    </div>
+    <ol class="closing-list">
+      <li><div class="t">L'attenzione è la valuta più scarsa: <em style="color:#E8C9A1; font-style:italic;">47 secondi</em> per catturarla.</div></li>
+      <li><div class="t">Networking, Discovery, Entertainment: tre logiche, scegliete <em style="color:#E8C9A1; font-style:italic;">consapevolmente</em>.</div></li>
+      <li><div class="t">La platform economy si finanzia con la nostra attenzione: l'algoritmo <em style="color:#E8C9A1; font-style:italic;">non è neutro</em>.</div></li>
+      <li><div class="t">La Gen&nbsp;Z si fida più di un creator che di un <em style="color:#E8C9A1; font-style:italic;">brand</em>.</div></li>
+      <li><div class="t">Per una scuola di moda, oggi, la presenza social non è marketing — è <em style="color:#E8C9A1; font-style:italic;">ammissioni</em>.</div></li>
+    </ol>
+    <div style="margin-top:48px; padding-top:24px; border-top: var(--hairline) solid #ffffff33; display:flex; justify-content:space-between; align-items:end;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:28px; line-height:1.3; max-width:900px; margin:0; color:#ffffffd0;">Nel <em style="color:#E8C9A1;">Modulo 4</em> vediamo come trasformare visibilità in conversione: SEO, GEO, Martech, AI generativa.</p>
+      <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:#ffffff99; text-align:right;">→ Continua<br/>nel prossimo modulo</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Modulo 1 · End</div>
+    <div>N° 028 / 028</div>
+  </div>
+</section>
+
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    keyboard: true,
+    overview: true,
+    touch: true,
+    pdfSeparateFragments: false,
+  });
+</script>
+
+</body>
+</html>

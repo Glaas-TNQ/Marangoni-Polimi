@@ -1,0 +1,1882 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Modulo 4 — SEO, GEO &amp; Martech · PoliMi × Marangoni</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  /* ============================================================
+     Reveal.js shell + design system overrides
+     ============================================================ */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--ink); height: 100%; }
+
+  /* Neutralize reveal.js defaults so design tokens win */
+  .reveal { font-family: var(--font-body); font-size: 22px; font-weight: 400; color: var(--ink); }
+  .reveal-viewport { background: var(--ink); }
+  .reveal .slides { text-align: left; }
+  /* Override only padding + inheritance — leave reveal's position/display/dims alone */
+  .reveal .slides > section, .reveal .slides > section > section {
+    padding: var(--margin-y) var(--margin-x);
+    line-height: inherit;
+    font-weight: inherit;
+  }
+  /* Bump specificity to (0,0,2,1) so flex layout wins on equal terms with reveal's own rule */
+  .reveal section.slide {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+    font-family: inherit; font-weight: 400; line-height: 0.95; letter-spacing: -0.02em;
+    text-transform: none; text-shadow: none; margin: 0; color: inherit;
+  }
+  .reveal p { margin: 0; line-height: 1.45; }
+  .reveal ul, .reveal ol, .reveal dl { display: block; padding: 0; margin: 0; list-style: none; }
+  .reveal li { padding: 0; margin: 0; }
+  .reveal blockquote {
+    font-style: normal; box-shadow: none; padding: 0; margin: 0;
+    background: transparent; quotes: none; width: auto; display: block;
+  }
+  .reveal q { quotes: none; }
+  .reveal table { border-collapse: collapse; margin: 0; }
+  .reveal table th, .reveal table td { border: 0; }
+  .reveal section img, .reveal section svg { box-shadow: none; border: none; background: transparent; max-width: none; max-height: none; }
+  .reveal a { color: inherit; text-decoration: none; }
+  .reveal code { font-family: var(--font-mono); }
+  .reveal em { font-style: italic; }
+  .reveal strong { font-weight: 500; }
+
+  .slide {
+    width: 100%;
+    height: 100%;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding: var(--margin-y) var(--margin-x);
+    display: flex;
+    flex-direction: column;
+  }
+  .slide .chrome-top {
+    position: absolute;
+    top: 32px; left: 96px; right: 96px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .slide .chrome-top .crest {
+    font-family: var(--font-display); font-size: 16px; color: var(--ink); text-transform: none; letter-spacing: -0.01em;
+  }
+  .slide .chrome-top .crest .x { font-style: italic; color: var(--rosso); padding: 0 4px; }
+  .slide .chrome-bot {
+    position: absolute;
+    bottom: 32px; left: 96px; right: 96px;
+    display: flex; justify-content: space-between; align-items: end;
+    font-family: var(--font-mono);
+    font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-top: 16px;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .slide.dark { background: var(--ink); color: var(--paper); }
+  .slide.dark .chrome-top, .slide.dark .chrome-bot { color: #ffffff99; }
+  .slide.dark .chrome-bot { border-top-color: #ffffff22; }
+  .slide.dark .chrome-top .crest { color: var(--paper); }
+  .slide.dark .chrome-top .crest .x { color: #E8C9A1; }
+  .slide.rosso { background: var(--rosso); color: var(--paper); }
+  .slide.rosso .chrome-top, .slide.rosso .chrome-bot { color: #ffffffaa; }
+  .slide.rosso .chrome-bot { border-top-color: #ffffff33; }
+  .slide.rosso .chrome-top .crest { color: var(--paper); }
+  .slide.rosso .chrome-top .crest .x { color: var(--paper); font-style: italic; }
+  .slide.cream { background: var(--paper-2); }
+  .slide.paper3 { background: var(--paper-3); }
+
+  .eyebrow {
+    font-family: var(--font-mono); font-size: 14px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute);
+  }
+  .slide.dark .eyebrow { color: #ffffffaa; }
+  .slide.rosso .eyebrow { color: #ffffffcc; }
+
+  h1.display { font-family: var(--font-display); font-weight: 400; line-height: 0.92; letter-spacing: -0.025em; margin: 0; }
+  h2.display { font-family: var(--font-display); font-weight: 400; line-height: 0.95; letter-spacing: -0.02em; margin: 0; }
+  h3.display { font-family: var(--font-display); font-weight: 400; line-height: 1.0; letter-spacing: -0.015em; margin: 0; }
+  .it-rosso { font-style: italic; color: var(--rosso); }
+  .slide.dark .it-rosso { color: #E8C9A1; }
+  .slide.rosso .it-rosso { color: var(--paper); font-style: italic; }
+
+  .body-wrap {
+    flex: 1; display: flex; flex-direction: column;
+    justify-content: center;
+    padding-top: 24px; padding-bottom: 24px;
+    min-height: 0;
+  }
+
+  /* Cover */
+  .cover-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 96px; align-items: end; height: 100%; }
+  .cover-grid .lead h1 { font-size: 200px; line-height: 0.86; }
+  .cover-grid .lead h1 .x { font-style: italic; color: #E8C9A1; padding: 0 12px; }
+  .cover-grid .meta { border-top: var(--hairline) solid #ffffff33; padding-top: 24px; margin-bottom: 64px; }
+  .cover-grid .meta .sub { font-family: var(--font-display); font-style: italic; font-size: 28px; line-height: 1.35; margin: 0 0 32px; color: #ffffffd5; }
+  .cover-grid dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; }
+  .cover-grid dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: #ffffff80; margin-bottom: 6px; }
+  .cover-grid dd { margin: 0; font-family: var(--font-body); font-size: 18px; }
+
+  /* Objectives */
+  .obj-grid { display: grid; grid-template-columns: 1fr 1.1fr; gap: 96px; align-items: start; }
+  .obj-grid h2 { font-size: 112px; }
+  .obj-list { list-style: none; padding: 0; margin: 16px 0 0; }
+  .obj-list li {
+    display: grid; grid-template-columns: 64px 1fr; gap: 24px;
+    padding: 24px 0; border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .obj-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .obj-list .n { font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono); color: var(--ink-mute); }
+  .obj-list .t { font-family: var(--font-body); font-size: 26px; line-height: 1.35; }
+
+  /* Q-grid */
+  .q-grid { display: grid; grid-template-columns: 1fr; gap: 64px; height: 100%; }
+  .q-grid h2 { font-size: 140px; line-height: 0.9; max-width: 1500px; }
+  .q-options { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; margin-top: 32px; }
+  .q-card {
+    border: var(--hairline) solid var(--ink); background: var(--paper-3);
+    padding: 40px; aspect-ratio: 5/3; display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .q-card .qn { font-family: var(--font-display); font-size: 88px; line-height: 0.9; }
+  .q-card .ql { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); }
+  .q-card.rosso { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+  .q-card.rosso .qn { color: var(--paper); }
+  .q-card.rosso .ql { color: #ffffffcc; }
+
+  /* Stat hero */
+  .stat-hero {
+    display: grid; grid-template-columns: 1.4fr 1fr;
+    gap: 96px; align-items: end; height: 100%;
+  }
+  .stat-hero .num {
+    font-family: var(--font-display); font-size: 480px;
+    line-height: 0.82; letter-spacing: -0.04em;
+  }
+  .stat-hero .num .unit {
+    font-size: 110px; color: var(--rosso); font-style: italic; padding-left: 12px;
+  }
+  .stat-hero .side { padding-bottom: 48px; }
+  .stat-hero .side .lab {
+    font-family: var(--font-display); font-style: italic; font-size: 38px;
+    line-height: 1.2; margin: 0 0 32px; color: var(--ink-2); max-width: 600px;
+  }
+  .stat-hero .side ul { list-style: none; padding: 0; margin: 0; }
+  .stat-hero .side ul li {
+    display: grid; grid-template-columns: 100px 1fr; gap: 16px;
+    padding: 14px 0; border-top: var(--hairline) solid var(--rule-strong);
+    font-family: var(--font-body); font-size: 20px; align-items: baseline;
+  }
+  .stat-hero .side ul li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .stat-hero .side ul li .yr {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono); color: var(--ink-mute);
+  }
+
+  .source {
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute);
+    margin-top: 32px;
+  }
+  .slide.dark .source, .slide.rosso .source { color: #ffffff99; }
+
+  /* Two col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 96px; align-items: start; }
+  .two-col h2 { font-size: 96px; line-height: 0.95; }
+  .two-col .lede {
+    font-family: var(--font-display); font-style: italic; font-size: 28px;
+    line-height: 1.35; color: var(--ink-2); margin: 32px 0 0; max-width: 700px;
+  }
+  .data-list { list-style: none; padding: 0; margin: 0; }
+  .data-list li {
+    display: grid; grid-template-columns: auto 1fr;
+    gap: 32px; padding: 20px 0; border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .data-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .data-list .big {
+    font-family: var(--font-display); font-size: 56px;
+    line-height: 1; letter-spacing: -0.015em; min-width: 220px;
+  }
+  .data-list .big .it { font-style: italic; color: var(--rosso); }
+  .data-list .lab {
+    font-family: var(--font-body); font-size: 18px; line-height: 1.4; color: var(--ink-2);
+  }
+  .slide.dark .data-list .big { color: var(--paper); }
+  .slide.dark .data-list .lab { color: #ffffffcc; }
+  .slide.dark .data-list li { border-top-color: #ffffff22; }
+  .slide.dark .data-list li:last-child { border-bottom-color: #ffffff22; }
+
+  /* SEO/GEO comparison */
+  .vs-table {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border: var(--hairline) solid var(--ink);
+  }
+  .vs-col { padding: 48px; }
+  .vs-col:first-child { border-right: var(--hairline) solid var(--ink); }
+  .vs-col.rosso-c { background: var(--rosso); color: var(--paper); }
+  .vs-col h3 {
+    font-family: var(--font-display); font-size: 96px; line-height: 0.92;
+    letter-spacing: -0.02em; margin: 0 0 32px;
+  }
+  .vs-col .h-meta {
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+  .vs-col ul { list-style: none; padding: 0; margin: 0; }
+  .vs-col ul li {
+    font-family: var(--font-body); font-size: 22px; line-height: 1.4;
+    padding: 18px 0; border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .vs-col ul li:first-child { border-top: 0; }
+  .vs-col.rosso-c ul li { border-top-color: #ffffff44; }
+  .vs-col ul li em { font-style: italic; color: var(--rosso); }
+  .vs-col.rosso-c ul li em { color: var(--paper); font-style: italic; }
+
+  /* CWV table */
+  .cwv-table {
+    margin-top: 48px;
+    border: var(--hairline) solid var(--ink);
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+  }
+  .cwv-cell {
+    padding: 32px;
+    border-right: var(--hairline) solid var(--ink);
+  }
+  .cwv-cell:last-child { border-right: 0; }
+  .cwv-cell .metric {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 16px;
+  }
+  .cwv-cell h3 {
+    font-family: var(--font-display); font-size: 64px; line-height: 0.95;
+    margin: 0 0 24px; letter-spacing: -0.015em;
+  }
+  .cwv-cell .threshold {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    padding-top: 16px; border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .cwv-cell .threshold .good { color: var(--ink); }
+  .cwv-cell .threshold .poor { color: var(--rosso); }
+  .cwv-cell .threshold .lab {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 6px;
+  }
+  .cwv-cell .threshold .v { font-family: var(--font-display); font-size: 36px; line-height: 1; }
+
+  /* Section divider */
+  .section-div { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .section-div .num-huge { font-family: var(--font-mono); font-size: 14px; color: #ffffffcc; letter-spacing: var(--tr-mono); text-transform: uppercase; margin-bottom: 24px; }
+  .section-div h2 { font-size: 220px; line-height: 0.88; max-width: 1500px; }
+  .section-div h2 .it { font-style: italic; }
+  .section-div .sub { font-family: var(--font-display); font-style: italic; font-size: 32px; line-height: 1.35; margin: 32px 0 0; max-width: 900px; color: #ffffffe0; }
+
+  /* Pull quote */
+  .pull-quote-slide {
+    height: 100%; display: flex; flex-direction: column;
+    justify-content: center; align-items: start; padding-top: 80px;
+  }
+  .pull-quote-slide blockquote {
+    font-family: var(--font-display); font-style: italic;
+    font-size: 88px; line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0; max-width: 1500px; quotes: none;
+  }
+  .pull-quote-slide .attr {
+    font-family: var(--font-mono); font-size: 13px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); margin-top: 48px;
+    border-top: var(--hairline) solid var(--ink); padding-top: 16px; width: 700px;
+  }
+
+  /* CTR drop visual (slide 7) */
+  .ctr-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 48px;
+    margin-top: 48px;
+  }
+  .ctr-col {
+    background: var(--paper-3);
+    border: var(--hairline) solid var(--ink);
+    padding: 40px;
+  }
+  .ctr-col.before .ctr-bar > span { background: var(--ink); }
+  .ctr-col.after { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+  .ctr-col.after .ctr-bar { background: #ffffff22; border-color: #ffffff44; }
+  .ctr-col.after .ctr-bar > span { background: var(--paper); }
+  .ctr-col h4 {
+    font-family: var(--font-display); font-size: 36px; line-height: 1;
+    margin: 0 0 24px;
+  }
+  .ctr-row {
+    display: grid; grid-template-columns: 60px 1fr 100px;
+    gap: 16px; align-items: center; padding: 12px 0;
+  }
+  .ctr-row .pos {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono); color: var(--ink-mute);
+  }
+  .ctr-col.after .ctr-row .pos { color: #ffffffcc; }
+  .ctr-bar {
+    height: 16px; background: var(--paper-2); position: relative;
+    border: var(--hairline) solid var(--rule-strong);
+  }
+  .ctr-bar > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .ctr-row .v { font-family: var(--font-display); font-size: 28px; line-height: 1; text-align: right; }
+
+  /* Trust / EEAT */
+  .matrix {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px; margin-top: 48px;
+  }
+  .matrix-cell {
+    border: var(--hairline) solid var(--ink); padding: 32px;
+    background: var(--paper-3); display: flex; flex-direction: column; gap: 16px;
+    aspect-ratio: 3/4;
+  }
+  .matrix-cell .role {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--rosso);
+  }
+  .matrix-cell h3 { font-family: var(--font-display); font-size: 44px; line-height: 1; margin: 0; letter-spacing: -0.01em; }
+  .matrix-cell .body {
+    font-family: var(--font-body); font-size: 16px; line-height: 1.45; color: var(--ink-2); flex: 1;
+  }
+  .matrix-cell .ex {
+    font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); padding-top: 16px; border-top: var(--hairline) solid var(--rule-strong);
+  }
+
+  /* GEO methods table */
+  .geo-table {
+    margin-top: 48px;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    border: var(--hairline) solid var(--ink);
+  }
+  .geo-table .geo-head {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); padding: 16px 24px;
+    border-bottom: var(--hairline) solid var(--ink);
+    background: var(--paper-3);
+  }
+  .geo-table .geo-cell {
+    padding: 18px 24px; border-bottom: var(--hairline) solid var(--rule-strong);
+    font-family: var(--font-body); font-size: 18px; line-height: 1.4;
+  }
+  .geo-table .geo-cell.metric { font-family: var(--font-display); font-size: 28px; line-height: 1; }
+  .geo-table .geo-cell.row-end { border-bottom: 0; }
+  .geo-table .level {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    padding: 4px 10px; display: inline-block;
+  }
+  .geo-table .level.top { background: var(--rosso); color: var(--paper); }
+  .geo-table .level.good { background: var(--ink); color: var(--paper); }
+  .geo-table .level.marg { background: var(--paper-2); color: var(--ink-2); border: var(--hairline) solid var(--rule-strong); }
+  .geo-table .level.bad { background: transparent; color: var(--rosso); border: var(--hairline) solid var(--rosso); }
+  .geo-table .row.win .geo-cell { background: var(--paper-2); font-weight: 500; }
+
+  /* ChatGPT growth chart */
+  .growth-chart {
+    margin-top: 48px;
+    height: 480px;
+    border-bottom: var(--hairline-strong) solid var(--ink);
+    border-left: var(--hairline-strong) solid var(--ink);
+    position: relative;
+    padding: 0 60px 60px 60px;
+  }
+  .growth-line {
+    position: absolute; bottom: 0; left: 0; right: 0; top: 0;
+  }
+  .growth-line svg { width: 100%; height: 100%; }
+  .growth-pt {
+    position: absolute;
+    transform: translate(-50%, 50%);
+  }
+  .growth-pt::before {
+    content: "";
+    width: 12px; height: 12px;
+    background: var(--rosso); border-radius: 50%;
+    display: block; margin: 0 auto;
+  }
+  .growth-pt .lab {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute);
+    text-align: center; margin-top: 6px;
+  }
+  .growth-pt .v {
+    font-family: var(--font-display); font-size: 26px; line-height: 1;
+    text-align: center;
+  }
+
+  /* Pie / donut for market share (slide 14) */
+  .donut-wrap {
+    display: grid; grid-template-columns: auto 1fr; gap: 64px;
+    align-items: center; margin-top: 32px;
+  }
+  .donut {
+    width: 460px; height: 460px;
+    border-radius: 50%;
+    background: conic-gradient(
+      var(--ink) 0% 64.6%,
+      var(--rosso) 64.6% 86.6%,
+      var(--acciaio) 86.6% 90.6%,
+      var(--ottone) 90.6% 94%,
+      var(--ink-2) 94% 96.1%,
+      var(--rosso-ink) 96.1% 98%,
+      var(--ink-mute) 98% 100%
+    );
+    position: relative;
+    border: var(--hairline) solid var(--ink);
+  }
+  .donut::before {
+    content: ""; position: absolute; inset: 24%;
+    background: var(--paper); border-radius: 50%;
+  }
+  .donut .center {
+    position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+    text-align: center; z-index: 1;
+  }
+  .donut .center .t {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute);
+  }
+  .donut .center .v {
+    font-family: var(--font-display); font-size: 56px;
+    line-height: 1; letter-spacing: -0.015em;
+  }
+  .legend { list-style: none; padding: 0; margin: 0; }
+  .legend li {
+    display: grid; grid-template-columns: 16px 1fr 100px 100px;
+    gap: 16px; align-items: center;
+    padding: 14px 0; border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .legend li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .legend .swatch {
+    width: 16px; height: 16px; background: var(--ink);
+  }
+  .legend .name { font-family: var(--font-body); font-size: 19px; }
+  .legend .v { font-family: var(--font-display); font-size: 26px; line-height: 1; text-align: right; }
+  .legend .delta {
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: var(--tr-mono); color: var(--ink-mute);
+    text-align: right;
+  }
+  .legend .delta.up { color: var(--rosso); }
+
+  /* Conversion table (slide 17) */
+  .conv-bars { margin-top: 32px; }
+  .conv-row {
+    display: grid; grid-template-columns: 280px 1fr 120px;
+    gap: 32px; align-items: center;
+    padding: 20px 0; border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .conv-row:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .conv-row .name { font-family: var(--font-body); font-size: 22px; }
+  .conv-row .bar {
+    height: 32px; background: var(--paper-3);
+    border: var(--hairline) solid var(--rule-strong); position: relative;
+  }
+  .conv-row .bar > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .conv-row.r .bar > span { background: var(--rosso); }
+  .conv-row .v {
+    font-family: var(--font-display); font-size: 36px;
+    line-height: 1; text-align: right;
+  }
+
+  /* Tools matrix */
+  .tools-table {
+    margin-top: 32px;
+    border-collapse: collapse; width: 100%;
+    font-family: var(--font-body);
+  }
+  .tools-table th, .tools-table td {
+    text-align: left; padding: 18px 16px;
+    border-bottom: var(--hairline) solid var(--rule-strong);
+    vertical-align: top;
+  }
+  .tools-table th {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute);
+    border-bottom: var(--hairline) solid var(--ink);
+    padding-bottom: 12px;
+  }
+  .tools-table .tn {
+    font-family: var(--font-display); font-size: 28px; line-height: 1;
+    letter-spacing: -0.01em;
+  }
+  .tools-table .pricing {
+    font-family: var(--font-mono); font-size: 13px;
+    letter-spacing: var(--tr-mono);
+  }
+
+  /* Brand grid (case study) */
+  .brand-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 24px; margin-top: 32px;
+  }
+  .brand-card {
+    border: var(--hairline) solid var(--ink); background: var(--paper-3);
+    padding: 24px; display: flex; flex-direction: column;
+    min-height: 0;
+  }
+  .brand-card .b-name {
+    font-family: var(--font-display); font-size: 36px; line-height: 1;
+    margin: 0 0 6px;
+  }
+  .brand-card .b-tag {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); margin-bottom: 24px;
+  }
+  .brand-card .b-action {
+    font-family: var(--font-body); font-size: 14px;
+    line-height: 1.5; color: var(--ink-2); margin: 0 0 auto;
+  }
+  .brand-card .b-result {
+    font-family: var(--font-display); font-size: 40px; line-height: 1;
+    letter-spacing: -0.015em; color: var(--rosso); margin-top: 24px;
+  }
+  .brand-card .b-result .small {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); display: block; margin-top: 6px;
+  }
+  .brand-card.dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .brand-card.dark .b-tag { color: #ffffff99; }
+  .brand-card.dark .b-action { color: #ffffffd0; }
+  .brand-card.dark .b-result { color: #E8C9A1; }
+  .brand-card.dark .b-result .small { color: #ffffff99; }
+  .brand-card.rosso-c { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+  .brand-card.rosso-c .b-tag { color: #ffffffaa; }
+  .brand-card.rosso-c .b-action { color: #ffffffe0; }
+  .brand-card.rosso-c .b-result { color: var(--paper); }
+  .brand-card.rosso-c .b-result .small { color: #ffffffaa; }
+
+  /* Closing list */
+  .closing-list { list-style: none; padding: 0; margin: 32px 0 0; counter-reset: ci; }
+  .closing-list li {
+    counter-increment: ci;
+    display: grid; grid-template-columns: 96px 1fr; gap: 32px;
+    padding: 28px 0; border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .closing-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .closing-list li::before {
+    content: counter(ci, decimal-leading-zero);
+    font-family: var(--font-display); font-size: 64px;
+    line-height: 0.9; color: var(--rosso); font-style: italic;
+  }
+  .closing-list .t {
+    font-family: var(--font-display); font-size: 36px;
+    line-height: 1.15; letter-spacing: -0.01em;
+  }
+  .slide.dark .closing-list li { border-top-color: #ffffff22; }
+  .slide.dark .closing-list li:last-child { border-bottom-color: #ffffff22; }
+  .slide.dark .closing-list li::before { color: #E8C9A1; }
+
+  /* Martech jungle (slide 19) */
+  .jungle-vis {
+    margin-top: 32px;
+    height: 360px;
+    background: var(--paper-3);
+    border: var(--hairline) solid var(--ink);
+    position: relative;
+    padding: 32px;
+    overflow: hidden;
+  }
+  .jungle-vis::before {
+    content: "";
+    position: absolute; inset: 16px; border: var(--hairline) dashed var(--rule-strong);
+  }
+  .dot-cloud {
+    position: absolute; inset: 32px;
+    display: grid; grid-template-columns: repeat(96, 1fr);
+    gap: 1px;
+  }
+  .dot-cloud span {
+    width: 100%; aspect-ratio: 1;
+    background: var(--ink);
+    opacity: 0.6;
+  }
+  .dot-cloud span.r { background: var(--rosso); opacity: 0.95; }
+  .dot-cloud span.faint { opacity: 0.18; }
+
+  /* Spend breakdown (slide 20) */
+  .spend-grid {
+    display: grid; grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px; margin-top: 32px;
+  }
+  .spend-cell {
+    background: var(--paper-3); border: var(--hairline) solid var(--ink);
+    padding: 32px; display: flex; flex-direction: column; gap: 16px;
+    aspect-ratio: 4/5;
+  }
+  .spend-cell .lab {
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute);
+  }
+  .spend-cell .v {
+    font-family: var(--font-display); font-size: 96px;
+    line-height: 0.9; letter-spacing: -0.02em;
+  }
+  .spend-cell .v .unit { font-size: 32px; color: var(--ink-mute); padding-left: 6px; }
+  .spend-cell .desc {
+    font-family: var(--font-body); font-size: 16px;
+    line-height: 1.5; color: var(--ink-2); margin-top: auto;
+  }
+
+  /* AI ethics (slide 27) */
+  .ethics-grid { margin-top: 32px; display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .ethics-cell {
+    background: var(--paper-3); border: var(--hairline) solid var(--ink);
+    padding: 32px;
+  }
+  .ethics-cell h3 {
+    font-family: var(--font-display); font-size: 40px;
+    line-height: 1; letter-spacing: -0.01em; margin: 0 0 16px;
+  }
+  .ethics-cell p { font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: var(--ink-2); margin: 0 0 12px; }
+  .ethics-cell .source { margin-top: 12px; font-size: 11px; }
+
+  /* Reveal.js controls + slide number, design-system styled */
+  .reveal .controls { color: var(--ink); }
+  .reveal .controls button { opacity: 0.55; }
+  .reveal .controls button:hover { opacity: 1; }
+  .reveal .progress { color: var(--rosso); height: 3px; background: rgba(0,0,0,0.06); }
+  .reveal .slide-number {
+    background: var(--ink); color: var(--paper);
+    font-family: var(--font-mono); font-size: 11px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    padding: 8px 14px; border-radius: 0; right: 24px; bottom: 24px;
+  }
+  .reveal .slide-number a { color: var(--paper); }
+  .reveal .backgrounds .slide-background-content { background: var(--ink); }
+
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- =========================== SLIDE 1 — COVER =========================== -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Modulo 4 / 4 · Atelier × Studio</div>
+  </div>
+  <div class="cover-grid">
+    <div class="lead">
+      <div class="eyebrow" style="margin-bottom:32px;">§ 04 — Connessioni Digitali</div>
+      <h1 class="display">SEO,<br/>GEO <span class="x">&amp;</span><br/>Martech<span class="x">.</span></h1>
+    </div>
+    <div class="meta">
+      <p class="sub">Come si conquista la visibilità digitale nell'era dell'AI generativa — dal blue link alla risposta sintetizzata.</p>
+      <dl>
+        <div><dt>Programma</dt><dd>Connessioni Digitali</dd></div>
+        <div><dt>Durata</dt><dd>2h · 100 min + 20 Q&amp;A</dd></div>
+        <div><dt>Audience</dt><dd>Istituto Marangoni</dd></div>
+        <div><dt>Edition</dt><dd>2026 / 2027</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Edition · April 2026</div>
+    <div>N° 001 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 2 — OBIETTIVI =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 00 · Intro</div>
+  </div>
+  <div class="body-wrap">
+    <div class="obj-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Obiettivi della sessione</div>
+        <h2 class="display">Cosa<br/>portate <span class="it-rosso">a casa</span>.</h2>
+      </div>
+      <ol class="obj-list">
+        <li><span class="n">01</span><span class="t">Capire cosa è cambiato nella SEO dopo gli <em>AI Overviews</em>.</span></li>
+        <li><span class="n">02</span><span class="t">Conoscere la <em>GEO</em> — Generative Engine Optimization — e i metodi che funzionano.</span></li>
+        <li><span class="n">03</span><span class="t">Orientarsi nello stack <em>Martech</em> 2025-2026.</span></li>
+        <li><span class="n">04</span><span class="t">Distinguere AI per i <em>dati</em> da AI per i <em>contenuti</em>.</span></li>
+        <li><span class="n">05</span><span class="t">Applicare tutto questo al fashion luxury e all'<em>education marketing</em>.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Modulo 4 · SEO · GEO · Martech</div>
+    <div>N° 002 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 3 — DOMANDA =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Interactive · alzata di mano</div>
+  </div>
+  <div class="body-wrap">
+    <div class="q-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">Punto di partenza — una domanda</div>
+        <h2 class="display">Quante volte avete<br/>cercato qualcosa su<br/><span class="it-rosso">ChatGPT</span> invece che<br/>su Google, questa<br/>settimana?</h2>
+      </div>
+      <div class="q-options">
+        <div class="q-card"><div class="ql">Opzione · A</div><div class="qn">Mai.</div><div class="ql">Solo Google</div></div>
+        <div class="q-card"><div class="ql">Opzione · B</div><div class="qn">1 — 5</div><div class="ql">qualche volta</div></div>
+        <div class="q-card"><div class="ql">Opzione · C</div><div class="qn">5 — 20</div><div class="ql">spesso</div></div>
+        <div class="q-card rosso"><div class="ql">Opzione · D</div><div class="qn">Più<br/>che Google.</div><div class="ql">è il mio default</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Slide interattiva · 2 min</div>
+    <div>N° 003 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 4 — SEO non è morta =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · SEO 2025-2026</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Cosa pretende Google nel 2026</div>
+        <h2 class="display">La SEO non è morta —<br/>è diventata più<br/><span class="it-rosso">severa</span>.</h2>
+        <p class="lede">Helpful Content Update integrato nel core algorithm dal marzo 2024: ora è un segnale permanente. Le category travel e fashion review hanno subito drop fino al 90%.</p>
+        <div class="source">Google Search Liaison 2024 · Search Engine Land 2024 · Amsive / Lily Ray 2024</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">45<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">gg</span></div><div class="lab">durata March 2024 Core Update — il più lungo della storia</div></li>
+        <li><div class="big">-40 / 45%</div><div class="lab">obiettivo dichiarato di riduzione contenuti "unhelpful"</div></li>
+        <li><div class="big" style="color:var(--rosso); font-style:italic;">-90%</div><div class="lab">drop di visibilità subìto da fashion review e travel</div></li>
+        <li><div class="big">2024 →</div><div class="lab">Helpful Content è ora un <em>segnale permanente</em></div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO</div>
+    <div>N° 004 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 5 — EEAT =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · EEAT</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Experience · Expertise · Authoritativeness · Trustworthiness</div>
+      <h2 class="display" style="font-size:88px;">EEAT, applicato<br/>a un brand <span class="it-rosso">fashion</span>.</h2>
+    </div>
+    <div class="matrix">
+      <div class="matrix-cell">
+        <div class="role">N° 01 — Experience</div>
+        <h3>Esperienza</h3>
+        <div class="body">Backstage, foto originali, contenuti girati dal vivo. Il "dietro le quinte" come prova di first-hand experience.</div>
+        <div class="ex">Behind the seams · BTS</div>
+      </div>
+      <div class="matrix-cell">
+        <div class="role">N° 02 — Expertise</div>
+        <h3>Competenza</h3>
+        <div class="body">Articoli firmati da designer, buyer, docenti — con bio leggibile e credenziali.</div>
+        <div class="ex">Author bylines · CV</div>
+      </div>
+      <div class="matrix-cell">
+        <div class="role">N° 03 — Authority</div>
+        <h3>Autorità</h3>
+        <div class="body">Citazioni Vogue, BoF, WWD. Presenza su Wikipedia: la fonte più citata dagli LLM.</div>
+        <div class="ex">Press · Wikipedia</div>
+      </div>
+      <div class="matrix-cell">
+        <div class="role">N° 04 — Trust</div>
+        <h3>Fiducia</h3>
+        <div class="body">HTTPS, About-Us trasparente, recensioni verificate, indirizzi reali per ogni campus.</div>
+        <div class="ex">Trustpilot · Schema markup</div>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:48px; align-items:center;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:26px; line-height:1.35; margin:0; color:var(--ink-2);">Search Quality Rater Guidelines aggiornate al <em style="color:var(--rosso);">11 settembre 2025</em> — 182 pagine.<br/><span style="font-style:normal; color:var(--ink); font-family:var(--font-body); font-size:18px;">Nessun "EEAT score": è un set di segnali che orientano l'algoritmo.</span></p>
+      <div class="source">Google Search Quality Rater Guidelines · Sep 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO</div>
+    <div>N° 005 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 6 — Core Web Vitals =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Core Web Vitals</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">I tre parametri che spostano il ranking</div>
+      <h2 class="display" style="font-size:88px;">Velocità.<br/>Reattività.<br/><span class="it-rosso">Stabilità</span>.</h2>
+    </div>
+    <div class="cwv-table">
+      <div class="cwv-cell">
+        <div class="metric">N° 01 — LCP</div>
+        <h3>Largest<br/>Contentful Paint</h3>
+        <p style="font-family:var(--font-body); font-size:16px; line-height:1.5; color:var(--ink-2); margin:0 0 24px;">Tempo di caricamento del contenuto principale visibile.</p>
+        <div class="threshold">
+          <div><div class="lab">Good</div><div class="v good">≤&nbsp;2,5s</div></div>
+          <div><div class="lab">Poor</div><div class="v poor">&gt;&nbsp;4,0s</div></div>
+        </div>
+      </div>
+      <div class="cwv-cell">
+        <div class="metric">N° 02 — INP</div>
+        <h3>Interaction<br/>to Next Paint</h3>
+        <p style="font-family:var(--font-body); font-size:16px; line-height:1.5; color:var(--ink-2); margin:0 0 24px;">Reattività agli input utente. Sostituisce FID dal 12 marzo 2024.</p>
+        <div class="threshold">
+          <div><div class="lab">Good</div><div class="v good">≤&nbsp;200ms</div></div>
+          <div><div class="lab">Poor</div><div class="v poor">&gt;&nbsp;500ms</div></div>
+        </div>
+      </div>
+      <div class="cwv-cell">
+        <div class="metric">N° 03 — CLS</div>
+        <h3>Cumulative<br/>Layout Shift</h3>
+        <p style="font-family:var(--font-body); font-size:16px; line-height:1.5; color:var(--ink-2); margin:0 0 24px;">Stabilità visiva: quanto il layout salta durante il caricamento.</p>
+        <div class="threshold">
+          <div><div class="lab">Good</div><div class="v good">≤&nbsp;0,1</div></div>
+          <div><div class="lab">Poor</div><div class="v poor">&gt;&nbsp;0,25</div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:48px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: 1fr 1fr 1fr; gap:32px; align-items:center;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">Compliance globale</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:1; letter-spacing:-0.015em;"><span class="it-rosso">47%</span></div>
+        <div style="font-family:var(--font-body); font-size:16px; color:var(--ink-2); margin-top:8px;">dei siti rispetta tutte e tre le soglie nel 2025</div>
+      </div>
+      <p style="font-family:var(--font-display); font-style:italic; font-size:22px; line-height:1.35; margin:0; color:var(--ink-2); max-width:600px;">I siti luxury — immagini hi-res, video lookbook, font custom — sono particolarmente penalizzati su LCP e CLS.</p>
+      <div class="source" style="margin:0;">CrUX 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO</div>
+    <div>N° 006 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 7 — CTR change =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · La SERP è cambiata</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">La regola d'oro della SERP è cambiata</div>
+      <h2 class="display" style="font-size:88px;">Cosa vale, oggi,<br/>una posizione <span class="it-rosso">#1</span>.</h2>
+    </div>
+    <div class="ctr-grid">
+      <div class="ctr-col before">
+        <div class="eyebrow" style="margin-bottom:24px;">Pre-AI · Backlinko 2025</div>
+        <h4>Il vecchio ordine</h4>
+        <div class="ctr-row"><div class="pos">#1</div><div class="ctr-bar"><span style="width:90%"></span></div><div class="v">27,6%</div></div>
+        <div class="ctr-row"><div class="pos">#2</div><div class="ctr-bar"><span style="width:55%"></span></div><div class="v">15,8%</div></div>
+        <div class="ctr-row"><div class="pos">#3</div><div class="ctr-bar"><span style="width:38%"></span></div><div class="v">11,0%</div></div>
+        <div class="ctr-row"><div class="pos">Top 3</div><div class="ctr-bar"><span style="width:100%"></span></div><div class="v">54,4%</div></div>
+      </div>
+      <div class="ctr-col after">
+        <div class="eyebrow" style="margin-bottom:24px; color:#ffffffcc;">Post AI Overviews</div>
+        <h4>Il nuovo ordine</h4>
+        <div class="ctr-row"><div class="pos">#1</div><div class="ctr-bar"><span style="width:60%"></span></div><div class="v">19%</div></div>
+        <div class="ctr-row"><div class="pos">#1 (dic 25)</div><div class="ctr-bar"><span style="width:38%"></span></div><div class="v">-58%</div></div>
+        <div class="ctr-row"><div class="pos">#6 — 10</div><div class="ctr-bar"><span style="width:48%"></span></div><div class="v">+30,6%</div></div>
+        <div class="ctr-row"><div class="pos">#1 → drop</div><div class="ctr-bar"><span style="width:32%"></span></div><div class="v">-32%</div></div>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: 1.2fr 1fr; gap:48px; align-items:center;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:36px; line-height:1.25; margin:0; color:var(--ink);">Ranking <em style="color:var(--rosso); font-style:italic;">#1</em> oggi vale meno di quanto valeva la posizione <em>#5</em> nel 2020.</p>
+      <div class="source" style="margin:0;">Backlinko 2025 · GrowthSRC 2024-2025 · Ahrefs dicembre 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO</div>
+    <div>N° 007 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 8 — Zero-click =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Zero-click</div>
+  </div>
+  <div class="body-wrap">
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">Zero-click search</div>
+        <div class="num" style="font-size:480px;">60<span class="unit" style="font-size:120px;">%</span></div>
+      </div>
+      <div class="side">
+        <p class="lab">Quasi 6 ricerche su 10 finiscono <em style="color:var(--rosso);">senza click</em> esterno (USA, 2025).</p>
+        <ul>
+          <li><span class="yr">2024</span><span>58,5% delle ricerche USA finisce senza click esterno</span></li>
+          <li><span class="yr">2025</span><span>60% — soglia simbolica superata</span></li>
+          <li><span class="yr">Mar '24</span><span>44,2% click verso siti esterni</span></li>
+          <li><span class="yr">Mar '25</span><span>40,3% — flusso in continua erosione</span></li>
+        </ul>
+        <p style="font-family:var(--font-display); font-style:italic; font-size:22px; line-height:1.4; margin-top:24px; color:var(--ink-2);">Se non sei dentro la risposta — snippet, AI Overview, panel — il traffico non passa più dal tuo sito.</p>
+        <div class="source">SparkToro / Datos 2024 · Search Engine Land 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO</div>
+    <div>N° 008 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 9 — Local SEO =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Local SEO</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">L'oasi che resta</div>
+        <h2 class="display">Il <span class="it-rosso">local</span><br/>è ancora un'isola<br/>di traffico organico.</h2>
+        <p class="lede">Per un istituto multi-sede come Marangoni — Milano, Firenze, Parigi, Londra, NY, Miami, Mumbai, Shanghai — il local SEO è un vantaggio strutturale. Ogni campus è una local search a sé.</p>
+        <div class="source">Backlinko · SOCi · Ahrefs novembre 2025</div>
+      </div>
+      <div>
+        <ul class="data-list">
+          <li><div class="big">7,9%</div><div class="lab">delle local search triggera AI Overviews</div></li>
+          <li><div class="big">42%</div><div class="lab">CTR del Local Pack</div></li>
+          <li><div class="big">+126%</div><div class="lab">traffico per le aziende nel Local 3-Pack</div></li>
+          <li><div class="big">+93%</div><div class="lab">azioni · chiamate, direzioni</div></li>
+        </ul>
+        <div style="margin-top:32px; border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+          <div class="eyebrow" style="margin-bottom:12px;">Best practice multi-sede</div>
+          <ul style="list-style:none; padding:0; margin:0;">
+            <li style="font-family:var(--font-body); font-size:17px; line-height:1.5; padding:8px 0;">— Una <em>Google Business Profile</em> per campus</li>
+            <li style="font-family:var(--font-body); font-size:17px; line-height:1.5; padding:8px 0;">— Pagine <code style="font-family:var(--font-mono); font-size:14px;">/campus/[city]</code> con schema EducationalOrganization + Place</li>
+            <li style="font-family:var(--font-body); font-size:17px; line-height:1.5; padding:8px 0;">— Recensioni studenti localizzate</li>
+            <li style="font-family:var(--font-body); font-size:17px; line-height:1.5; padding:8px 0;">— Contenuti localizzati IT, EN, FR, ZH, AR</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO</div>
+    <div>N° 009 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 10 — GEO definition =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · GEO · Generative Engine Optimization</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Da SEO a GEO</div>
+      <h2 class="display" style="font-size:180px;">SEO <span style="font-style:italic; color:var(--rosso);">→</span> GEO<span style="color:var(--rosso); font-style:italic;">.</span></h2>
+    </div>
+    <div class="vs-table">
+      <div class="vs-col">
+        <div class="h-meta">N° 01 — il vecchio</div>
+        <h3>SEO</h3>
+        <ul>
+          <li>Ottimizzare per ranking nei <em>10 blue link</em></li>
+          <li>Si misurano i <em>click</em></li>
+          <li>Engine: <em>Google</em>, <em>Bing</em></li>
+          <li>Keyword + backlink + speed</li>
+        </ul>
+      </div>
+      <div class="vs-col rosso-c">
+        <div class="h-meta">N° 02 — il presente</div>
+        <h3>GEO</h3>
+        <ul>
+          <li>Essere <em>citati, sintetizzati, menzionati</em> nelle risposte AI</li>
+          <li>Si misurano <em>share of voice</em> e <em>citation rate</em></li>
+          <li>Engine: <em>ChatGPT</em>, Perplexity, Gemini, AI Overviews, Claude</li>
+          <li>Statistiche + quote + Wikipedia + Reddit</li>
+        </ul>
+      </div>
+    </div>
+    <p style="font-family:var(--font-display); font-style:italic; font-size:28px; line-height:1.3; margin:24px 0 0; color:var(--ink-2); text-align:center;">Non è il futuro. È già il <em style="color:var(--rosso);">presente</em>.</p>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 010 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 11 — Paper =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Il paper fondante</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Aggarwal et al.</div>
+        <h2 class="display"><em style="font-style:italic;">"GEO:<br/>Generative Engine<br/>Optimization"</em></h2>
+        <p class="lede">Princeton, Georgia Tech, Allen AI. Pubblicato a KDD 2024 Barcellona — la prima formalizzazione accademica della disciplina.</p>
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); color:var(--ink-mute); margin-top:24px;">arXiv:2311.09735 · doi 10.1145/3637528.3671900</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">+40%</div><div class="lab">aumento massimo di visibilità nelle risposte applicando le tecniche GEO</div></li>
+        <li><div class="big">10K</div><div class="lab">query nel benchmark <em>GEO-BENCH</em></div></li>
+        <li><div class="big">9</div><div class="lab">domini coperti nel benchmark</div></li>
+        <li><div class="big">Nov '23</div><div class="lab">prima pubblicazione · KDD 2024 Barcellona</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 011 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 12 — 9 metodi =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · I 9 metodi testati</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Cosa funziona, cosa no</div>
+      <h2 class="display" style="font-size:88px;">I nove metodi —<br/>e il <span class="it-rosso">verdetto</span>.</h2>
+    </div>
+    <div class="geo-table">
+      <div class="geo-head">Metodo</div>
+      <div class="geo-head">Effetto</div>
+      <div class="geo-head">Verdetto</div>
+
+      <div class="row win" style="display:contents;">
+        <div class="geo-cell" style="background:var(--paper-2); font-weight:500;"><strong>Statistics Addition</strong></div>
+        <div class="geo-cell metric" style="background:var(--paper-2);">+22 / 41%</div>
+        <div class="geo-cell" style="background:var(--paper-2);"><span class="level top">Top performer</span></div>
+      </div>
+
+      <div class="row win" style="display:contents;">
+        <div class="geo-cell" style="background:var(--paper-2); font-weight:500;"><strong>Quotation Addition</strong> · citazioni di esperti</div>
+        <div class="geo-cell metric" style="background:var(--paper-2);">↑ alto</div>
+        <div class="geo-cell" style="background:var(--paper-2);"><span class="level top">Top performer</span></div>
+      </div>
+
+      <div class="geo-cell">Authoritative Tone</div>
+      <div class="geo-cell metric">↑</div>
+      <div class="geo-cell"><span class="level good">Buono</span></div>
+
+      <div class="geo-cell">Citing Sources</div>
+      <div class="geo-cell metric">↑</div>
+      <div class="geo-cell"><span class="level good">Buono</span></div>
+
+      <div class="geo-cell">Fluency Optimization</div>
+      <div class="geo-cell metric">↑ in combo</div>
+      <div class="geo-cell"><span class="level good">Buono in combinata</span></div>
+
+      <div class="geo-cell">Easy-to-Understand</div>
+      <div class="geo-cell metric">~</div>
+      <div class="geo-cell"><span class="level marg">Marginale</span></div>
+
+      <div class="geo-cell">Technical Terms</div>
+      <div class="geo-cell metric">~</div>
+      <div class="geo-cell"><span class="level marg">Marginale</span></div>
+
+      <div class="geo-cell">Unique Words</div>
+      <div class="geo-cell metric">~</div>
+      <div class="geo-cell"><span class="level marg">Marginale</span></div>
+
+      <div class="geo-cell row-end" style="border-bottom:0;"><strong>Keyword Stuffing</strong></div>
+      <div class="geo-cell metric row-end" style="border-bottom:0;">↓</div>
+      <div class="geo-cell row-end" style="border-bottom:0;"><span class="level bad">Peggiora</span></div>
+    </div>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:48px; align-items:center;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:32px; line-height:1.3; margin:0; color:var(--ink-2);">Combinazione vincente: <em style="color:var(--rosso);">Fluency Optimization + Statistics Addition</em>.</p>
+      <p style="font-family:var(--font-body); font-size:18px; line-height:1.5; margin:0;">La SEO classica fatta di keyword stuffing non solo non aiuta — danneggia.</p>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 012 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 13 — ChatGPT growth =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Adoption AI assistant</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">ChatGPT, da 0 a 900M utenti settimanali</div>
+      <h2 class="display" style="font-size:88px;">39 mesi —<br/>la curva più <span class="it-rosso">veloce</span><br/>della storia tech.</h2>
+    </div>
+    <div class="growth-chart" style="margin-top:32px;">
+      <svg viewBox="0 0 1700 380" preserveAspectRatio="none" style="position:absolute; inset:0; width:100%; height:100%;">
+        <defs>
+          <linearGradient id="g1" x1="0" x2="0" y1="0" y2="1">
+            <stop offset="0%" stop-color="#8C2A1F" stop-opacity="0.2"/>
+            <stop offset="100%" stop-color="#8C2A1F" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        <path d="M 60 360 L 200 340 L 480 320 L 800 220 L 1080 150 L 1300 90 L 1500 50 L 1640 20 L 1640 380 L 60 380 Z" fill="url(#g1)"/>
+        <path d="M 60 360 L 200 340 L 480 320 L 800 220 L 1080 150 L 1300 90 L 1500 50 L 1640 20" stroke="#8C2A1F" stroke-width="3" fill="none"/>
+        <circle cx="60" cy="360" r="6" fill="#131110"/>
+        <circle cx="200" cy="340" r="6" fill="#131110"/>
+        <circle cx="480" cy="320" r="6" fill="#131110"/>
+        <circle cx="800" cy="220" r="6" fill="#131110"/>
+        <circle cx="1080" cy="150" r="6" fill="#8C2A1F"/>
+        <circle cx="1300" cy="90" r="6" fill="#8C2A1F"/>
+        <circle cx="1500" cy="50" r="6" fill="#8C2A1F"/>
+        <circle cx="1640" cy="20" r="8" fill="#8C2A1F"/>
+      </svg>
+      <div class="growth-pt" style="left:3.5%; top:96%;"><div class="v">0</div><div class="lab">Nov '22</div></div>
+      <div class="growth-pt" style="left:11.7%; top:90%;"><div class="v">100M</div><div class="lab">Gen '23</div></div>
+      <div class="growth-pt" style="left:28%; top:84%;"><div class="v">~200M</div><div class="lab">Sett '24</div></div>
+      <div class="growth-pt" style="left:47%; top:58%;"><div class="v">400M</div><div class="lab">Feb '25</div></div>
+      <div class="growth-pt" style="left:63.5%; top:40%;"><div class="v">700M</div><div class="lab">Lug '25</div></div>
+      <div class="growth-pt" style="left:76.5%; top:24%;"><div class="v">800M</div><div class="lab">Ott '25</div></div>
+      <div class="growth-pt" style="left:88.2%; top:13%;"><div class="v">900M</div><div class="lab">Feb '26</div></div>
+    </div>
+    <div style="margin-top:80px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: 1fr 1fr; gap:48px; align-items:center;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">Volume al giorno</div>
+        <div style="font-family:var(--font-display); font-size:88px; line-height:1; letter-spacing:-0.02em;"><span class="it-rosso">2,5</span><span style="font-size:32px; color:var(--ink-mute); padding-left:8px;">miliardi</span></div>
+        <div style="font-family:var(--font-body); font-size:17px; color:var(--ink-2); margin-top:8px;">prompt processati al giorno · luglio 2025</div>
+      </div>
+      <div class="source">OpenAI · Sam Altman DevDay, 6 ottobre 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 013 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 14 — Market share donut =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Quote di mercato AI chatbot</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Gennaio 2026</div>
+      <h2 class="display" style="font-size:88px;">La torta del mercato<br/>AI <span class="it-rosso">chatbot</span>.</h2>
+    </div>
+    <div class="donut-wrap">
+      <div class="donut">
+        <div class="center">
+          <div class="t">Mercato</div>
+          <div class="v">100%</div>
+          <div class="t">Gen '26</div>
+        </div>
+      </div>
+      <ul class="legend">
+        <li><span class="swatch" style="background:var(--ink);"></span><span class="name">ChatGPT</span><span class="v">64,6%</span><span class="delta">era 86,7% YoY</span></li>
+        <li><span class="swatch" style="background:var(--rosso);"></span><span class="name">Google Gemini</span><span class="v">22%</span><span class="delta up">+300% YoY</span></li>
+        <li><span class="swatch" style="background:var(--acciaio);"></span><span class="name">DeepSeek</span><span class="v">3,7 — 4%</span><span class="delta">nuovo entrante</span></li>
+        <li><span class="swatch" style="background:var(--ottone);"></span><span class="name">Grok</span><span class="v">3,4%</span><span class="delta">—</span></li>
+        <li><span class="swatch" style="background:var(--ink-2);"></span><span class="name">Claude</span><span class="v">2,1%</span><span class="delta">—</span></li>
+        <li><span class="swatch" style="background:var(--rosso-ink);"></span><span class="name">Perplexity</span><span class="v">1,9%</span><span class="delta up">+370% YoY</span></li>
+        <li><span class="swatch" style="background:var(--ink-mute);"></span><span class="name">Microsoft Copilot</span><span class="v">1,1%</span><span class="delta">—</span></li>
+      </ul>
+    </div>
+    <div style="margin-top:24px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:flex; justify-content:space-between; align-items:end;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.3; margin:0; color:var(--ink-2); max-width:1100px;">Mercato in fortissima evoluzione: <em style="color:var(--rosso);">ChatGPT ha perso 22 punti in 12 mesi</em>. La GEO non può ottimizzare per un solo engine.</p>
+      <div class="source" style="margin:0;">Similarweb · gennaio 2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 014 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 15 — Gartner quote =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Pull-quote · Gartner</div>
+  </div>
+  <div class="pull-quote-slide">
+    <div class="eyebrow" style="margin-bottom:48px;">Predizione Gartner · 19 febbraio 2024</div>
+    <blockquote>Entro il <span class="it-rosso">2026</span>, il volume di ricerca dei motori tradizionali calerà del <span class="it-rosso">25%</span>.</blockquote>
+    <div class="attr">Alan Antin · VP Analyst · Gartner</div>
+    <div style="margin-top:64px; display:grid; grid-template-columns: 1fr 1fr; gap:48px; width:100%;">
+      <div style="border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+        <div class="eyebrow" style="margin-bottom:8px;">Aggiornamento</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:1; letter-spacing:-0.015em;"><span class="it-rosso">-50%</span></div>
+        <div style="font-family:var(--font-body); font-size:18px; color:var(--ink-2); margin-top:8px;">del traffico organico entro il 2028, secondo le revisioni successive</div>
+      </div>
+      <div style="border-top: var(--hairline) solid var(--ink); padding-top:16px;">
+        <div class="eyebrow" style="margin-bottom:8px;">Domanda all'aula</div>
+        <div style="font-family:var(--font-display); font-style:italic; font-size:28px; line-height:1.3;">Se il <em style="color:var(--rosso);">25%</em> del traffico Google sparisce — dove finisce?</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 015 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 16 — Best practice citation =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Best practice GEO</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Cosa premia ChatGPT, Perplexity, Gemini</div>
+      <h2 class="display" style="font-size:88px;">Come farsi <span class="it-rosso">citare</span><br/>dagli LLM.</h2>
+    </div>
+    <table class="tools-table" style="margin-top:32px;">
+      <thead>
+        <tr><th style="width:35%;">Tattica</th><th>Evidenza</th><th style="width:18%;">Effetto</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><span class="tn">Statistiche e dati quantitativi</span></td><td>Aggarwal et al. — primo predittore di citation</td><td><span style="font-family:var(--font-display); font-size:28px; color:var(--rosso);">+22 / 41%</span></td></tr>
+        <tr><td><span class="tn">Quote di esperti</span></td><td>Authority signal forte: nome + ruolo + virgolette</td><td><span style="font-family:var(--font-display); font-size:28px; color:var(--rosso);">Top</span></td></tr>
+        <tr><td><span class="tn">Domain authority alta</span></td><td>Siti con 32K+ referring domain</td><td><span style="font-family:var(--font-display); font-size:28px;">3,5 ×</span></td></tr>
+        <tr><td><span class="tn">Brand mention su Reddit / Quora</span></td><td>Discussion forum sono fonti privilegiate</td><td><span style="font-family:var(--font-display); font-size:28px;">4 ×</span></td></tr>
+        <tr><td><span class="tn">Profili Trustpilot / G2 / Capterra</span></td><td>Review aggregator come trust signal</td><td><span style="font-family:var(--font-display); font-size:28px;">3 ×</span></td></tr>
+        <tr><td><span class="tn">Wikipedia presence</span></td><td>Fonte #1 citata in ChatGPT</td><td><span style="font-family:var(--font-display); font-size:28px; color:var(--rosso);">7,8%</span></td></tr>
+        <tr><td><span class="tn">Schema markup, FAQ</span></td><td>Migliora estrazione semantica</td><td><span style="font-family:var(--font-display); font-size:28px;">↑</span></td></tr>
+        <tr><td style="border-bottom:0;"><span class="tn">Listicle "Best X for Y"</span></td><td style="border-bottom:0;">Formato dominante per query di product discovery</td><td style="border-bottom:0;"><span style="font-family:var(--font-display); font-size:28px;">↑↑</span></td></tr>
+      </tbody>
+    </table>
+    <div class="source" style="margin-top:24px;">Aggarwal et al. 2024 · SE Ranking novembre 2025 · Profound giugno 2025</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 016 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 17 — Conversion =========================== -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Il KPI nascosto</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Il vero KPI da guardare</div>
+      <h2 class="display" style="font-size:88px; color:var(--paper);">Visitatori da ChatGPT<br/>convertono <span style="color:#E8C9A1; font-style:italic;">9×</span> meglio<br/>del traffico organico.</h2>
+    </div>
+    <div class="conv-bars" style="margin-top:32px;">
+      <div class="conv-row r" style="border-top-color:#ffffff22;">
+        <div class="name" style="color:var(--paper);"><strong>ChatGPT</strong></div>
+        <div class="bar" style="background:#ffffff14; border-color:#ffffff33;"><span style="width:90%; background:#E8C9A1;"></span></div>
+        <div class="v" style="color:#E8C9A1; font-style:italic;">15,9%</div>
+      </div>
+      <div class="conv-row" style="border-top-color:#ffffff22;">
+        <div class="name" style="color:var(--paper);"><strong>Perplexity</strong></div>
+        <div class="bar" style="background:#ffffff14; border-color:#ffffff33;"><span style="width:60%; background:var(--paper);"></span></div>
+        <div class="v" style="color:var(--paper);">10,5%</div>
+      </div>
+      <div class="conv-row" style="border-top-color:#ffffff22;">
+        <div class="name" style="color:var(--paper);">Claude</div>
+        <div class="bar" style="background:#ffffff14; border-color:#ffffff33;"><span style="width:28%; background:var(--paper);"></span></div>
+        <div class="v" style="color:var(--paper);">5%</div>
+      </div>
+      <div class="conv-row" style="border-top-color:#ffffff22;">
+        <div class="name" style="color:var(--paper);">Gemini</div>
+        <div class="bar" style="background:#ffffff14; border-color:#ffffff33;"><span style="width:17%; background:var(--paper);"></span></div>
+        <div class="v" style="color:var(--paper);">3%</div>
+      </div>
+      <div class="conv-row" style="border-top-color:#ffffff22; border-bottom-color:#ffffff22;">
+        <div class="name" style="color:#ffffff99;">Google organico — benchmark</div>
+        <div class="bar" style="background:#ffffff14; border-color:#ffffff33;"><span style="width:10%; background:#ffffff60;"></span></div>
+        <div class="v" style="color:#ffffff99;">1,76%</div>
+      </div>
+    </div>
+    <div style="margin-top:24px; padding-top:16px; border-top: var(--hairline) solid #ffffff22; display:grid; grid-template-columns: 1fr 1fr; gap:48px;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:22px; line-height:1.35; margin:0; color:var(--paper);">Sessioni AI-referred <em style="color:#E8C9A1;">+527%</em> YoY. Traffico LLM = meno volume, ma molto più qualificato.</p>
+      <div class="source" style="margin:0;">Seer / Semrush giugno-luglio 2025 · position.digital 2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 017 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 18 — Tools =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Tool GEO commerciali</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Mappa 2026 dei tool</div>
+      <h2 class="display" style="font-size:88px;">Misurare la <span class="it-rosso">visibilità</span><br/>nelle risposte AI.</h2>
+    </div>
+    <table class="tools-table" style="margin-top:32px;">
+      <thead>
+        <tr>
+          <th style="width:18%;">Tool</th>
+          <th style="width:50%;">Cosa misura</th>
+          <th style="width:18%;">Pricing</th>
+          <th>Uso ideale</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tn">Profound</span></td>
+          <td>Share of voice ChatGPT, Claude, Gemini, Perplexity. Database 400M+ prompt</td>
+          <td class="pricing">da $499 / mese</td>
+          <td>Brand luxury · enterprise</td>
+        </tr>
+        <tr>
+          <td><span class="tn">AthenaHQ</span></td>
+          <td>GEO score unificato. Fondato da ex-Google Search / DeepMind</td>
+          <td class="pricing">$295 / mese</td>
+          <td>Mid-market</td>
+        </tr>
+        <tr>
+          <td><span class="tn">Peec AI</span></td>
+          <td>Visibility, sentiment heatmap, competitor analysis</td>
+          <td class="pricing">~$99 / mese</td>
+          <td>SMB · pilot</td>
+        </tr>
+        <tr>
+          <td><span class="tn">Otterly.AI</span></td>
+          <td>Brand mention su AIO, ChatGPT, Perplexity, Gemini, Copilot</td>
+          <td class="pricing">accessibile</td>
+          <td>Test rapidi</td>
+        </tr>
+        <tr>
+          <td style="border-bottom:0;"><span class="tn">Semrush AI Visibility Toolkit</span></td>
+          <td style="border-bottom:0;">Add-on della suite Semrush · settembre 2025</td>
+          <td class="pricing" style="border-bottom:0;">add-on</td>
+          <td style="border-bottom:0;">Chi già usa Semrush</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid var(--ink);">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:26px; line-height:1.35; margin:0; color:var(--ink-2);">Non serve sceglierne uno — serve <em style="color:var(--rosso);">capire</em> che misurare la GEO è ormai possibile.</p>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 018 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 19 — Martech jungle =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Martech</div>
+  </div>
+  <div class="body-wrap">
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">La giungla Martech</div>
+        <div class="num" style="font-size:340px;">15.384<span class="unit" style="font-size:60px;">tool</span></div>
+        <p style="font-family:var(--font-display); font-style:italic; font-size:32px; line-height:1.3; max-width:900px; margin-top:16px;">Dieci volte tanti rispetto a 14 anni fa.</p>
+      </div>
+      <div class="side">
+        <ul>
+          <li><span class="yr">2011</span><span>150 tool · l'inizio della categoria</span></li>
+          <li><span class="yr">2025</span><span>15.384 tool · +9% YoY</span></li>
+          <li><span class="yr">+10.156%</span><span>crescita totale 2011 → 2025 · 100x</span></li>
+          <li><span class="yr">+2.489</span><span>nuovi tool nel 2025</span></li>
+          <li><span class="yr">-1.211</span><span>tool rimossi · churn 8,6%</span></li>
+          <li><span class="yr">Driver</span><span>ondata di prodotti AI-native 2024-2025</span></li>
+        </ul>
+        <div class="source">Scott Brinker × Frans Riemersma · State of Martech 2025</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Martech</div>
+    <div>N° 019 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 20 — Spend =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Gartner CMO Spend Survey 2025</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Quanto si spende, dove si spende</div>
+      <h2 class="display" style="font-size:88px;">Il budget si <span class="it-rosso">contrae</span>,<br/>la complessità no.</h2>
+    </div>
+    <div class="spend-grid">
+      <div class="spend-cell">
+        <div class="lab">Budget marketing</div>
+        <div class="v">7,7<span class="unit">%</span></div>
+        <div class="desc">dei ricavi · stabile sul 2024</div>
+      </div>
+      <div class="spend-cell" style="background:var(--ink); color:var(--paper); border-color:var(--ink);">
+        <div class="lab" style="color:#ffffff99;">Quota Martech</div>
+        <div class="v" style="color:var(--paper);">22,4<span class="unit" style="color:#ffffff99;">%</span></div>
+        <div class="desc" style="color:#ffffffd0;">era 25,4% nel 2023 — minimo da 10 anni</div>
+      </div>
+      <div class="spend-cell" style="background:var(--rosso); color:var(--paper); border-color:var(--rosso);">
+        <div class="lab" style="color:#ffffffaa;">Paid media</div>
+        <div class="v" style="color:var(--paper);">30,6<span class="unit" style="color:#ffffffaa;">%</span></div>
+        <div class="desc" style="color:#ffffffe0;">in crescita · l'ad-spend torna a salire</div>
+      </div>
+    </div>
+    <div style="margin-top:48px; padding-top:24px; border-top: var(--hairline) solid var(--ink); display:grid; grid-template-columns: 1fr 1fr 1fr; gap:32px;">
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">CMO insoddisfatti</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:1; letter-spacing:-0.015em;"><span class="it-rosso">59%</span></div>
+        <div style="font-family:var(--font-body); font-size:16px; color:var(--ink-2); margin-top:8px;">dichiara budget insufficiente per la strategia 2025</div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">ROI GenAI · efficienza tempo</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:1; letter-spacing:-0.015em;">49%</div>
+        <div style="font-family:var(--font-body); font-size:16px; color:var(--ink-2); margin-top:8px;">dei marketer segnala risparmi di tempo</div>
+      </div>
+      <div>
+        <div class="eyebrow" style="margin-bottom:8px;">ROI GenAI · efficienza costo</div>
+        <div style="font-family:var(--font-display); font-size:64px; line-height:1; letter-spacing:-0.015em;">40%</div>
+        <div style="font-family:var(--font-body); font-size:16px; color:var(--ink-2); margin-top:8px;">segnala riduzione di costi operativi</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Martech</div>
+    <div>N° 020 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 21 — Cookie =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Cookie deprecation</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Il dietrofront di Google</div>
+        <h2 class="display">I cookie 3rd-party<br/>non <span class="it-rosso">muoiono</span> più.</h2>
+        <p class="lede">Dopo cinque anni di "stiamo per ucciderli", Google rinuncia. Ma il first-party data resta priorità #1: ad blocker, ITP Safari, GDPR/CCPA continuano a erodere il tracking.</p>
+        <div class="source">Anthony Chavez · VP Privacy Sandbox · 22 luglio 2024 · OneTrust 2025</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">22.07<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">2024</span></div><div class="lab">Google abbandona ufficialmente la deprecazione</div></li>
+        <li><div class="big">Apr '25</div><div class="lab">conferma: niente prompt aggiuntivo, cookie restano abilitati di default</div></li>
+        <li><div class="big">~67%</div><div class="lab">market share browser di Chrome</div></li>
+        <li><div class="big" style="color:var(--rosso); font-style:italic;">First-party<br/>data</div><div class="lab">resta priorità #1 strategica · l'erosione di tracking continua per altre vie</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Martech</div>
+    <div>N° 021 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 22 — AI adoption =========================== -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · AI adoption nel marketing</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Tre numeri da ricordare</div>
+      <h2 class="display" style="color:var(--paper); font-size:96px;">L'AI nel marketing<br/>non è più <span class="it-rosso">opzionale</span>.</h2>
+    </div>
+    <div class="spend-grid" style="margin-top:64px;">
+      <div class="spend-cell" style="background:#ffffff10; color:var(--paper); border-color:#ffffff44;">
+        <div class="lab" style="color:#ffffff99;">Marketer che ha adottato AI</div>
+        <div class="v" style="color:var(--paper);">75<span class="unit" style="color:#ffffff99;">%</span></div>
+        <div class="desc" style="color:#ffffffcc;">Salesforce State of Marketing 2025-2026</div>
+      </div>
+      <div class="spend-cell" style="background:var(--rosso); color:var(--paper); border-color:var(--rosso);">
+        <div class="lab" style="color:#ffffffaa;">Già impattato dal proprio ruolo</div>
+        <div class="v" style="color:var(--paper);">92<span class="unit" style="color:#ffffffaa;">%</span></div>
+        <div class="desc" style="color:#ffffffe0;">HubSpot 2025</div>
+      </div>
+      <div class="spend-cell" style="background:#E8C9A1; color:var(--ink); border-color:#E8C9A1;">
+        <div class="lab" style="color:var(--ink-2);">Organizzazioni con GenAI in 1+ funzione</div>
+        <div class="v">71<span class="unit" style="color:var(--ink-mute);">%</span></div>
+        <div class="desc" style="color:var(--ink-2);">McKinsey State of AI 2025</div>
+      </div>
+    </div>
+    <div style="margin-top:48px; padding-top:24px; border-top: var(--hairline) solid #ffffff33; display:grid; grid-template-columns: 1fr 1fr 1fr; gap:48px;">
+      <p style="font-family:var(--font-body); font-size:18px; line-height:1.5; margin:0; color:#ffffffd0;">Marketing &amp; Sales è la funzione <em style="color:#E8C9A1;">#1</em> per adoption GenAI.</p>
+      <p style="font-family:var(--font-body); font-size:18px; line-height:1.5; margin:0; color:#ffffffd0;">75% di chi ha investito in AI riporta ROI <em style="color:#E8C9A1;">positivo</em> · solo 4% negativo.</p>
+      <p style="font-family:var(--font-body); font-size:18px; line-height:1.5; margin:0; color:#ffffffd0;">"AI High Performers" (~6% campione, 5%+ EBIT da AI) <em style="color:#E8C9A1;">3×</em> più probabili di aver ridisegnato i workflow.</p>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Martech</div>
+    <div>N° 022 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 23 — AI dati case study =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Case study · AI sui dati</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Quattro case study fashion ad alto impatto</div>
+      <h2 class="display" style="font-size:88px;">Quando l'AI sui dati<br/><span class="it-rosso">sposta i numeri</span>.</h2>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-card">
+        <div class="b-name">Stitch Fix</div>
+        <div class="b-tag">80+ data scientist · 75% box AI-driven</div>
+        <div class="b-action">Ogni styling box è generato da modelli predittivi su size, fit, taste preference. Il "brand" è l'algoritmo.</div>
+        <div class="b-result">+88%<span class="small">revenue 2020 → 2024 · $1,7B → $3,2B · AOV +40%</span></div>
+      </div>
+      <div class="brand-card dark">
+        <div class="b-name">Sephora</div>
+        <div class="b-tag">Color IQ + Virtual Artist</div>
+        <div class="b-action">AI shade matching + AR makeup. La consulenza in store ricreata digitalmente — funziona perché il dato è sensoriale.</div>
+        <div class="b-result">4 ×<span class="small">e-commerce 2016 → 2022 · $580M → $3B+ · ROI Dynamic Yield 6x</span></div>
+      </div>
+      <div class="brand-card rosso-c">
+        <div class="b-name">LVMH × Google Cloud</div>
+        <div class="b-tag">Demand forecasting · clienteling · agenti interni</div>
+        <div class="b-action">"Quiet tech": agenti AI per uso interno, mai customer-facing. La maison non parla AI ai clienti.</div>
+        <div class="b-result">40K+<span class="small">utenti interni / mese · 1,5M query mensili · 1.500 esperti formati in 4 anni</span></div>
+      </div>
+      <div class="brand-card">
+        <div class="b-name">Zalando</div>
+        <div class="b-tag">70% editorial Q4 2024 = AI</div>
+        <div class="b-action">Lo shooting fisico sostituito dalla generazione: il prodotto rimane reale, l'immagine no.</div>
+        <div class="b-result">3 — 4<span class="small">giorni anziché 6-8 settimane · costi -90%</span></div>
+      </div>
+    </div>
+    <div class="source" style="margin-top:24px;">HBR · Mission.org · Chiefaiofficer 2024-2025 · Harvard d3 · WWD 2025 · Reuters 2025</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Martech</div>
+    <div>N° 023 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 24 — GenAI activities =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · AI generativa</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Cosa stanno facendo i marketer con la GenAI</div>
+        <h2 class="display">Il <span class="it-rosso">55%</span><br/>indica content<br/>creation come uso #1.</h2>
+        <p class="lede">+12 punti YoY: nessun'altra attività cresce così rapidamente. Dietro c'è un'ammissione semplice — produrre contenuto è caro, ed è la prima cosa che si può delegare.</p>
+        <div class="source">HubSpot State of AI 2025</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">55%</div><div class="lab">content creation · uso AI #1</div></li>
+        <li><div class="big">46%</div><div class="lab">copywriting</div></li>
+        <li><div class="big">41%</div><div class="lab">outline / structure</div></li>
+        <li><div class="big">31% · 31%</div><div class="lab">ricerca · brainstorming</div></li>
+        <li><div class="big">81%</div><div class="lab">dichiara che GenAI <em>migliora</em> il proprio ruolo</div></li>
+        <li><div class="big">56%</div><div class="lab">il content AI-assisted performa meglio del non-assistito</div></li>
+        <li><div class="big">1 — 2<span style="font-size:24px; color:var(--ink-mute); padding-left:6px;">h/g</span></div><div class="lab">risparmio medio dichiarato</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · AI generativa</div>
+    <div>N° 024 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 25 — Toolkit =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Toolkit per modalità</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Aprile 2026</div>
+      <h2 class="display" style="font-size:88px;">Cosa <span class="it-rosso">usare</span><br/>per cosa.</h2>
+    </div>
+    <table class="tools-table" style="margin-top:32px;">
+      <thead>
+        <tr>
+          <th style="width:14%;">Modalità</th>
+          <th>Tool principali</th>
+          <th style="width:30%;">Note</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><span class="tn">Testo</span></td>
+          <td>ChatGPT · Claude · Gemini · Microsoft Copilot</td>
+          <td>Default ormai indistinguibile per l'utente medio</td>
+        </tr>
+        <tr>
+          <td><span class="tn">Immagini</span></td>
+          <td>Midjourney v6 / v7 · DALL-E 3 · Stable Diffusion · Adobe Firefly · Nano Banana / Nano Banana Pro</td>
+          <td>Adobe Firefly: <em>commercially safe</em> by default</td>
+        </tr>
+        <tr>
+          <td><span class="tn">Video</span></td>
+          <td>Runway Gen-4 / 4.5 · Google Veo 3 / 3.1 (audio nativo + 4K) · Kling AI · Pika · Luma Dream Machine</td>
+          <td>Mercato che cambia ogni 3 mesi</td>
+        </tr>
+        <tr>
+          <td><span class="tn">Audio</span></td>
+          <td>ElevenLabs (voice cloning · TTS) · Suno e Udio (musica)</td>
+          <td>ElevenLabs domina il segmento brand voice</td>
+        </tr>
+        <tr>
+          <td style="border-bottom:0;"><span class="tn">Avatar</span></td>
+          <td style="border-bottom:0;">HeyGen · Synthesia</td>
+          <td style="border-bottom:0;">Standard per training video corporate</td>
+        </tr>
+      </tbody>
+    </table>
+    <div style="margin-top:24px; padding:16px 24px; background:var(--paper-2); border-left: 4px solid var(--rosso); display:flex; gap:32px; align-items:center;">
+      <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso);">Avviso</div>
+      <p style="font-family:var(--font-body); font-size:17px; line-height:1.5; margin:0;">OpenAI <strong>Sora dismessa nel 2026</strong> — app chiusa il 26 aprile 2026. Il mercato del video AI cambia ogni tre mesi, qualunque tabella va riletta.</p>
+    </div>
+    <div class="source" style="margin-top:16px;">Marketing AI Institute 2025 · OpenAI annunci 2026</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · AI generativa</div>
+    <div>N° 025 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 26 — Fashion AI cases =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Case study · AI generativa fashion</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Quattro case study fashion AI generativa</div>
+      <h2 class="display" style="font-size:88px;">Cosa hanno fatto.<br/>Come è <span class="it-rosso">andata</span>.</h2>
+    </div>
+    <div class="brand-grid">
+      <div class="brand-card">
+        <div class="b-name">Mango "Sunset Dream"</div>
+        <div class="b-tag">Mango Teen · luglio 2024</div>
+        <div class="b-action">Prima campagna del gruppo interamente AI-generated, distribuita in 95 mercati. Mango ha sviluppato 15+ piattaforme AI dal 2018: arriva preparata.</div>
+        <div class="b-result">95<span class="small">mercati · prima del gruppo</span></div>
+      </div>
+      <div class="brand-card dark">
+        <div class="b-name">H&amp;M Digital Twin</div>
+        <div class="b-tag">27 marzo 2025</div>
+        <div class="b-action">30 digital twin AI di modelle reali. Le modelle conservano i diritti sul proprio twin e vengono compensate per ogni utilizzo: il modello di consenso più avanzato finora.</div>
+        <div class="b-result">30<span class="small">digital twin · diritti d'immagine ai talent</span></div>
+      </div>
+      <div class="brand-card rosso-c">
+        <div class="b-name">Vogue × Guess</div>
+        <div class="b-tag">Seraphinne Vallora · luglio 2025</div>
+        <div class="b-action">Prima campagna pubblicitaria su <em>Vogue print</em> US con modella interamente AI generata. Forte backlash: "artificial diversity".</div>
+        <div class="b-result">67,7K<span class="small">like a un commento TikTok critico · backlash forte</span></div>
+      </div>
+      <div class="brand-card">
+        <div class="b-name">Posizione luxury</div>
+        <div class="b-tag">"Quiet tech"</div>
+        <div class="b-action">La maggior parte delle maison sperimenta AI ma evita persone interamente AI-generated: la <em>craftsmanship</em> resta brand promise non negoziabile. LVMH dichiara: agenti AI solo internamente.</div>
+        <div class="b-result">Internal-<br/>only<span class="small">strategia LVMH · craft &gt; tech</span></div>
+      </div>
+    </div>
+    <div class="source" style="margin-top:24px;">Mango press release 2024 · BoF / CNN / PYMNTS 2025 · TechCrunch agosto 2025 · WWD giugno 2025</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · AI generativa</div>
+    <div>N° 026 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 27 — Etica =========================== -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Etica · AI slop · brand safety</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">I limiti della macchina</div>
+      <h2 class="display" style="font-size:88px;">Dove sta il <span class="it-rosso">limite</span><br/>tra efficienza<br/>e svuotamento.</h2>
+    </div>
+    <div class="ethics-grid">
+      <div class="ethics-cell">
+        <h3>AI slop</h3>
+        <p>Contenuti generici, omogenei. La critica ricorrente vs Mango/Guess: <em>"ethnically ambiguous super-skinny model"</em>.</p>
+        <p>Il rischio non è etico, è competitivo: se il tuo brand "sembra AI", perde voce.</p>
+      </div>
+      <div class="ethics-cell" style="background:var(--ink); color:var(--paper); border-color:var(--ink);">
+        <h3 style="color:var(--paper);">Trasparenza</h3>
+        <p style="color:#ffffffd0;">Model Alliance chiede consenso, compenso, watermark obbligatori per ogni utilizzo di volti reali in modelli AI.</p>
+        <p style="color:#ffffffd0;">H&amp;M ha mostrato che è possibile: i contratti vanno riscritti.</p>
+      </div>
+      <div class="ethics-cell" style="background:var(--rosso); color:var(--paper); border-color:var(--rosso);">
+        <h3 style="color:var(--paper);">EU AI Act · art. 52</h3>
+        <p style="color:#ffffffe0;">In vigore <strong>agosto 2025</strong>. Watermark visibili, provenance C2PA, moderazione real-time.</p>
+        <p style="color:#ffffffe0;">Per i brand europei è già regola, non opzione.</p>
+      </div>
+      <div class="ethics-cell">
+        <h3>Sostenibilità ambivalente</h3>
+        <p>L'AI <em>riduce</em> viaggi e shooting fisici — ma il training di un foundation model consuma energia equivalente a <em>126 case danesi all'anno</em>.</p>
+        <p>Il bilancio netto resta da dimostrare per ogni use-case.</p>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding:20px 32px; background:var(--paper); border: var(--hairline) solid var(--ink); display:flex; gap:32px; align-items:center;">
+      <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso);">Domanda all'aula</div>
+      <p style="font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.3; margin:0;">Dove sta il limite tra <em>efficienza creativa</em> e <em>svuotamento</em> del lavoro umano?</p>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · AI generativa</div>
+    <div>N° 027 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 28 — Education =========================== -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Focus education</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">SEO · GEO · Enrollment</div>
+      <h2 class="display" style="font-size:88px;">Trasformare<br/>visibilità in <span class="it-rosso">iscritti</span>.</h2>
+    </div>
+    <div style="margin-top:48px; display:grid; grid-template-columns: 1fr 1fr; gap:64px;">
+      <ul class="data-list">
+        <li><div class="big">2/3</div><div class="lab">delle persone usa AI tools (es. ChatGPT) <em>prima</em> di Google</div></li>
+        <li><div class="big">46%</div><div class="lab">degli high school student usa AI nella ricerca del college · raddoppiato in mesi</div></li>
+        <li><div class="big">50%</div><div class="lab">dei prospect studenti usa AI tools almeno una volta a settimana</div></li>
+        <li><div class="big">68%</div><div class="lab">degli studenti ha già interagito con un AI chatbot sul sito di un college</div></li>
+      </ul>
+      <div>
+        <div class="eyebrow" style="margin-bottom:16px;">Stack admission AI-first</div>
+        <ul style="list-style:none; padding:0; margin:0;">
+          <li style="font-family:var(--font-body); font-size:18px; line-height:1.5; padding:14px 0; border-top: var(--hairline) solid var(--rule-strong);"><strong>Slate by Technolutions</strong> · ~55% market share US/UK</li>
+          <li style="font-family:var(--font-body); font-size:18px; line-height:1.5; padding:14px 0; border-top: var(--hairline) solid var(--rule-strong);"><strong>Element451</strong> con Bolt Agents</li>
+          <li style="font-family:var(--font-body); font-size:18px; line-height:1.5; padding:14px 0; border-top: var(--hairline) solid var(--rule-strong);"><strong>Salesforce Education Cloud</strong> + Agentforce</li>
+          <li style="font-family:var(--font-body); font-size:18px; line-height:1.5; padding:14px 0; border-top: var(--hairline) solid var(--rule-strong); border-bottom: var(--hairline) solid var(--rule-strong);"><strong>Ocelot</strong> · 97% domande risolte · 5,6-8M studenti raggiunti su 500 college</li>
+        </ul>
+
+        <div style="margin-top:24px; display:grid; grid-template-columns: 1fr 1fr; gap:24px;">
+          <div><div class="eyebrow" style="margin-bottom:8px;">CPL Education Meta</div><div style="font-family:var(--font-display); font-size:36px; line-height:1; letter-spacing:-0.015em;">$8 — 18,36</div></div>
+          <div><div class="eyebrow" style="margin-bottom:8px;">CPL Higher Ed paid · organic</div><div style="font-family:var(--font-display); font-size:36px; line-height:1; letter-spacing:-0.015em;">$1.260 / $700</div></div>
+          <div><div class="eyebrow" style="margin-bottom:8px;">Tracciano CPS</div><div style="font-family:var(--font-display); font-size:36px; line-height:1; letter-spacing:-0.015em;"><span class="it-rosso">43%</span></div></div>
+          <div><div class="eyebrow" style="margin-bottom:8px;">Soddisfatti delle campagne</div><div style="font-family:var(--font-display); font-size:36px; line-height:1; letter-spacing:-0.015em;"><span class="it-rosso">47%</span></div></div>
+        </div>
+      </div>
+    </div>
+    <div style="margin-top:32px; padding:20px 32px; background:var(--ink); color:var(--paper);">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:26px; line-height:1.3; margin:0; color:var(--paper);">Se la tua istituzione non compare nelle risposte generate dall'AI, semplicemente <em style="color:#E8C9A1; font-style:italic;">non viene considerata</em> — e non riceve l'application.</p>
+    </div>
+    <div class="source" style="margin-top:16px;">Everspring 2025 · EAB 2025 · UPCEA × Search Influence 2024-2025 · RNL 2025</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Focus education</div>
+    <div>N° 028 / 029</div>
+  </div>
+</section>
+
+<!-- =========================== SLIDE 29 — CHIUSURA =========================== -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Chiusura · Modulo 4 · End of program</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:24px;">Cinque cose da ricordare lunedì mattina</div>
+      <h2 class="display" style="color:var(--paper); font-size:120px;">Cosa portate<br/><span class="it-rosso">a casa</span>.</h2>
+    </div>
+    <ol class="closing-list">
+      <li><div class="t">La SEO non è morta — ma una posizione <em style="color:#E8C9A1; font-style:italic;">#1 oggi</em> vale meno di una #5 nel 2020.</div></li>
+      <li><div class="t">La <em style="color:#E8C9A1; font-style:italic;">GEO</em> non è il futuro — è il presente. Wikipedia, statistiche e quote sono il nuovo SEO.</div></li>
+      <li><div class="t">Stack Martech enorme — 15.384 tool — ma la regola è una: <em style="color:#E8C9A1; font-style:italic;">misurare</em> oppure <em style="color:#E8C9A1; font-style:italic;">tagliare</em>.</div></li>
+      <li><div class="t">L'AI sui <em style="color:#E8C9A1; font-style:italic;">dati</em> produce ROI dimostrato. L'AI sui <em style="color:#E8C9A1; font-style:italic;">contenuti</em> produce reach — e backlash.</div></li>
+      <li><div class="t">Per l'education, oggi: comparire nelle risposte AI è la <em style="color:#E8C9A1; font-style:italic;">nuova ammissione</em>.</div></li>
+    </ol>
+    <div style="margin-top:48px; padding-top:24px; border-top: var(--hairline) solid #ffffff33;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:32px; line-height:1.3; max-width:1500px; margin:0; color:#ffffffe5;">La visibilità si è frammentata su Google, AI, social, RedNote.<br/>La differenza la fanno gli studenti come voi che la sanno <em style="color:#E8C9A1; font-style:italic;">orchestrare</em>.</p>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Modulo 4 · End of program</div>
+    <div>N° 029 / 029</div>
+  </div>
+</section>
+
+</div>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    keyboard: true,
+    overview: true,
+    touch: true,
+    pdfSeparateFragments: false,
+  });
+</script>
+
+</body>
+</html>

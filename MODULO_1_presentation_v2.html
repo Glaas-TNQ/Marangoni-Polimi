@@ -1,0 +1,1661 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Modulo 1 v2 — Digital Mindset, Gen Alpha & YouTube · PoliMi × Marangoni</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  /* ============================================================
+     Reveal.js shell + design system overrides
+     ============================================================ */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--ink); height: 100%; }
+
+  .reveal { font-family: var(--font-body); font-size: 22px; font-weight: 400; color: var(--ink); }
+  .reveal-viewport { background: var(--ink); }
+  .reveal .slides { text-align: left; }
+  .reveal .slides > section, .reveal .slides > section > section {
+    padding: var(--margin-y) var(--margin-x);
+    line-height: inherit;
+    font-weight: inherit;
+  }
+  .reveal section.slide {
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+    font-family: inherit; font-weight: 400; line-height: 0.95; letter-spacing: -0.02em;
+    text-transform: none; text-shadow: none; margin: 0; color: inherit;
+  }
+  .reveal p { margin: 0; line-height: 1.45; }
+  .reveal ul, .reveal ol, .reveal dl { display: block; padding: 0; margin: 0; list-style: none; }
+  .reveal li { padding: 0; margin: 0; }
+  .reveal blockquote { font-style: normal; box-shadow: none; padding: 0; margin: 0; background: transparent; quotes: none; width: auto; display: block; }
+  .reveal table { border-collapse: collapse; margin: 0; }
+  .reveal table th, .reveal table td { border: 0; }
+  .reveal section img, .reveal section svg { box-shadow: none; border: none; background: transparent; max-width: none; max-height: none; }
+  .reveal a { color: inherit; text-decoration: none; }
+  .reveal code { font-family: var(--font-mono); }
+  .reveal em { font-style: italic; }
+  .reveal strong { font-weight: 500; }
+
+  .slide {
+    width: 100%; height: 100%;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding: var(--margin-y) var(--margin-x);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Chrome */
+  .slide .chrome-top {
+    position: absolute;
+    top: 32px; left: 96px; right: 96px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .slide .chrome-top .crest {
+    font-family: var(--font-display); font-size: 16px;
+    color: var(--ink); text-transform: none; letter-spacing: -0.01em;
+  }
+  .slide .chrome-top .crest .x { font-style: italic; color: var(--rosso); padding: 0 4px; }
+  .slide .chrome-bot {
+    position: absolute;
+    bottom: 32px; left: 96px; right: 96px;
+    display: flex; justify-content: space-between; align-items: end;
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-top: 16px;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .slide.dark { background: var(--ink); color: var(--paper); }
+  .slide.dark .chrome-top, .slide.dark .chrome-bot { color: #ffffff99; }
+  .slide.dark .chrome-bot { border-top-color: #ffffff22; }
+  .slide.dark .chrome-top .crest { color: var(--paper); }
+  .slide.dark .chrome-top .crest .x { color: #E8C9A1; }
+  .slide.cream { background: var(--paper-2); }
+  .slide.paper3 { background: var(--paper-3); }
+  .slide.rosso { background: var(--rosso); color: var(--paper); }
+  .slide.rosso .chrome-top, .slide.rosso .chrome-bot { color: #ffffffaa; }
+  .slide.rosso .chrome-bot { border-top-color: #ffffff33; }
+  .slide.rosso .chrome-top .crest { color: var(--paper); }
+  .slide.rosso .chrome-top .crest .x { color: var(--paper); font-style: italic; }
+
+  /* Headline blocks */
+  .eyebrow { font-family: var(--font-mono); font-size: 14px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); }
+  .slide.dark .eyebrow { color: #ffffffaa; }
+  .slide.rosso .eyebrow { color: #ffffffcc; }
+  h1.display, h2.display, h3.display { font-family: var(--font-display); font-weight: 400; margin: 0; }
+  h1.display { line-height: 0.92; letter-spacing: -0.025em; }
+  h2.display { line-height: 0.95; letter-spacing: -0.02em; }
+  h3.display { line-height: 1.0; letter-spacing: -0.015em; }
+  .it-rosso { font-style: italic; color: var(--rosso); }
+  .slide.dark .it-rosso { color: #E8C9A1; }
+  .slide.rosso .it-rosso { color: var(--paper); font-style: italic; }
+
+  /* Body container — vertical rhythm */
+  .body-wrap {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-top: 32px;
+    padding-bottom: 32px;
+    min-height: 0;
+  }
+
+  /* ============================================================
+     LAYOUTS
+     ============================================================ */
+
+  /* Cover */
+  .cover-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 96px; align-items: end; height: 100%; }
+  .cover-grid .lead h1 { font-size: 200px; line-height: 0.86; }
+  .cover-grid .lead h1 .x { font-style: italic; color: #E8C9A1; padding: 0 12px; }
+  .cover-grid .meta { border-top: var(--hairline) solid #ffffff33; padding-top: 24px; margin-bottom: 64px; }
+  .cover-grid .meta .sub { font-family: var(--font-display); font-style: italic; font-size: 28px; line-height: 1.35; margin: 0 0 32px; color: #ffffffd5; }
+  .cover-grid dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; }
+  .cover-grid dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: #ffffff80; margin-bottom: 6px; }
+  .cover-grid dd { margin: 0; font-family: var(--font-body); font-size: 18px; }
+
+  /* Objectives */
+  .obj-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 96px; align-items: start; }
+  .obj-grid h2 { font-size: 100px; }
+  .obj-list { list-style: none; padding: 0; margin: 16px 0 0; }
+  .obj-list li {
+    display: grid; grid-template-columns: 64px 1fr; gap: 24px;
+    padding: 22px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .obj-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .obj-list .n { font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono); color: var(--ink-mute); }
+  .obj-list .t { font-family: var(--font-body); font-size: 22px; line-height: 1.4; }
+
+  /* Question / interactive */
+  .q-grid { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; height: 100%; }
+  .q-grid h2 { font-size: 120px; line-height: 0.92; max-width: 1500px; }
+  .q-options { display: grid; grid-template-columns: repeat(3, 1fr); gap: 24px; margin-top: 32px; }
+  .q-card {
+    border: var(--hairline) solid var(--ink); background: var(--paper-3);
+    padding: 32px; aspect-ratio: 5/3;
+    display: flex; flex-direction: column; justify-content: space-between;
+  }
+  .q-card .qn { font-family: var(--font-display); font-size: 84px; line-height: 0.9; color: var(--ink); }
+  .q-card .ql { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); }
+  .q-card.rosso { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+  .q-card.rosso .qn { color: var(--paper); }
+  .q-card.rosso .ql { color: #ffffffcc; }
+
+  /* Stat hero — rebalanced for v2: smaller number, side panel grows naturally, no end-alignment gap */
+  .stat-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+  .stat-hero .num { font-family: var(--font-display); font-size: 300px; line-height: 0.85; letter-spacing: -0.04em; }
+  .stat-hero .num .unit { font-size: 84px; color: var(--rosso); font-style: italic; padding-left: 12px; }
+  .stat-hero .lead-desc {
+    font-family: var(--font-body); font-size: 21px; line-height: 1.5; color: var(--ink-2);
+    margin-top: 32px; padding-top: 24px; border-top: var(--hairline) solid var(--rule-strong);
+    max-width: 720px;
+  }
+  .slide.dark .stat-hero .lead-desc, .slide.rosso .stat-hero .lead-desc { color: #ffffffd8; border-top-color: #ffffff33; }
+  .stat-hero .side .lab { font-family: var(--font-display); font-style: italic; font-size: 30px; line-height: 1.25; margin: 0 0 24px; color: var(--ink-2); max-width: 600px; }
+  .stat-hero .side ul { list-style: none; padding: 0; margin: 0; }
+  .stat-hero .side ul li {
+    display: grid; grid-template-columns: 110px 1fr; gap: 16px;
+    padding: 12px 0; border-top: var(--hairline) solid var(--rule-strong);
+    font-family: var(--font-body); font-size: 18px; line-height: 1.4;
+    align-items: baseline;
+  }
+  .stat-hero .side ul li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .stat-hero .side ul li .yr { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); color: var(--ink-mute); }
+
+  .source { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); margin-top: 24px; }
+  .slide.dark .source, .slide.rosso .source { color: #ffffff99; }
+
+  /* Two-col body */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: start; }
+  .two-col h2 { font-size: 84px; line-height: 0.95; }
+  .two-col .lede { font-family: var(--font-display); font-style: italic; font-size: 26px; line-height: 1.35; color: var(--ink-2); margin: 24px 0 0; max-width: 700px; }
+  .data-list { list-style: none; padding: 0; margin: 0; }
+  .data-list li {
+    display: grid; grid-template-columns: 200px 1fr; gap: 24px;
+    padding: 18px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .data-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .data-list .big { font-family: var(--font-display); font-size: 48px; line-height: 1; letter-spacing: -0.015em; }
+  .data-list .big .it { font-style: italic; color: var(--rosso); }
+  .data-list .lab { font-family: var(--font-body); font-size: 17px; line-height: 1.4; color: var(--ink-2); }
+
+  /* Section divider */
+  .section-div { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .section-div .top-line { font-family: var(--font-mono); font-size: 14px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: #ffffffcc; }
+  .section-div .num-huge { font-family: var(--font-display); font-size: 48px; color: #ffffffcc; margin-bottom: 32px; }
+  .section-div h2 { font-size: 200px; line-height: 0.88; letter-spacing: -0.025em; max-width: 1500px; }
+  .section-div h2 .it { font-style: italic; }
+  .section-div .sub { font-family: var(--font-display); font-style: italic; font-size: 30px; line-height: 1.35; margin: 32px 0 0; max-width: 900px; color: #ffffffe0; }
+
+  /* Tri grid (3 logiche) */
+  .tri-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 32px; }
+  .tri-card {
+    border: var(--hairline) solid var(--ink); background: var(--paper-3);
+    padding: 32px 28px;
+    display: flex; flex-direction: column; gap: 16px;
+    min-height: 540px;
+  }
+  .tri-card.dark { background: var(--ink); color: var(--paper); border-color: var(--ink); }
+  .tri-card.rosso-c { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+  .tri-card .num-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; opacity: 0.7; }
+  .tri-card h3 { font-family: var(--font-display); font-size: 56px; line-height: 0.95; margin: 0; letter-spacing: -0.015em; }
+  .tri-card .desc { font-family: var(--font-body); font-size: 16px; line-height: 1.45; opacity: 0.92; margin: 0; }
+  .tri-card .ex { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; padding-top: 14px; border-top: var(--hairline) solid currentColor; opacity: 0.7; }
+  .tri-card .for-team { margin-top: auto; padding-top: 14px; border-top: var(--hairline) solid currentColor; font-family: var(--font-body); font-size: 14px; line-height: 1.4; opacity: 0.9; }
+  .tri-card .for-team b { font-weight: 500; opacity: 1; }
+
+  /* Platform table (volume content, da dove arrivano i soldi) */
+  .platform-table { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .platform-cell {
+    display: flex; flex-direction: column; gap: 16px;
+    padding: 28px;
+    background: var(--paper-3);
+    border: var(--hairline) solid var(--ink);
+  }
+  .platform-cell .name { font-family: var(--font-display); font-size: 36px; line-height: 1; }
+  .platform-cell .stat-row { display: flex; flex-direction: column; gap: 4px; }
+  .platform-cell .v { font-family: var(--font-display); font-size: 48px; line-height: 1; letter-spacing: -0.015em; }
+  .platform-cell .l { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); }
+
+  /* Brand-grid (case study cards) */
+  .brand-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 20px; }
+  .brand-card {
+    border: var(--hairline) solid var(--ink); background: var(--paper-3);
+    padding: 24px;
+    display: flex; flex-direction: column;
+    min-height: 400px;
+  }
+  .brand-card .b-name { font-family: var(--font-display); font-size: 38px; line-height: 1; margin: 0 0 8px; }
+  .brand-card .b-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--rosso); margin-bottom: 24px; }
+  .brand-card .b-action { font-family: var(--font-body); font-size: 16px; line-height: 1.5; color: var(--ink-2); margin: 0 0 auto 0; }
+  .brand-card .b-result { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: -0.015em; color: var(--rosso); margin-top: 24px; padding-top: 20px; border-top: var(--hairline) solid var(--rule-strong); }
+  .brand-card .b-result .small { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); display: block; margin-top: 8px; }
+
+  /* Quote slide */
+  .pull-quote-slide { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: start; }
+  .pull-quote-slide blockquote {
+    font-family: var(--font-display); font-style: italic;
+    font-size: 84px; line-height: 1.1; letter-spacing: -0.015em;
+    margin: 0; max-width: 1500px; quotes: none;
+  }
+  .pull-quote-slide blockquote::before { content: "" "" ""; padding-right: 8px; color: var(--rosso); }
+  .pull-quote-slide .attr {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); margin-top: 40px;
+    border-top: var(--hairline) solid var(--ink); padding-top: 16px; width: 600px;
+  }
+
+  /* "Cosa raccontare in aula" — speaker hook box (narrative) */
+  .story-box {
+    margin-top: 28px;
+    border-left: 6px solid var(--ottone);
+    background: transparent;
+    padding: 14px 24px 14px 28px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .story-box .label {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-label);
+    text-transform: uppercase; color: var(--ottone); line-height: 1.3;
+    font-weight: 500;
+  }
+  .story-box .body {
+    font-family: var(--font-display); font-style: italic;
+    font-size: 19px; line-height: 1.45; color: var(--ink-2);
+  }
+  .story-box .body b, .story-box .body strong { font-style: normal; font-weight: 500; color: var(--ink); }
+  .slide.dark .story-box { border-left-color: #E8C9A1; }
+  .slide.dark .story-box .label { color: #E8C9A1; }
+  .slide.dark .story-box .body { color: #ffffffd5; }
+  .slide.dark .story-box .body b { color: var(--paper); }
+
+  /* Lead narrative — opening italic intro paragraph (slide subhead) */
+  .lead-narrative {
+    font-family: var(--font-display); font-style: italic;
+    font-size: 26px; line-height: 1.35; color: var(--ink-2);
+    max-width: 1200px;
+    margin: 18px 0 28px;
+    padding-left: 22px;
+    border-left: 2px solid var(--rosso);
+  }
+  .lead-narrative b { font-style: normal; font-weight: 500; color: var(--ink); }
+  .slide.dark .lead-narrative { color: #ffffffd0; border-left-color: #E8C9A1; }
+  .slide.dark .lead-narrative b { color: var(--paper); }
+
+  /* Pull-quote inline — for embedding a quote inside a content slide */
+  .pull-quote-inline {
+    font-family: var(--font-display); font-style: italic;
+    font-size: 38px; line-height: 1.18; color: var(--ink);
+    margin: 12px 0 24px;
+    max-width: 1500px;
+    letter-spacing: -0.01em;
+  }
+  .pull-quote-inline .open, .pull-quote-inline .close { color: var(--rosso); padding: 0 4px; }
+  .pull-quote-inline .attr {
+    display: block; font-family: var(--font-mono); font-style: normal; font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute);
+    margin-top: 14px;
+  }
+  .slide.dark .pull-quote-inline { color: var(--paper); }
+  .slide.dark .pull-quote-inline .open, .slide.dark .pull-quote-inline .close { color: #E8C9A1; }
+  .slide.dark .pull-quote-inline .attr { color: #ffffff99; }
+
+  /* "Cosa significa per il team Marangoni" callout box */
+  .for-team-box {
+    margin-top: 32px;
+    border: var(--hairline) solid var(--rosso);
+    background: var(--paper-2);
+    padding: 24px 28px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px;
+    align-items: start;
+  }
+  .for-team-box .label {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono);
+    text-transform: uppercase; color: var(--rosso); line-height: 1.3;
+  }
+  .for-team-box .body {
+    font-family: var(--font-body); font-size: 17px; line-height: 1.5; color: var(--ink-2);
+  }
+  .slide.dark .for-team-box { background: rgba(232,201,161,0.08); border-color: #E8C9A1; }
+  .slide.dark .for-team-box .label { color: #E8C9A1; }
+  .slide.dark .for-team-box .body { color: #ffffffcc; }
+
+  /* "PROVA ORA" exercise tag/box */
+  .try-box {
+    margin-top: 24px;
+    border: 2px solid var(--rosso);
+    background: var(--paper);
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px;
+    align-items: start;
+  }
+  .try-box .label {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono);
+    text-transform: uppercase; color: var(--rosso); font-weight: 500;
+  }
+  .try-box .body { font-family: var(--font-body); font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+
+  /* News trust bars */
+  .trust-bars { margin-top: 8px; }
+  .trust-row {
+    display: grid; grid-template-columns: 240px 1fr 80px;
+    gap: 24px; align-items: center;
+    padding: 16px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .trust-row:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .trust-row .lab { font-family: var(--font-body); font-size: 19px; line-height: 1.2; }
+  .trust-row .bar { height: 22px; background: var(--paper-3); border: var(--hairline) solid var(--rule-strong); position: relative; }
+  .trust-row .bar > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .trust-row.r .bar > span { background: var(--rosso); }
+  .trust-row .v { font-family: var(--font-display); font-size: 30px; line-height: 1; text-align: right; }
+
+  /* Cmp 3-col table */
+  .cmp { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 0; margin-top: 24px; border: var(--hairline) solid var(--ink); }
+  .cmp .col { padding: 28px; border-right: var(--hairline) solid var(--ink); display: flex; flex-direction: column; }
+  .cmp .col:last-child { border-right: 0; }
+  .cmp .h { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); padding-bottom: 12px; margin-bottom: 16px; border-bottom: var(--hairline) solid var(--ink); }
+  .cmp h3 { font-family: var(--font-display); font-size: 44px; line-height: 0.95; margin: 0 0 20px; letter-spacing: -0.015em; }
+  .cmp ul { list-style: none; padding: 0; margin: 0; }
+  .cmp ul li { font-family: var(--font-body); font-size: 16px; line-height: 1.4; padding: 10px 0; border-top: var(--hairline) solid var(--rule-strong); }
+  .cmp ul li:first-child { border-top: 0; }
+  .cmp .for-row {
+    margin-top: auto; padding-top: 16px; border-top: var(--hairline) solid var(--rosso);
+    font-family: var(--font-body); font-size: 15px; line-height: 1.45; color: var(--rosso);
+  }
+  .cmp .for-row b { font-weight: 500; }
+  .cmp .col.rosso-c { background: var(--rosso); color: var(--paper); border-color: var(--ink); }
+  .cmp .col.rosso-c .h { color: #ffffffcc; border-bottom-color: #ffffff44; }
+  .cmp .col.rosso-c ul li { border-top-color: #ffffff33; }
+  .cmp .col.rosso-c .for-row { border-top-color: #ffffff66; color: #ffffffe0; }
+
+  /* Funnel comparison */
+  .funnel-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: center; margin-top: 24px; }
+  .funnel-vis {
+    border: var(--hairline) solid var(--ink); background: var(--paper-3);
+    padding: 24px; height: 320px;
+    display: flex; flex-direction: column; justify-content: center;
+  }
+  .funnel-old { display: flex; flex-direction: column; gap: 8px; align-items: center; }
+  .funnel-stage {
+    text-align: center; border: var(--hairline) solid var(--ink);
+    padding: 12px 24px; font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; background: var(--paper);
+  }
+  .funnel-stage.s1 { width: 90%; }
+  .funnel-stage.s2 { width: 70%; }
+  .funnel-stage.s3 { width: 50%; }
+  .funnel-stage.s4 { width: 30%; background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+  .messy { position: relative; height: 100%; width: 100%; border: var(--hairline) dashed var(--rule-strong); padding: 16px; }
+  .messy .node {
+    position: absolute; width: 76px; height: 76px;
+    border-radius: 50%; border: var(--hairline) solid var(--ink);
+    background: var(--paper);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--font-mono); font-size: 9px; letter-spacing: var(--tr-mono); text-transform: uppercase;
+    text-align: center; line-height: 1.1; color: var(--ink-mute); padding: 4px;
+  }
+  .messy .node.rosso-n { background: var(--rosso); color: var(--paper); border-color: var(--rosso); }
+
+  /* Trends 3 col */
+  .trend-table { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .trend-cell {
+    background: var(--paper-3); border: var(--hairline) solid var(--ink);
+    padding: 28px; display: flex; flex-direction: column; min-height: 380px;
+  }
+  .trend-cell .t-num { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); margin-bottom: 16px; }
+  .trend-cell h3 { font-family: var(--font-display); font-size: 38px; line-height: 1; margin: 0 0 18px; letter-spacing: -0.01em; }
+  .trend-cell .body { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--ink-2); flex: 1; }
+  .trend-cell .footnote { font-family: var(--font-mono); font-size: 10px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); padding-top: 14px; border-top: var(--hairline) solid var(--rule-strong); margin-top: auto; }
+
+  /* Benchmark table */
+  .bench { width: 100%; border-collapse: collapse; margin-top: 16px; font-family: var(--font-body); }
+  .bench th, .bench td { text-align: left; padding: 16px 12px; border-bottom: var(--hairline) solid var(--rule-strong); }
+  .bench th { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); border-bottom: var(--hairline) solid var(--ink); padding-bottom: 12px; }
+  .bench td.s { font-family: var(--font-display); font-size: 24px; line-height: 1; letter-spacing: -0.01em; }
+  .bench tr.us td { background: var(--paper-2); border-left: 4px solid var(--rosso); }
+  .bench tr.us td:first-child { font-weight: 500; }
+
+  /* Closing list */
+  .closing-list { list-style: none; padding: 0; margin: 20px 0 0; counter-reset: ci; }
+  .closing-list li {
+    counter-increment: ci;
+    display: grid; grid-template-columns: 72px 1fr;
+    gap: 24px; padding: 16px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .closing-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .closing-list li::before {
+    content: counter(ci, decimal-leading-zero);
+    font-family: var(--font-display); font-size: 44px; line-height: 0.9;
+    color: var(--rosso); font-style: italic;
+  }
+  .closing-list .t { font-family: var(--font-display); font-size: 24px; line-height: 1.22; letter-spacing: -0.01em; }
+  .slide.dark .closing-list li { border-top-color: #ffffff22; }
+  .slide.dark .closing-list li:last-child { border-bottom-color: #ffffff22; }
+  .slide.dark .closing-list li::before { color: #E8C9A1; }
+
+  /* Reveal controls + slide number */
+  .reveal .controls { color: var(--ink); }
+  .reveal .controls button { opacity: 0.55; }
+  .reveal .controls button:hover { opacity: 1; }
+  .reveal .progress { color: var(--rosso); height: 3px; background: rgba(0,0,0,0.06); }
+  .reveal .slide-number { background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; padding: 8px 14px; right: 24px; bottom: 24px; }
+  .reveal .slide-number a { color: var(--paper); }
+  .reveal .backgrounds .slide-background-content { background: var(--ink); }
+
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ SLIDE 1 — COVER ============================================================ -->
+<section class="slide dark" id="s1">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Modulo 1 / 4 · Team Edition</div>
+  </div>
+  <div class="cover-grid">
+    <div class="lead">
+      <div class="eyebrow" style="margin-bottom:32px;">§ 01 — Connessioni Digitali</div>
+      <h1 class="display">Digital<br/>Mindset<span class="x">.</span></h1>
+    </div>
+    <div class="meta">
+      <p class="sub">AI, video e nuove generazioni: come il team Marangoni racconta i corsi alla prossima ondata di studenti.</p>
+      <dl>
+        <div><dt>Audience</dt><dd>Team Marangoni</dd></div>
+        <div><dt>Durata</dt><dd>2h · 100 min + 20 Q&amp;A</dd></div>
+        <div><dt>Focus</dt><dd>Gen Alpha · YouTube</dd></div>
+        <div><dt>Edition</dt><dd>2026 / v2</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Edition · April 2026</div>
+    <div>N° 001 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 2 — OBIETTIVI ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 00 · Intro</div>
+  </div>
+  <div class="body-wrap">
+    <div class="obj-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Obiettivi della sessione</div>
+        <h2 class="display">Cosa<br/>portate <span class="it-rosso">a casa</span><br/>in 2 ore.</h2>
+      </div>
+      <ol class="obj-list">
+        <li><span class="n">01</span><span class="t">Capire chi è la <em>Gen Alpha</em> e perché entra adesso nella vostra pipeline di admission.</span></li>
+        <li><span class="n">02</span><span class="t">Riconoscere perché <em>YouTube</em> è la piattaforma #1 per arrivarci, prima di TikTok e Instagram.</span></li>
+        <li><span class="n">03</span><span class="t">Distinguere networking, discovery ed entertainment per <em>scegliere dove investire</em>.</span></li>
+        <li><span class="n">04</span><span class="t">Leggere la platform economy: perché serve "<em>pensare come inserzionista</em>" anche vendendo corsi.</span></li>
+        <li><span class="n">05</span><span class="t">Avere uno schema mentale che il <em>Modulo 4</em> trasformerà in stack operativo.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Modulo 1 · Digital Mindset</div>
+    <div>N° 002 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 3 — DOMANDA ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Interactive · alzata di mano</div>
+  </div>
+  <div class="body-wrap">
+    <div class="q-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">Punto di partenza — una domanda</div>
+        <h2 class="display">Quanti dei vostri prossimi prospect Foundation hanno <span class="it-rosso">meno di 14 anni</span> oggi?</h2>
+      </div>
+      <div class="q-options">
+        <div class="q-card"><div class="ql">Opzione · A</div><div class="qn">&lt; 10<span style="font-size:36px; color:var(--ink-mute);">%</span></div><div class="ql">pochi</div></div>
+        <div class="q-card"><div class="ql">Opzione · B</div><div class="qn">~ 33<span style="font-size:36px; color:var(--ink-mute);">%</span></div><div class="ql">un terzo</div></div>
+        <div class="q-card rosso"><div class="ql">Opzione · C</div><div class="qn">&gt; 50<span style="font-size:36px; color:#ffffffcc;">%</span></div><div class="ql">oltre la metà — risposta corretta</div></div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Slide interattiva · 2 min</div>
+    <div>N° 003 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SECTION DIVIDER — PARTE 1 ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 / 05</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 1</div>
+        <div class="num-huge">01</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">Evoluzione<br/>dei media e <span class="it">frammentazione</span><br/>dell'attenzione.</h2>
+        <p class="sub">Dal news cycle alla scroll culture, passando per il vostro prospect che ha 7-8 secondi di soglia.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 20 min</div>
+    <div>Parte 1 di 5</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 4 — 47 SECONDI ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Frammentazione dell'attenzione</div>
+  </div>
+  <div class="body-wrap">
+    <p class="pull-quote-inline"><span class="open">«</span>In vent'anni siamo passati da <em>guardare</em> uno schermo per due minuti e mezzo a <em>sbirciarlo</em> per 47 secondi.<span class="close">»</span><span class="attr">Gloria Mark · UC Irvine × Microsoft Research · "Attention Span" 2023</span></p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Il crollo, in tre tappe</div>
+        <div class="num">47<span class="unit">sec.</span></div>
+        <p class="lead-desc">Non è un problema di volontà — è il <em>design</em> delle piattaforme che ottimizza l'engagement sui primi secondi. Una volta interrotti, servono in media 25 minuti per recuperare la concentrazione precedente.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Tempo medio di attenzione, su un singolo schermo.</p>
+        <ul>
+          <li><span class="yr">2004</span><span>150 secondi</span></li>
+          <li><span class="yr">2012</span><span>75 secondi</span></li>
+          <li><span class="yr">2016 — 24</span><span>47 secondi</span></li>
+          <li><span class="yr">Recovery</span><span>25 min per tornare alla concentrazione</span></li>
+        </ul>
+        <div class="source">Gloria Mark · UC Irvine 2023</div>
+      </div>
+    </div>
+    <div class="for-team-box" style="margin-top:32px;">
+      <div class="label">Cosa significa<br/>per il team Marangoni</div>
+      <div class="body">Il vostro video di open day da 8 minuti viene guardato in media <b>47 secondi</b>. Non è un fallimento del montaggio — è il dato strutturale del salotto in cui state parlando. <b>Tutto va progettato per funzionare anche se chi guarda si ferma a 30 secondi</b>: gancio nei primi 8s, messaggio chiave entro 30s, CTA visibile sempre. Ogni minuto extra è un bonus, non un'aspettativa.</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 004 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 5 — TEMPO SOCIAL + GEN ALPHA ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Tempo digitale</div>
+  </div>
+  <div class="body-wrap">
+    <p class="lead-narrative">Mentre <b>noi</b> passiamo circa 2h e 21m al giorno sui social, <b>loro</b> — la Gen Alpha che entrerà fra 12-36 mesi nei nostri corsi — ne passano quasi il doppio davanti a uno schermo.</p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Tempo medio social · global vs Gen Alpha</div>
+        <div class="num" style="font-size:240px;">2<span style="font-size:84px; padding: 0 12px; color:var(--ink-mute);">h</span>21<span style="font-size:84px; padding-left:12px; color:var(--ink-mute);">m</span></div>
+        <p class="lead-desc">Il dato globale 2025. Per il vostro prospect 8-12 anni siamo a <strong>4h 44m al giorno</strong> davanti a uno schermo; per i 13-18 a <strong>7h 22m</strong>. Non state competendo per ritagliare nuova attenzione: state competendo per <em>stare dentro l'attenzione che è già lì</em>.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Cinque miliardi di identità, sette piattaforme a testa.</p>
+        <ul>
+          <li><span class="yr">5,24 mld</span><span>identità social attive (+4,1% YoY)</span></li>
+          <li><span class="yr">6,7</span><span>piattaforme usate al mese</span></li>
+          <li><span class="yr">4h 44m</span><span><em style="color:var(--rosso)">Gen Alpha 8-12</em></span></li>
+          <li><span class="yr">7h 22m</span><span><em style="color:var(--rosso)">Gen Alpha 13-18</em></span></li>
+        </ul>
+        <div class="source">We Are Social · GWI Q4 2024 · DKC Gen Alpha 2025</div>
+      </div>
+    </div>
+    <p class="lead-narrative" style="margin-top:28px; max-width:1700px;">7 ore al giorno × 7 giorni = <b>49 ore alla settimana</b>. È più di un lavoro full-time, è più tempo di quanto un genitore passi col proprio figlio adolescente. <em>Tutto quello che c'è da capire del prospect — gusti, linguaggio, valori, dubbi — vive dentro quelle 49 ore</em>. Non in un sondaggio, non in un open day.</p>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 005 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 6 — GEN ALPHA PROFILE (KEY) ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Gen Alpha — il profilo chiave</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Il primo target Marangoni interamente digital-native</div>
+        <h2 class="display" style="font-size:72px;">Gen <span class="it-rosso">Alpha</span><br/>è già nella<br/>vostra pipeline.</h2>
+        <p class="lead-narrative">Una ragazza di 16 anni in questo momento sta scegliendo, fra 1.000 video YouTube e 200 prompt ChatGPT, dove iscriversi a 19. <b>È nata l'anno in cui Instagram è arrivato sull'iPhone</b>. Non ricorda un mondo senza scroll infinito. Per lei una brochure cartacea è folklore.</p>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">68<span style="font-size:22px; color:var(--ink-mute); padding-left:6px;">%</span></div><div class="lab">Gen Alpha 7-14 US usa <em style="color:var(--rosso)">YouTube</em> regolarmente — piattaforma #1 <span style="color:var(--ink-mute); font-family:var(--font-mono); font-size:11px; text-transform:uppercase;">(PwC 2026)</span></div></li>
+        <li><div class="big">21 → 46<span style="font-size:22px; color:var(--ink-mute); padding-left:6px;">%</span></div><div class="lab"><b>TikTok</b>: 21% a 7-9 anni → 46% a 13-14. Si attiva con l'adolescenza — esattamente quando entra nella vostra pipeline.</div></li>
+        <li><div class="big">66<span style="font-size:22px; color:var(--ink-mute); padding-left:6px;">%</span></div><div class="lab">Genitori 10-15 anni: figli influenzano <b>acquisti clothing</b> — la categoria TOP. (Quando l'Alpha "vede" Marangoni su YouTube, il genitore <em>cerca</em> Marangoni su Google.)</div></li>
+        <li><div class="big">$250B</div><div class="lab">Spesa USA totale <em style="color:var(--rosso)">influenzata dalla Gen Alpha</em> nel 2026 (Teneo)</div></li>
+      </ul>
+    </div>
+    <div class="for-team-box" style="margin-top:24px;">
+      <div class="label">Take-away<br/>per il team</div>
+      <div class="body">I prospect Foundation 2027-2030 sono Alpha <em>oggi</em>. Non leggono brochure, guardano video. Sono creator prima che spettatori. <b>Quando l'Alpha decide, il genitore Millennial fa la ricerca di follow-up</b>: parlate a entrambi, su canali diversi, con tono coerente.</div>
+    </div>
+    <div class="source" style="margin-top:16px;">PwC Gen Alpha Survey gen-feb 2026 (n=1.004 US, 7-14 anni) · Teneo "Meet Gen Alpha" nov 2025-gen 2026 · EMARKETER 2026</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 006 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 7 — NEWS ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Il flusso delle news</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">News, USA 2025</div>
+        <h2 class="display" style="font-size:72px;">Per la prima volta<br/>i social <span class="it-rosso">superano</span><br/>la TV.</h2>
+        <p class="lede">Il <em>56% dei Gen Alpha 11-14</em> cerca prodotti prima su YouTube, poi TikTok (22%), Instagram (12%).</p>
+        <div class="source">Reuters Institute Digital News Report 2025 · Amra &amp; Elma 2025</div>
+        <div class="for-team-box">
+          <div class="label">Cosa significa<br/>per il team</div>
+          <div class="body">Se annunciate un nuovo corso solo via newsletter, sito e PR, per metà del vostro target prospect quel corso non esiste. La notizia "esiste" se è in un video.</div>
+        </div>
+      </div>
+      <div>
+        <div class="trust-bars">
+          <div class="trust-row r"><div class="lab">Social media</div><div class="bar"><span style="width:54%"></span></div><div class="v">54%</div></div>
+          <div class="trust-row"><div class="lab">TV</div><div class="bar"><span style="width:50%"></span></div><div class="v">50%</div></div>
+          <div class="trust-row"><div class="lab">Siti news</div><div class="bar"><span style="width:48%"></span></div><div class="v">48%</div></div>
+          <div class="trust-row r"><div class="lab">Video format on social</div><div class="bar"><span style="width:65%"></span></div><div class="v">65%</div></div>
+          <div class="trust-row r"><div class="lab">Gen Alpha 11-14 → YouTube</div><div class="bar"><span style="width:56%"></span></div><div class="v">56%</div></div>
+          <div class="trust-row"><div class="lab">Non distingue vero/falso</div><div class="bar"><span style="width:58%"></span></div><div class="v">58%</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 007 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 8 — VOLUME CONTENUTI ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Volume del contenuto</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Quanto contenuto produciamo, ogni giorno</div>
+      <h2 class="display" style="font-size:64px;">La scarsità non è il contenuto —<br/>è l'<span class="it-rosso">attenzione</span>.</h2>
+      <p class="lead-narrative">Ogni giorno, mentre noi prepariamo <b>un</b> post Instagram, su YouTube vengono caricati 20 milioni di video e su TikTok 34. Provate a immaginare di "competere" con quel volume: <em>non si può</em>. Bisogna cambiare gioco.</p>
+      <div class="platform-table">
+        <div class="platform-cell">
+          <div class="name">YouTube</div>
+          <div class="stat-row"><div class="v">20M</div><div class="l">Video al giorno</div></div>
+          <div class="stat-row"><div class="v">200B+</div><div class="l">View Shorts / giorno</div></div>
+        </div>
+        <div class="platform-cell">
+          <div class="name">TikTok</div>
+          <div class="stat-row"><div class="v">~34M</div><div class="l">Video al giorno</div></div>
+          <div class="stat-row"><div class="v">152 min</div><div class="l">Tempo medio under-26 / giorno</div></div>
+        </div>
+        <div class="platform-cell">
+          <div class="name">Instagram</div>
+          <div class="stat-row"><div class="v">~95M</div><div class="l">Foto + video / giorno</div></div>
+          <div class="stat-row"><div class="v">2 mld</div><div class="l">Utenti totali</div></div>
+        </div>
+      </div>
+      <p class="lead-narrative" style="margin-top:28px;">Una libreria infinita, e 47 secondi di attenzione: la domanda non è "<em>come pubblichiamo di più</em>", è "<b>come ci facciamo trovare quando qualcuno apre la mappa</b>". È il salto mentale che porteremo nel Modulo 4 con SEO e GEO.</p>
+      <div class="for-team-box">
+        <div class="label">Cosa significa<br/>per il team Marangoni</div>
+        <div class="body">Non dovete competere col volume — non vincerete mai sulla quantità. Dovete vincere sulla <b>trovabilità</b>: essere il risultato giusto al momento giusto.</div>
+      </div>
+      <div class="source">YouTube Press · Alphabet 10-K 2025 · Business of Apps 2025 · SocialRails 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · Evoluzione dei media</div>
+    <div>N° 008 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SECTION DIVIDER PARTE 2 ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 / 05</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 2</div>
+        <div class="num-huge">02</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">Tre tipi di<br/>piattaforma e il<br/>dominio <span class="it">YouTube</span>.</h2>
+        <p class="sub">Networking, Discovery, Entertainment. E una piattaforma che le riassume tutte per la Gen Alpha.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 20 min</div>
+    <div>Parte 2 di 5</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 9 — TRE LOGICHE ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Tre logiche, tre piattaforme</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Non tutte le piattaforme servono alla stessa cosa</div>
+      <h2 class="display" style="font-size:64px;">Networking · Discovery · <span class="it-rosso">Entertainment</span>.</h2>
+      <div class="cmp" style="margin-top:32px;">
+        <div class="col">
+          <div class="h">01 · Networking</div>
+          <h3>Graph<br/>logic</h3>
+          <ul>
+            <li>Logica <em>chi conosci</em></li>
+            <li>Identità + relazioni</li>
+            <li>Facebook · LinkedIn · WhatsApp</li>
+          </ul>
+          <div class="for-row"><b>Per Marangoni:</b> recruiting docenti, partner industry, comunicazione 1:1 famiglie.</div>
+        </div>
+        <div class="col">
+          <div class="h">02 · Discovery</div>
+          <h3>Search<br/>+ intent</h3>
+          <ul>
+            <li>Logica <em>ispirazione + ricerca</em></li>
+            <li>Mood, portfolio, prodotto</li>
+            <li>Pinterest · RedNote · Google</li>
+          </ul>
+          <div class="for-row"><b>Per Marangoni:</b> portfolio inspiration, ricerca corsi, bacino prospect Cina.</div>
+        </div>
+        <div class="col rosso-c">
+          <div class="h">03 · Entertainment</div>
+          <h3>For You<br/>logic</h3>
+          <ul>
+            <li>Algoritmo <em>watch-time + interesse</em></li>
+            <li>Intrattenimento + apprendimento passivo</li>
+            <li>YouTube · TikTok · Reels</li>
+          </ul>
+          <div class="for-row"><b>Per Marangoni:</b> dove vive il vostro prospect Gen Alpha. <em>Priorità #1.</em></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre piattaforme</div>
+    <div>N° 009 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 10 — YOUTUBE HERO ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · YouTube — la piattaforma cardine</div>
+  </div>
+  <div class="body-wrap">
+    <p class="pull-quote-inline"><span class="open">«</span>Per molti bambini di 5 anni oggi, <em>"televisione"</em> è una parola che usano i nonni.<span class="close">»</span><span class="attr">Precise TV · PARK Research 2025</span></p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Perché YouTube viene prima di TikTok, per voi</div>
+        <div class="num" style="font-size:260px;">2,53<span class="unit">mld</span></div>
+        <p class="lead-desc">MAU di YouTube. <strong>70 miliardi di view/giorno solo sugli Shorts.</strong> Il dato chiave non è la dimensione assoluta: è la <em>dominanza cross-età</em> sulla Gen Alpha. È sia entertainment che educational, long-form e Shorts. È il luogo naturale per una scuola di moda — perché lì si <b>guarda</b>, e poi si <b>impara</b>.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Dominanza cross-età, cross-device, cross-formato.</p>
+        <ul>
+          <li><span class="yr">2-5 anni</span><span>87% preferisce YouTube alla TV</span></li>
+          <li><span class="yr">6-9 anni</span><span>74% preferisce YouTube</span></li>
+          <li><span class="yr">10-12 anni</span><span>68% preferisce YouTube</span></li>
+          <li><span class="yr">Mobile</span><span>64% accede via smartphone</span></li>
+          <li><span class="yr">Top TV</span><span>13,1% tempo TV totale USA (Nielsen)</span></li>
+        </ul>
+        <div class="source">Nielsen · We Are Social 2026 · Precise TV PARK 2025</div>
+      </div>
+    </div>
+    <div class="for-team-box" style="margin-top:28px;">
+      <div class="label">Cosa significa<br/>per il team Marangoni</div>
+      <div class="body">YouTube non è "un altro canale social": è il <b>primo touchpoint</b> della Gen Alpha. Quello che esce oggi cercando "fashion school Milan", "BA fashion design Italia", "studiare moda all'estero" è il vostro biglietto da visita reale — non la brochure, non il sito, non Instagram. Se non vi piace quello che vedete, è lì che si lavora. <em>Modulo 4 entra nel come.</em></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre piattaforme</div>
+    <div>N° 010 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 11 — NETWORKING ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Networking — dove servono al team</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Le reti del lavoro e della vita reale</div>
+        <h2 class="display" style="font-size:72px;">Non per la <span class="it-rosso">Gen Alpha</span>,<br/>ma per chi la <em>circonda</em>.</h2>
+        <p class="lead-narrative">Il 16enne <em>scopre</em> Marangoni su YouTube. Il genitore Millennial <em>verifica</em> Marangoni su Facebook e Google. Lo zio Boomer <em>approva</em> Marangoni vedendo che ha menzioni serie su LinkedIn. <b>Tre persone, tre canali, una sola decisione.</b></p>
+        <p class="lead-narrative" style="font-size:21px; margin-top:8px; max-width:720px;">Maria, 17 anni, vede uno Short Marangoni a febbraio. Mamma Stefania, 43, lo cerca su Facebook a marzo per leggere i commenti di altre mamme. Papà Andrea, 47, clicca su LinkedIn ad aprile per vedere chi insegna. <b>Tre touch, tre canali, tre mesi.</b></p>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">1 mld</div><div class="lab"><b>LinkedIn:</b> 310M MAU · <em>$17,81B</em> ad rev FY2025. <em>Job-to-be-done:</em> recruiting faculty + partner industry → autorevolezza.</div></li>
+        <li><div class="big">3,07 mld</div><div class="lab"><b>Facebook:</b> bacino genitori Millennial — gruppi "Liceo X di Milano", "Open Day fashion school". <em>Job-to-be-done:</em> trust check.</div></li>
+        <li><div class="big">2,95 mld</div><div class="lab"><b>WhatsApp:</b> canale 1:1 più caldo, già usato dal team admissions. <em>Tasso risposta &gt;90% entro 24h.</em></div></li>
+        <li><div class="big" style="color:var(--rosso);">$250B</div><div class="lab">Spesa USA totale <em style="color:var(--rosso)">influenzata dalla Gen Alpha</em> nel 2026 (Teneo "Meet Gen Alpha")</div></li>
+      </ul>
+    </div>
+    <div class="source" style="margin-top:20px;">Meta Q4 2025 · LinkedIn Official 2025 · Teneo "Meet Gen Alpha" gen 2026 (n=1.000 famiglie UK+US, figli 10-15)</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre piattaforme</div>
+    <div>N° 011 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 12 — DISCOVERY ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Discovery — Pinterest e RedNote</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">L'estetica e il bacino cinese</div>
+        <h2 class="display" style="font-size:72px;">Search visivo,<br/>lifetime <span class="it-rosso">lungo</span>.</h2>
+        <p class="lede">Pinterest serve a far cristallizzare l'estetica dei vostri corsi nelle moodboard dei prospect. RedNote è il bacino prospect cinese — storicamente 30%+ degli iscritti Marangoni.</p>
+        <div class="source">Pinterest 2025 · BoF/Xiaohongshu 2024-2025 · Sprout Social 2025</div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">570-619M</div><div class="lab"><b>Pinterest MAU</b> (+12% YoY); 42% Gen Z, in crescita Gen Alpha. <em>Spesa media utente 2x degli altri social.</em></div></li>
+        <li><div class="big">3,88 mesi</div><div class="lab">Lifetime medio di un Pin (vs ore o giorni delle altre piattaforme)</div></li>
+        <li><div class="big">300M+</div><div class="lab"><b>RedNote MAU:</b> 95% sotto 34 anni, 90% donne città cinesi tier 1</div></li>
+        <li><div class="big">#1</div><div class="lab">App store USA durante ban TikTok gennaio 2025 — 10 giorni consecutivi</div></li>
+      </ul>
+    </div>
+    <div class="for-team-box" style="margin-top:32px;">
+      <div class="label">Cosa significa<br/>per il team</div>
+      <div class="body">Pinterest = secondo livello, board "Studio at Marangoni Milano" con foto progetti studenti, spillover su SEO immagini Google. RedNote = cruciale se la sede Shanghai/strategie China-bound sono in agenda.</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre piattaforme</div>
+    <div>N° 012 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 13 — GEN ALPHA CERCA ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Dove cerca la Gen Alpha</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:24px;">Citazione di apertura · 2022 · ancora attualissima</div>
+      <blockquote style="font-family:var(--font-display); font-style:italic; font-size:64px; line-height:1.12; letter-spacing:-0.015em; margin:0; max-width:1700px; quotes:none;">«Quasi il 40% dei giovani 18-24, quando cerca un posto per pranzare, va su <span class="it-rosso">TikTok o Instagram</span>.»</blockquote>
+      <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-top:24px; padding-top:16px; border-top:var(--hairline) solid var(--ink); width:600px;">Prabhakar Raghavan · SVP Google · Fortune Brainstorm Tech 2022</div>
+      <p style="font-family:var(--font-body); font-size:19px; line-height:1.5; max-width:1500px; margin-top:28px; color:var(--ink-2);">Detto da Google. Tre anni dopo, il dato per la <em>Gen Alpha</em> è ancora più radicale: <strong>il 56% degli 11-14 anni cerca un nuovo prodotto prima su YouTube</strong>. Per voi è una sentenza chiara: se la vostra scuola non è ricercabile su YouTube e TikTok per le keyword chiave, per metà del vostro target prospect <em>non esistete</em> — anche se siete primi su Google.</p>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px;">
+      <ul class="data-list">
+        <li><div class="big" style="font-size:38px;">56<span style="font-size:16px; color:var(--ink-mute); padding-left:4px;">%</span></div><div class="lab">Gen Alpha <em style="color:var(--rosso)">11-14</em> cerca prodotti prima su YouTube</div></li>
+        <li><div class="big" style="font-size:38px;">41<span style="font-size:16px; color:var(--ink-mute); padding-left:4px;">%</span></div><div class="lab">Gen Z usa social come prima fonte di ricerca</div></li>
+        <li><div class="big" style="font-size:38px;">46<span style="font-size:16px; color:var(--ink-mute); padding-left:4px;">%</span></div><div class="lab">High schooler USA usa <em style="color:var(--rosso)">AI tools</em> prima di Google</div></li>
+      </ul>
+      <div class="try-box">
+        <div class="label">[Prova ora<br/>in aula]</div>
+        <div class="body">Aprite YouTube su mobile davanti a un collega. Cercate "fashion school Milan", "BA fashion design Italy", "studiare moda all'estero". <b>Marangoni compare? Con quali video? Con quale thumbnail?</b></div>
+      </div>
+    </div>
+    <p class="lead-narrative" style="margin-top:20px; max-width:1700px;">L'ha detto <b>il responsabile della Search di Google</b>, nel 2022 — non un guru, non un influencer: l'uomo che ha più dati di chiunque su come la gente cerca. Tre anni dopo, per la Gen Alpha è ancora più radicale: il prossimo prospect non vi <em>cerca</em> su Google, vi <em>sbircia</em> su YouTube.</p>
+    <div class="source" style="margin-top:14px;">Sprout Social 2026 · EAB 2025 · Amra &amp; Elma Gen Alpha 2025</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre piattaforme</div>
+    <div>N° 013 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 14 — CASE STUDY EDUCATION ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Come fanno scuola sui video</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Tre case study education</div>
+      <h2 class="display" style="font-size:72px;">Chi ha trasformato<br/>YouTube in motore<br/>di <span class="it-rosso">iscrizione</span>.</h2>
+      <div class="brand-grid">
+        <div class="brand-card">
+          <div class="b-name">Khan Academy</div>
+          <div class="b-tag">Education non-profit</div>
+          <div class="b-action">Lezioni gratuite su matematica, scienza, arte. Canale YouTube come gateway al sito. Modello scalabile globalmente.</div>
+          <div class="b-result">8,3M<span class="small">sub YouTube · 170M+ utenti registrati</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">Crash Course</div>
+          <div class="b-tag">Edu serializzato</div>
+          <div class="b-action">Co-prodotto con Hank/John Green. Tono editoriale forte, design grafico distintivo, "lezioni" da 10-13 min in serie tematiche.</div>
+          <div class="b-result">16M+<span class="small">sub · 2 mld view totali</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">Domestika</div>
+          <div class="b-tag">Modello business simile a Marangoni</div>
+          <div class="b-action">Corsi creativi a pagamento. YouTube come trailer-engine: pillole gratuite + CTA al corso completo. Validato in fashion, design, illustrazione.</div>
+          <div class="b-result">2M+<span class="small">sub YouTube · revenue YoY in crescita</span></div>
+        </div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Pattern comune<br/>(applicabile a voi)</div>
+        <div class="body">Tutti e tre investono in <b>format ricorrenti</b> (serie, rubriche), pubblicano con <b>cadenza prevedibile</b>, fanno <b>callback espliciti</b> dal video gratuito al prodotto a pagamento. Trattano YouTube come canale di acquisizione + nurturing, non solo brand awareness.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre piattaforme</div>
+    <div>N° 014 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 15 — TRE MODI YOUTUBE FASHION ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Come abita YouTube il fashion</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Tre modi diversi di stare su YouTube</div>
+      <h2 class="display" style="font-size:64px;">Teatro · Documentario · <span class="it-rosso">Masterclass</span>.</h2>
+      <div class="brand-grid">
+        <div class="brand-card">
+          <div class="b-name">Jacquemus</div>
+          <div class="b-tag">Entertainment · teatro</div>
+          <div class="b-action">Identità visiva forte; campagna AI "Le Bambino Paris CGI" >2M view su TikTok, riusata su YouTube. Lezione: anche un brand fashion può essere "teatrale" se ha un'estetica riconoscibile.</div>
+          <div class="b-result" style="font-size:32px;">Per voi:<span class="small">i lanci dei collettivi studenti</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">Parsons</div>
+          <div class="b-tag">Education · documentario</div>
+          <div class="b-action">Canale ufficiale con commencement speeches, faculty lectures, virtual tour. Format documentaristico, durata 5-15 min, cadenza mensile. Funzione: validare l'autorevolezza verso prospect international.</div>
+          <div class="b-result" style="font-size:32px;">Per voi:<span class="small">campus tour multi-sede</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">BoF Education</div>
+          <div class="b-tag">Industry + edu · masterclass</div>
+          <div class="b-action">Format short-form formativi su mestieri della moda, masterclass con executive. YouTube come anteprima del prodotto BoF Insights / BoF Education a pagamento. Trailer engine.</div>
+          <div class="b-result" style="font-size:32px;">Per voi:<span class="small">short formativi sui mestieri</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · Tre piattaforme</div>
+    <div>N° 015 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SECTION DIVIDER PARTE 3 ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 / 05</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 3</div>
+        <div class="num-huge">03</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">Platform economy<br/>e creator economy<br/>della <span class="it">formazione</span>.</h2>
+        <p class="sub">Chi paga la festa, chi guadagna, e perché serve pensare come inserzionista anche quando si vendono corsi.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 20 min</div>
+    <div>Parte 3 di 5</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 16 — DA DOVE ARRIVANO I SOLDI ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Il bilancio della platform economy</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Ad revenue 2024-2025</div>
+      <h2 class="display" style="font-size:64px;">Chi paga la festa?<br/>Gli inserzionisti. <span class="it-rosso">Voi compresi</span>.</h2>
+      <div class="platform-table" style="grid-template-columns: 1fr 1fr 1fr 1fr 1fr;">
+        <div class="platform-cell">
+          <div class="name">Meta</div>
+          <div class="stat-row"><div class="v">$165B</div><div class="l">Ad revenue 2024</div></div>
+        </div>
+        <div class="platform-cell" style="background:var(--rosso); color:var(--paper); border-color:var(--rosso);">
+          <div class="name">YouTube</div>
+          <div class="stat-row"><div class="v">$36,15B</div><div class="l" style="color:#ffffffcc;">+14,6% YoY</div></div>
+        </div>
+        <div class="platform-cell">
+          <div class="name">TikTok</div>
+          <div class="stat-row"><div class="v">$23,6B</div><div class="l">2025 · proj. $33-34B 2026</div></div>
+        </div>
+        <div class="platform-cell">
+          <div class="name">LinkedIn</div>
+          <div class="stat-row"><div class="v">$17,81B</div><div class="l">FY2025</div></div>
+        </div>
+        <div class="platform-cell">
+          <div class="name">Pinterest</div>
+          <div class="stat-row"><div class="v">$4,22B</div><div class="l">+14% YoY</div></div>
+        </div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Cosa significa<br/>per il team</div>
+        <div class="body">Ogni volta che pubblicate organico, state competendo con un inserzionista che paga per la stessa attenzione. Significa: thumbnail come ad creative, hook come headline, CTA come landing page.</div>
+      </div>
+      <div class="source">Alphabet 10-K 2025 · eMarketer 2025-2026 · Meta 2024</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Platform economy</div>
+    <div>N° 016 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 17 — CREATOR ECONOMY 480bn ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Creator economy</div>
+  </div>
+  <div class="body-wrap">
+    <p class="pull-quote-inline"><span class="open">«</span>Il vostro prossimo grande open day potrebbe essere un Reel da 40 secondi girato dalla cucina di una vostra alumna.<span class="close">»</span></p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Creator economy 2026 → 2027</div>
+        <div class="num" style="font-size:220px;">$214<span class="unit" style="font-size:64px;">mld</span></div>
+        <p class="lead-desc">Mercato globale 2026 in rotta verso <strong>$480 mld nel 2027</strong> (Goldman Sachs). I creator non sono più un canale — sono <em>il</em> canale. Brand spendono oltre $11,6 mld in partnership dirette (+21% YoY). Marangoni può comprare audience qualificata per molto meno di una campagna paid tradizionale.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Tre partnership-type per Marangoni.</p>
+        <ul>
+          <li><span class="yr">$43,9B</span><span>US creator ad spend 2026 (+18% YoY)</span></li>
+          <li><span class="yr">$11,6B</span><span>Brand deal diretti (+21% YoY)</span></li>
+          <li><span class="yr">86%</span><span>Creator usa GenAI nel workflow</span></li>
+          <li><span class="yr">$133,7B</span><span>Digital education market entro 2030 (CAGR 31%)</span></li>
+        </ul>
+        <div class="source">Research Nester · IAB · CreatorIQ · Goldman Sachs · Pulse 2026</div>
+      </div>
+    </div>
+    <p class="lead-narrative" style="margin-top:24px; max-width:1700px;">Un confronto secco: una campagna Meta paid per 1.000 prospect qualificati costa €4.000-8.000. Un'alumna con 8.000 follower autentici che pubblica un Reel onesto su "perché ho scelto Marangoni" arriva a un'audience della stessa qualità per <b>quanto costa la sua borsa di studio</b>.</p>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Platform economy</div>
+    <div>N° 017 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 18 — EDUCATION CREATOR ECONOMY ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Education creator economy</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Il sotto-mercato che vi interessa</div>
+        <h2 class="display" style="font-size:64px;">Chi guadagna<br/>facendo <span class="it-rosso">formazione</span><br/>su YouTube.</h2>
+        <p class="lede">Education è la categoria #3 di YouTube per watch time globale, dopo entertainment e music. <em>CPM Education $10-20</em> vs Beauty/Fashion $4-15: la formazione paga il triplo. E il 45% dei Gen Alpha guarda tutorial online per imparare.</p>
+        <div class="for-team-box">
+          <div class="label">Tre opzioni<br/>concrete per Marangoni</div>
+          <div class="body"><b>1. Partnership</b> con creator fashion-edu già con audience Gen Alpha (Bliss Foster, Justine Leconte).<br/><b>2. Alumni come micro-creator</b> con programma ambassador formalizzato (borse/stipend).<br/><b>3. Faculty come volti</b> ricorrenti del canale ufficiale (1 serie a tema/docente).</div>
+        </div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big" style="font-size:34px;">947K</div><div class="lab"><b>HauteLeMode</b> (Luke Meagher) — fashion criticism, BoF 500, firma con UTA · 377K IG</div></li>
+        <li><div class="big" style="font-size:34px;">~310K</div><div class="lab"><b>Bliss Foster</b> — analisi storica moda, "Margiela Series" copre tutta la Maison · alta autorevolezza</div></li>
+        <li><div class="big" style="font-size:34px;">Justine</div><div class="lab"><b>Leconte</b> · designer professionista, contenuti su fit/quality/color theory — <em>il prototipo di edu fashion creator</em></div></li>
+        <li><div class="big" style="font-size:34px;">Zoe Hong</div><div class="lab">Fashion design teaching su YouTube (croquis, design process) — copre il gap formativo aspiranti designer</div></li>
+        <li><div class="big" style="font-size:34px;">5,8M</div><div class="lab"><b>Ali Abdaal</b> — productivity/study, edu-creator di riferimento globale (modello scalabile)</div></li>
+        <li><div class="big" style="font-size:34px;">$10-20</div><div class="lab"><b>CPM Education</b> · vs $4-15 Beauty/Fashion. RPM Education $4-8 (Miraflow 2026)</div></li>
+      </ul>
+    </div>
+    <div class="source" style="margin-top:20px;">Hollywood Reporter / Vogue 2025 · VidPros 2026 · Podbrief Best Fashion YouTube Channels 2026 · SERP Wizard / Miraflow 2026</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Platform economy</div>
+    <div>N° 018 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 19 — SCUOLE ESPLOSE YOUTUBE ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Scuole esplose grazie ai video</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Quando il canale video sposta i numeri di iscrizione · ciclo 2025</div>
+      <h2 class="display" style="font-size:56px;">Quattro storie, una stessa <span class="it-rosso">lezione</span>.</h2>
+      <p class="lead-narrative">Le scuole che hanno avuto picchi di iscrizione nel ciclo 2025 non hanno fatto "una campagna virale". Hanno fatto una cosa più noiosa: <b>hanno lasciato che i loro studenti raccontassero la scuola al posto loro</b>, con telefoni e poco budget. Il pattern si ripete.</p>
+      <div class="brand-grid" style="grid-template-columns: 1fr 1fr 1fr 1fr;">
+        <div class="brand-card">
+          <div class="b-name">Pratt Institute</div>
+          <div class="b-tag">Art school NYC · "Art vs AI"</div>
+          <div class="b-action">Storytelling autentico studenti TikTok/YouTube sul tema "perché scegliere arts in era AI". Alumni e current students raccontano la loro storia.</div>
+          <div class="b-result" style="font-size:32px;">Record surge<span class="small">applications Gen Z ciclo 2025 · Common App +5%/+6% (The Art Newspaper, lug 2025)</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">UCLA</div>
+          <div class="b-tag">TikTok UGC · campus culture</div>
+          <div class="b-action">Account TikTok alimentato da student-generated content (dorm tour, day-in-the-life). Amplificazione cross-platform via IG Stories.</div>
+          <div class="b-result" style="font-size:32px;">180K+<span class="small">follower TikTok · acceptance rate 9,4% nel 2025 (vs 37% nel 1995)</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">University of<br/>Michigan-Flint</div>
+          <div class="b-tag">Digital+social integrato 2025</div>
+          <div class="b-action">Campagna integrata con focus transfer/adult learner. Storytelling "real student outcomes" su YouTube + social.</div>
+          <div class="b-result" style="font-size:32px;">+9% / +114%<span class="small">enrollment fall 2025 (+590 studenti) · transfer dal 2021 · fastest-growing public MI</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">University of<br/>Westminster</div>
+          <div class="b-tag">TikTok geo-targeted UK</div>
+          <div class="b-action">Hashtag location-based London + serie "Week in my life", focus su vita urbana e creativa come driver di scelta.</div>
+          <div class="b-result" style="font-size:32px;">~9%<span class="small">engagement rate (2× media industry) · +2%/sett follower growth</span></div>
+        </div>
+      </div>
+      <p class="lead-narrative" style="margin-top:24px; max-width:1700px;">Il caso più rappresentativo è <b>Pratt</b>: nel 2025, mentre il dibattito "AI vs arte" infiammava i social, Pratt non ha pubblicato un manifesto — ha lasciato che <em>i suoi studenti</em> raccontassero, con voce un po' tremante e un iPhone, perché avevano scelto un mestiere creativo in un'epoca di intelligenza artificiale. Risultato: <b>record di applications Gen Z</b>.</p>
+      <div class="for-team-box">
+        <div class="label">Cosa significa<br/>per il team Marangoni</div>
+        <div class="body">Non è il "video virale" che converte: è la <b>sequenza coerente</b> di contenuti studente-led che porta dal "scopro la scuola" al "compilo la application". Il valore del canale YouTube si misura non sul singolo video, ma sulla <b>% di prospect che dopo N video arrivano a compilare</b>.</div>
+      </div>
+      <div class="source">The Art Newspaper / Gothamist 10 lug 2025 · AND Magazine/Flint &amp; Genesee fall 2025 · Motimatic 2025 · Higher Ed Marketing &amp; Hootsuite 2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · Platform economy</div>
+    <div>N° 019 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SECTION DIVIDER PARTE 4 ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 / 05</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 4</div>
+        <div class="num-huge">04</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">Nuovi comportamenti<br/>dei consumatori<br/>e del <span class="it">prospect</span>.</h2>
+        <p class="sub">Funnel rotto, fiducia migrata ai creator, autenticità che batte la patinatura.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 20 min</div>
+    <div>Parte 4 di 5</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 20 — FUNNEL NON ESISTE PIÙ ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Il funnel non esiste più</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Dal funnel al messy middle</div>
+      <h2 class="display" style="font-size:64px;">8-12 touchpoint<br/>prima di una <span class="it-rosso">application</span>.</h2>
+      <div class="funnel-grid">
+        <div class="funnel-vis">
+          <div class="funnel-old">
+            <div class="funnel-stage s1">Awareness</div>
+            <div class="funnel-stage s2">Consideration</div>
+            <div class="funnel-stage s3">Decision</div>
+            <div class="funnel-stage s4">Application</div>
+          </div>
+          <div style="margin-top:16px; font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); color:var(--ink-mute); text-align:center; text-transform:uppercase;">Funnel tradizionale (obsoleto)</div>
+        </div>
+        <div class="funnel-vis" style="position:relative; padding:0;">
+          <div class="messy">
+            <div class="node" style="top: 8%; left: 12%;">YouTube</div>
+            <div class="node rosso-n" style="top: 14%; right: 18%;">ChatGPT</div>
+            <div class="node" style="top: 38%; left: 32%;">Sito</div>
+            <div class="node" style="top: 28%; right: 36%;">IG</div>
+            <div class="node" style="bottom: 26%; left: 14%;">Reddit</div>
+            <div class="node rosso-n" style="bottom: 12%; right: 12%;">WhatsApp</div>
+            <div class="node" style="bottom: 36%; right: 6%;">Alumni</div>
+            <div class="node" style="top: 56%; left: 56%;">Open Day</div>
+          </div>
+          <div style="position:absolute; bottom:-32px; left:0; right:0; font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); color:var(--ink-mute); text-align:center; text-transform:uppercase;">Modello loop · McKinsey/Google</div>
+        </div>
+      </div>
+      <div class="for-team-box" style="margin-top:48px;">
+        <div class="label">Cosa significa<br/>per il team</div>
+        <div class="body">Smettete di pensare in stadi sequenziali. Pensate in <b>touchpoint che devono essere coerenti tra loro</b>: stesso messaggio su YouTube, sito, ChatGPT, WhatsApp, evento. Oltre 40% dei consumatori giudica le risposte AI più affidabili della pubblicità a pagamento.</div>
+      </div>
+      <div class="source">McKinsey/BoF State of Fashion 2026 · RNL 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Comportamenti</div>
+    <div>N° 020 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 21 — FIDUCIA ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Fiducia · brand vs creator vs peers</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Di chi si fidano davvero</div>
+        <h2 class="display" style="font-size:64px;">Studenti e alumni sono<br/>il vostro ufficio <span class="it-rosso">fiducia</span>.</h2>
+        <p class="lead-narrative">Per la Gen Alpha, <b>il proprio creator preferito è affidabile quanto un genitore</b>: lasciate che il numero affondi — <em>quanto la propria famiglia</em>. È lo stesso meccanismo per cui un consiglio di un'amica vale più di una pubblicità in TV. Solo che oggi l'"amica" è una sconosciuta su YouTube con la luce naturale e una webcam.</p>
+        <div class="for-team-box" style="margin-top:24px;">
+          <div class="label">Cosa significa<br/>per il team Marangoni</div>
+          <div class="body">Mettete in budget un programma <b>"ambassador studenti"</b> con compensation reale (stipend o sconto retta), brief light, libertà editoriale. Una studentessa con 8.000 follower autentici vale più di una campagna ad da €15K. <em>Sul canale ufficiale i video studente-led battono i video istituzionali, 10 volte su 10.</em></div>
+        </div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big">~50%</div><div class="lab"><b>Gen Alpha</b> si fida dei propri <em style="color:var(--rosso)">influencer preferiti</em> tanto quanto della famiglia per raccomandazioni prodotto (AECF 2025-26)</div></li>
+        <li><div class="big" style="color:var(--rosso);">56%</div><div class="lab">Gen Alpha advertising influence — <em style="color:var(--rosso)">YouTube</em> · TikTok 22% · IG/Snap 12% (Greenbook 2025-26)</div></li>
+        <li><div class="big">60%</div><div class="lab">Gen Z/Alpha si fida di un <b>creator più del brand</b> (Edelman 2025)</div></li>
+        <li><div class="big">70%</div><div class="lab">Adolescenti cita "la mia esperienza" come riferimento principale; 59% "esperienza di altri"</div></li>
+        <li><div class="big">94%</div><div class="lab">Organizzazioni: <b>influencer marketing</b> supera advertising digitale · ROI 2-3×</div></li>
+        <li><div class="big">2-3×</div><div class="lab">Education accounts su TikTok: engagement rate <em>2× la media industry</em> (Hootsuite/Brandwatch 2026)</div></li>
+      </ul>
+    </div>
+    <div class="source" style="margin-top:24px;">Edelman Trust Barometer 2025 · Annie E. Casey Foundation 2025-26 · Greenbook Holiday Report 2025-26 · Sprout Social 2026 · Hootsuite 2026</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Comportamenti</div>
+    <div>N° 021 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 22 — COSA APPREZZA GEN ALPHA ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Authenticity-first</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Cosa apprezza la Gen Alpha in chi gli vende formazione</div>
+      <h2 class="display" style="font-size:72px;">Trasparenza prima<br/>di tutto — e di <span class="it-rosso">tutti</span>.</h2>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px;">
+        <div>
+          <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink); margin-bottom:16px; padding-bottom:8px; border-bottom: 2px solid var(--ink);">Cosa cerca</div>
+          <ul style="display:flex; flex-direction:column; gap:14px;">
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✓</span><span><b>Trasparenza prezzi:</b> più sensibile della Gen Z al costo</span></li>
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✓</span><span><b>Vita campus reale:</b> mensa, mano camera, no drone con musica epica</span></li>
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✓</span><span><b>Peer testimonial:</b> studente al 2° anno > docente</span></li>
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✓</span><span><b>Cause stance:</b> sostenibilità, inclusività, salute mentale</span></li>
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✓</span><span><b>Velocità di risposta:</b> DM senza risposta in 24h = punti persi</span></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:16px; padding-bottom:8px; border-bottom: 2px solid var(--rosso);">Anti-pattern da evitare</div>
+          <ul style="display:flex; flex-direction:column; gap:14px;">
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--ink-mute); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✗</span><span>Video promo con voice-over patinato e b-roll generico</span></li>
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--ink-mute); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✗</span><span>Risposte standard del chatbot che non rispondono alla vera domanda</span></li>
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--ink-mute); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✗</span><span>Foto IG troppo curate — il campus sembra uno showroom</span></li>
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--ink-mute); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✗</span><span>Avatar AI usato come finto studente in un testimonial</span></li>
+            <li style="display:grid; grid-template-columns:24px 1fr; gap:16px; font-size:18px; line-height:1.5;"><span style="color:var(--ink-mute); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">✗</span><span>Comunicazione one-way: "scaricate la brochure"</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="source" style="margin-top:24px;">DKC Gen Alpha 2025 · EMARKETER 2026 · Sprout Social Reports 2024-2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Comportamenti</div>
+    <div>N° 022 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 23 — QUIET LUXURY / DUPE / RESALE ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Reference culturale</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Tre tendenze contraddittorie</div>
+      <h2 class="display" style="font-size:64px;">Quiet luxury · Dupe · <span class="it-rosso">Resale</span>.</h2>
+      <div class="trend-table">
+        <div class="trend-cell">
+          <div class="t-num">01 · Quiet luxury</div>
+          <h3>Il prestigio "urlato" perde valore.</h3>
+          <p class="body">Personal luxury globale -2% nel 2024, primo calo in 15 anni. Brunello Cucinelli e Loro Piana doppia cifra.</p>
+          <div class="footnote">Bain-Altagamma 2024</div>
+        </div>
+        <div class="trend-cell">
+          <div class="t-num">02 · Dupe culture</div>
+          <h3>L'estetica si svincola dal prezzo.</h3>
+          <p class="body">#dupe TikTok 6+ mld view; 70% Gen Z ha acquistato dupe nell'ultimo anno.</p>
+          <div class="footnote">Morning Consult 2024 · YouGov</div>
+        </div>
+        <div class="trend-cell">
+          <div class="t-num">03 · Resale luxury</div>
+          <h3>L'usato come scelta, non ripiego.</h3>
+          <p class="body">$32,47 mld nel 2024, proiezione $50,06 mld nel 2030 (CAGR 7,48%).</p>
+          <div class="footnote">Arizton 2025</div>
+        </div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Per il team</div>
+        <div class="body">Questi sono i temi culturali nella testa dei vostri prospect. Vogliono studiare moda in un mondo che mette in discussione il consumo ostentato e premia l'autenticità. Il vostro storytelling — anche del corso "luxury brand management" — deve <b>dialogare con questo, non ignorarlo</b>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Comportamenti</div>
+    <div>N° 023 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SECTION DIVIDER PARTE 5 ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 / 05</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 5</div>
+        <div class="num-huge">05</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">Focus Marangoni:<br/>la scuola dentro<br/>questo <span class="it">ecosistema</span>.</h2>
+        <p class="sub">Come sceglie un prospect oggi · benchmark competitor · case higher ed · stack mentale.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 15 min</div>
+    <div>Parte 5 di 5</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 24 — COME SCELGONO ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Il percorso decisionale 2026</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Come scelgono una scuola di moda nel 2026</div>
+        <h2 class="display" style="font-size:64px;">Il prospect di oggi tocca <span class="it-rosso">8-12</span> punti di contatto.</h2>
+        <p class="lead-narrative">Sito · IG · YouTube · TikTok · Google · ChatGPT · recensioni · video alumni · evento · WhatsApp. Tutta la sequenza deve esistere e funzionare — e <b>tutta deve dire la stessa cosa</b>, perché gli studenti confrontano in tempo reale, in tre app aperte contemporaneamente, mentre stanno fermi alla fermata del bus.</p>
+        <p class="lead-narrative" style="font-size:21px; margin-top:8px; max-width:720px;">In 9 mesi — da primavera 2025 a febbraio 2026 — gli studenti high-school che usano AI nella scelta del college sono <em>quasi raddoppiati</em>. E già <b>il 18% ha tolto una scuola dalla shortlist</b> a causa di quello che AI ha raccontato su di lei.</p>
+      </div>
+      <ul class="data-list">
+        <li><div class="big" style="color:var(--rosso);">46%</div><div class="lab">High schooler usa <em style="color:var(--rosso)">AI</em> nella college search (EAB feb 2026, n=5.000+) — era 26% nella primavera 2025</div></li>
+        <li><div class="big" style="color:var(--rosso);">62%</div><div class="lab">Studenti usa AI per identificare college "<em style="color:var(--rosso)">good fit</em>"</div></li>
+        <li><div class="big" style="color:var(--rosso);">34% / 18%</div><div class="lab">Interesse <em>cresciuto</em> grazie AI research · scuole <em>rimosse</em> dalla shortlist a causa AI</div></li>
+        <li><div class="big">57%</div><div class="lab">Studenti college che usano AI nei coursework <em>almeno settimanalmente</em>; 1 su 5 quotidianamente (Lumina-Gallup 2026)</div></li>
+        <li><div class="big">90%+</div><div class="lab">Adolescenti USA usa social <em>ogni giorno</em>; 56% dei social conta di più <em>all'inizio</em> del processo di scelta</div></li>
+        <li><div class="big">77%</div><div class="lab">Usa <b>virtual tour</b> · 1 su 5 dice che aumenta significativamente la probabilità di candidarsi</div></li>
+      </ul>
+    </div>
+    <div class="source" style="margin-top:20px;">EAB national survey feb 2026 (n=5.000+) · Lumina-Gallup 2026 State of Higher Education · RNL E-Expectations 2025 · Pew 2024</div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Focus Marangoni</div>
+    <div>N° 024 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 25 — BENCHMARK ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Benchmark social aprile 2026</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Marangoni vs competitor — con colonna YouTube</div>
+      <h2 class="display" style="font-size:64px;">Dove siamo,<br/>dove sono <span class="it-rosso">gli altri</span>.</h2>
+      <table class="bench">
+        <thead>
+          <tr>
+            <th>Scuola</th>
+            <th>Instagram (HQ)</th>
+            <th>TikTok</th>
+            <th style="background:var(--rosso); color:var(--paper);">YouTube (sub)</th>
+            <th style="background:var(--rosso); color:var(--paper);">Watch time / video</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="us">
+            <td>Istituto Marangoni</td>
+            <td class="s">328K</td>
+            <td class="s">175,5K <span style="font-size:12px; color:var(--ink-mute); font-family:var(--font-mono);">(1,6M like)</span></td>
+            <td class="s">— da rilevare</td>
+            <td class="s">— da rilevare</td>
+          </tr>
+          <tr><td>London College of Fashion</td><td class="s">209K</td><td>n/d</td><td class="s">— da rilevare</td><td>—</td></tr>
+          <tr><td>Parsons</td><td class="s">175K</td><td>n/d</td><td class="s">~50K</td><td>medio</td></tr>
+          <tr><td>Central Saint Martins</td><td class="s">164K</td><td>minima</td><td class="s">~80K</td><td>alto</td></tr>
+          <tr><td>Polimoda</td><td class="s">123K</td><td class="s">29K</td><td class="s">— da rilevare</td><td>—</td></tr>
+          <tr><td>IED</td><td class="s">120K</td><td class="s">165,5K <span style="font-size:12px; color:var(--ink-mute); font-family:var(--font-mono);">(788,8K like)</span></td><td class="s">— da rilevare</td><td>—</td></tr>
+        </tbody>
+      </table>
+      <div class="try-box">
+        <div class="label">[Prova ora]</div>
+        <div class="body">Aprite live in aula i canali YouTube di Parsons, CSM, LCF, Polimoda, IED e Marangoni. Confrontate: <b>numero video pubblicati ultimi 30 giorni, tipologia, media view, presenza Shorts, qualità thumbnail</b>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Focus Marangoni</div>
+    <div>N° 025 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 26 — 3 CASE HIGHER ED YOUTUBE ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Pattern higher-ed replicabili</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Come usano YouTube le scuole che convertono prospect Gen Z/Alpha</div>
+      <h2 class="display" style="font-size:56px;">Tre <span class="it-rosso">pattern</span> replicabili.</h2>
+      <p class="lead-narrative">Le scuole che fanno funzionare YouTube hanno smesso di pensarlo come "il canale del campus tour ufficiale". Lo trattano come <b>un giornale di formato</b>: una rubrica fissa, un'uscita prevedibile, un volto riconoscibile. Più simile a un format radiofonico che a una campagna pubblicitaria.</p>
+      <div class="brand-grid">
+        <div class="brand-card">
+          <div class="b-name">SCAD<br/>(peer Marangoni)</div>
+          <div class="b-tag">Hub creative careers</div>
+          <div class="b-action">Canale ufficiale @aboutscad come hub di student work, fashion shows e SCADpro projects. <b>Integrazione con corso accademico Social Strategy</b> (SOCL 330/430): gli studenti co-producono il canale.</div>
+          <div class="b-result" style="font-size:30px;">164K<span class="small">follower LinkedIn · benchmark "creative careers university" 2025-26 (mentre CCA chiude nel 2027)</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">Cambridge<br/>+ "Oliver's Oxford"</div>
+          <div class="b-tag">Peer interview format</div>
+          <div class="b-action">Studente content creator con interviste on-campus stile "street interview" (TikTok+YouTube). Format adottato come reference dagli uffici comms.</div>
+          <div class="b-result" style="font-size:30px;">1,5M+<span class="small">view YouTube su Cambridge campus tour · format-of-record per UK universities</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">UCL · NYU Tisch ·<br/>Domestika</div>
+          <div class="b-tag">Format ricorrenti + cadenza</div>
+          <div class="b-action">UCL 100K+ sub (mix tour+lecture+alumni). NYU Tisch "What I learned at Tisch" settimanale. Domestika: pillole gratuite → trailer del corso a pagamento.</div>
+          <div class="b-result" style="font-size:30px;">Driver #1<span class="small">"Open Day request" dal canale · alta retention serie</span></div>
+        </div>
+      </div>
+      <p class="lead-narrative" style="margin-top:24px; max-width:1700px;">Il caso più replicabile per Marangoni è <b>SCAD</b>: hanno preso un corso accademico (<em>Social Strategy</em>, SOCL 330/430) e l'hanno collegato alla produzione del canale ufficiale. <b>Gli studenti producono, i docenti valutano, l'ufficio comms distribuisce.</b> Costo marginale vicino a zero, autenticità massima.</p>
+      <div class="for-team-box">
+        <div class="label">Cosa significa<br/>per il team Marangoni</div>
+        <div class="body">Tre cose in comune fra tutti questi canali: <b>1. Format ricorrenti</b> con nome riconoscibile · <b>2. Cadenza prevedibile</b> (settimanale o mensile, mai "quando capita") · <b>3. Callback espliciti</b> dal video alla landing di Open Day o richiesta info. Se manca anche solo uno dei tre, il canale resta vetrina, non motore di acquisizione.</div>
+      </div>
+      <div class="source">LinkedIn SCAD jan 2025 · The Art Newspaper jan 2026 · Terminalfour case study 2025 · EAB Higher Ed Marketing 2024-2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Focus Marangoni</div>
+    <div>N° 026 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 27 — STACK MENTALE ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Stack mentale 90 giorni</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Cosa portate al Modulo 4</div>
+      <h2 class="display" style="font-size:72px;">Lo stack mentale per i prossimi <span class="it-rosso">90 giorni</span>.</h2>
+      <ol class="obj-list" style="margin-top:28px;">
+        <li><span class="n">Audience</span><span class="t"><b>Gen Alpha 11-16</b> = pipeline Foundation/BA 2027-2030. <em>68% usa YouTube regolarmente</em>, 21% (7-9 anni) vs 46% (13-14) usa TikTok. <span style="color:var(--ink-mute); font-size:14px; font-family:var(--font-mono); text-transform:uppercase;">(PwC Gen Alpha 2026)</span></span></li>
+        <li><span class="n">Channel</span><span class="t"><b>YouTube → TikTok → Instagram → LinkedIn</b>. YouTube è entertainment + edu + GEO ranking; TikTok è scoperta peer; IG è validation visiva; LinkedIn è solo per faculty/industry.</span></li>
+        <li><span class="n">Content</span><span class="t"><b>Format ricorrenti con nome</b>: "Day at Marangoni", "What I learned in BA Fashion Styling", "Crit Wednesday". Cadenza settimanale o bisettimanale. <em>Pattern SCAD/UCL/Pratt.</em></span></li>
+        <li><span class="n">Tone</span><span class="t"><b>Authentic-first · trasparente · peer-driven.</b> Mensa con telefono in mano batte drone su rooftop. Studente terzo anno batte voice-over patinato. Prezzo dichiarato batte "richiedi info".</span></li>
+        <li><span class="n">Toolkit</span><span class="t"><b>Veo 3.1 · HeyGen · Synthesia · Opus Clip · Captions · Descript · ElevenLabs · Canva AI</b>. Lo stack base costa &lt; €200/mese e copre 70% della produzione. <em>(Modulo 4 nel dettaglio per ruolo.)</em></span></li>
+        <li><span class="n">Misura</span><span class="t"><b>Watch time medio · retention &gt;50% · CTR thumbnail &gt;6% · application-start tracciate dal canale YouTube</b>. Non follower-vanity ma "quanti compilano dopo aver visto N video".</span></li>
+      </ol>
+      <div class="for-team-box" style="margin-top:24px;">
+        <div class="label">Lunedì mattina<br/>(3 azioni in 30 minuti)</div>
+        <div class="body"><b>1.</b> Aprire YouTube e fare audit del canale Marangoni (numero video, retention, CTR, frequenza pubblicazione). <b>2.</b> Listare 3 studenti del terzo anno che postano già contenuti propri buoni. <b>3.</b> Inviare brief al team: "scegliete 1 format ricorrente e impegnatevi a 8 settimane".</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Focus Marangoni</div>
+    <div>N° 027 / 028</div>
+  </div>
+</section>
+
+<!-- ============================================================ SLIDE 28 — CHIUSURA ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Chiusura · Modulo 1</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:18px;">Cinque cose da ricordare lunedì mattina</div>
+      <h2 class="display" style="color:var(--paper); font-size:80px;">Cosa portate<br/><span class="it-rosso">a casa</span>.</h2>
+      <p class="pull-quote-inline" style="margin-top:18px;"><span class="open">«</span>Per una scuola di moda, oggi, la presenza video non è marketing —<br/>è <em>admissions</em>.<span class="close">»</span></p>
+    </div>
+    <ol class="closing-list">
+      <li><div class="t">L'attenzione è la valuta più scarsa: <em style="color:#E8C9A1; font-style:italic;">47 secondi</em>. Tutto va progettato per resistere ai primi 30 secondi.</div></li>
+      <li><div class="t">La <em style="color:#E8C9A1; font-style:italic;">Gen Alpha</em> vive su YouTube — piattaforma #1 per dominanza, watch time, ruolo cross-formato.</div></li>
+      <li><div class="t">L'AI è un <em style="color:#E8C9A1; font-style:italic;">assistente del team</em>, non un sostituto. Outreach + content production sì, finti studenti no.</div></li>
+      <li><div class="t"><em style="color:#E8C9A1; font-style:italic;">Trasparenza > patinatura.</em> Il "promo video" si riconosce e si bypassa.</div></li>
+      <li><div class="t">Per una scuola di moda oggi, la presenza video non è marketing — è <em style="color:#E8C9A1; font-style:italic;">admissions</em>.</div></li>
+    </ol>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid #ffffff33; display:flex; justify-content:space-between; align-items:end;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:26px; line-height:1.3; max-width:1000px; margin:0; color:#ffffffd0;">Nel <em style="color:#E8C9A1;">Modulo 4</em> trasformiamo questo schema in stack tecnico (SEO, GEO, YouTube SEO, Martech, AI generativa) e roadmap 30/60/90 giorni.</p>
+      <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:#ffffff99; text-align:right;">→ Continua<br/>nel prossimo modulo</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Modulo 1 · End</div>
+    <div>N° 028 / 028</div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    keyboard: true,
+    overview: true,
+    touch: true,
+    pdfSeparateFragments: false,
+  });
+</script>
+
+</body>
+</html>

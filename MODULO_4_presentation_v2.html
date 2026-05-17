@@ -1,0 +1,1809 @@
+<!doctype html>
+<html lang="it">
+<head>
+<meta charset="utf-8" />
+<title>Modulo 4 v2 — SEO, GEO, YouTube & Martech · PoliMi × Marangoni</title>
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.css">
+<link rel="stylesheet" href="tokens.css" />
+<style>
+  /* ============================================================
+     Reveal.js shell + design system overrides
+     ============================================================ */
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; background: var(--ink); height: 100%; }
+
+  .reveal { font-family: var(--font-body); font-size: 22px; font-weight: 400; color: var(--ink); }
+  .reveal-viewport { background: var(--ink); }
+  .reveal .slides { text-align: left; }
+  .reveal .slides > section, .reveal .slides > section > section {
+    padding: var(--margin-y) var(--margin-x);
+    line-height: inherit;
+    font-weight: inherit;
+  }
+  .reveal section.slide { display: flex; flex-direction: column; overflow: hidden; }
+  .reveal h1, .reveal h2, .reveal h3, .reveal h4, .reveal h5, .reveal h6 {
+    font-family: inherit; font-weight: 400; line-height: 0.95; letter-spacing: -0.02em;
+    text-transform: none; text-shadow: none; margin: 0; color: inherit;
+  }
+  .reveal p { margin: 0; line-height: 1.45; }
+  .reveal ul, .reveal ol, .reveal dl { display: block; padding: 0; margin: 0; list-style: none; }
+  .reveal li { padding: 0; margin: 0; }
+  .reveal blockquote { font-style: normal; box-shadow: none; padding: 0; margin: 0; background: transparent; quotes: none; width: auto; display: block; }
+  .reveal table { border-collapse: collapse; margin: 0; }
+  .reveal table th, .reveal table td { border: 0; }
+  .reveal section img, .reveal section svg { box-shadow: none; border: none; background: transparent; max-width: none; max-height: none; }
+  .reveal a { color: inherit; text-decoration: none; }
+  .reveal code { font-family: var(--font-mono); }
+  .reveal em { font-style: italic; }
+  .reveal strong { font-weight: 500; }
+
+  .slide {
+    width: 100%; height: 100%;
+    background: var(--paper);
+    position: relative;
+    overflow: hidden;
+    padding: var(--margin-y) var(--margin-x);
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* Chrome */
+  .slide .chrome-top {
+    position: absolute;
+    top: 32px; left: 96px; right: 96px;
+    display: flex; justify-content: space-between; align-items: center;
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute);
+  }
+  .slide .chrome-top .crest {
+    font-family: var(--font-display); font-size: 16px;
+    color: var(--ink); text-transform: none; letter-spacing: -0.01em;
+  }
+  .slide .chrome-top .crest .x { font-style: italic; color: var(--rosso); padding: 0 4px; }
+  .slide .chrome-bot {
+    position: absolute;
+    bottom: 32px; left: 96px; right: 96px;
+    display: flex; justify-content: space-between; align-items: end;
+    font-family: var(--font-mono); font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute);
+    padding-top: 16px;
+    border-top: var(--hairline) solid var(--rule-strong);
+  }
+  .slide.dark { background: var(--ink); color: var(--paper); }
+  .slide.dark .chrome-top, .slide.dark .chrome-bot { color: #ffffff99; }
+  .slide.dark .chrome-bot { border-top-color: #ffffff22; }
+  .slide.dark .chrome-top .crest { color: var(--paper); }
+  .slide.dark .chrome-top .crest .x { color: #E8C9A1; }
+  .slide.cream { background: var(--paper-2); }
+  .slide.paper3 { background: var(--paper-3); }
+  .slide.rosso { background: var(--rosso); color: var(--paper); }
+  .slide.rosso .chrome-top, .slide.rosso .chrome-bot { color: #ffffffaa; }
+  .slide.rosso .chrome-bot { border-top-color: #ffffff33; }
+  .slide.rosso .chrome-top .crest { color: var(--paper); }
+  .slide.rosso .chrome-top .crest .x { color: var(--paper); font-style: italic; }
+
+  /* Headlines */
+  .eyebrow { font-family: var(--font-mono); font-size: 14px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); }
+  .slide.dark .eyebrow { color: #ffffffaa; }
+  .slide.rosso .eyebrow { color: #ffffffcc; }
+  h1.display, h2.display, h3.display { font-family: var(--font-display); font-weight: 400; margin: 0; }
+  h1.display { line-height: 0.92; letter-spacing: -0.025em; }
+  h2.display { line-height: 0.95; letter-spacing: -0.02em; }
+  h3.display { line-height: 1.0; letter-spacing: -0.015em; }
+  .it-rosso { font-style: italic; color: var(--rosso); }
+  .slide.dark .it-rosso { color: #E8C9A1; }
+  .slide.rosso .it-rosso { color: var(--paper); font-style: italic; }
+
+  .body-wrap {
+    flex: 1; display: flex; flex-direction: column;
+    justify-content: center; padding-top: 32px; padding-bottom: 32px;
+    min-height: 0;
+  }
+
+  /* Cover */
+  .cover-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 96px; align-items: end; height: 100%; }
+  .cover-grid .lead h1 { font-size: 200px; line-height: 0.86; }
+  .cover-grid .lead h1 .x { font-style: italic; color: #E8C9A1; padding: 0 12px; }
+  .cover-grid .meta { border-top: var(--hairline) solid #ffffff33; padding-top: 24px; margin-bottom: 64px; }
+  .cover-grid .meta .sub { font-family: var(--font-display); font-style: italic; font-size: 28px; line-height: 1.35; margin: 0 0 32px; color: #ffffffd5; }
+  .cover-grid dl { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin: 0; }
+  .cover-grid dt { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: #ffffff80; margin-bottom: 6px; }
+  .cover-grid dd { margin: 0; font-family: var(--font-body); font-size: 18px; }
+
+  /* Obj */
+  .obj-grid { display: grid; grid-template-columns: 1fr 1.2fr; gap: 96px; align-items: start; }
+  .obj-grid h2 { font-size: 96px; }
+  .obj-list { list-style: none; padding: 0; margin: 16px 0 0; }
+  .obj-list li {
+    display: grid; grid-template-columns: 80px 1fr; gap: 24px;
+    padding: 18px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .obj-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .obj-list .n { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); color: var(--ink-mute); }
+  .obj-list .t { font-family: var(--font-body); font-size: 21px; line-height: 1.4; }
+
+  /* Question */
+  .q-grid { display: grid; grid-template-columns: 1fr; gap: 56px; align-items: center; height: 100%; }
+  .q-grid h2 { font-size: 110px; line-height: 0.92; max-width: 1500px; }
+
+  /* Stat hero — rebalanced for v2 */
+  .stat-hero { display: grid; grid-template-columns: 1.2fr 1fr; gap: 64px; align-items: center; }
+  .stat-hero .num { font-family: var(--font-display); font-size: 280px; line-height: 0.85; letter-spacing: -0.04em; }
+  .stat-hero .num .unit { font-size: 80px; color: var(--rosso); font-style: italic; padding-left: 12px; }
+  .stat-hero .lead-desc {
+    font-family: var(--font-body); font-size: 20px; line-height: 1.5; color: var(--ink-2);
+    margin-top: 28px; padding-top: 22px; border-top: var(--hairline) solid var(--rule-strong);
+    max-width: 720px;
+  }
+  .slide.dark .stat-hero .lead-desc, .slide.rosso .stat-hero .lead-desc { color: #ffffffd8; border-top-color: #ffffff33; }
+  .stat-hero .side .lab { font-family: var(--font-display); font-style: italic; font-size: 28px; line-height: 1.25; margin: 0 0 24px; color: var(--ink-2); max-width: 600px; }
+  .stat-hero .side ul { list-style: none; padding: 0; margin: 0; }
+  .stat-hero .side ul li {
+    display: grid; grid-template-columns: 110px 1fr; gap: 16px;
+    padding: 11px 0; border-top: var(--hairline) solid var(--rule-strong);
+    font-family: var(--font-body); font-size: 17px; line-height: 1.4;
+    align-items: baseline;
+  }
+  .stat-hero .side ul li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .stat-hero .side ul li .yr { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); color: var(--ink-mute); }
+
+  .source { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); margin-top: 24px; }
+  .slide.dark .source, .slide.rosso .source { color: #ffffff99; }
+
+  /* Two-col */
+  .two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 64px; align-items: start; }
+  .two-col h2 { font-size: 76px; line-height: 0.95; }
+  .two-col .lede { font-family: var(--font-display); font-style: italic; font-size: 24px; line-height: 1.35; color: var(--ink-2); margin: 24px 0 0; max-width: 700px; }
+
+  .data-list { list-style: none; padding: 0; margin: 0; }
+  .data-list li {
+    display: grid; grid-template-columns: 200px 1fr; gap: 24px;
+    padding: 16px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .data-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .data-list .big { font-family: var(--font-display); font-size: 44px; line-height: 1; letter-spacing: -0.015em; }
+  .data-list .big .it { font-style: italic; color: var(--rosso); }
+  .data-list .lab { font-family: var(--font-body); font-size: 16px; line-height: 1.4; color: var(--ink-2); }
+
+  /* Section divider */
+  .section-div { height: 100%; display: flex; flex-direction: column; justify-content: space-between; }
+  .section-div .top-line { font-family: var(--font-mono); font-size: 14px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: #ffffffcc; }
+  .section-div .num-huge { font-family: var(--font-display); font-size: 48px; color: #ffffffcc; margin-bottom: 32px; }
+  .section-div h2 { font-size: 180px; line-height: 0.88; letter-spacing: -0.025em; max-width: 1500px; }
+  .section-div h2 .it { font-style: italic; }
+  .section-div .sub { font-family: var(--font-display); font-style: italic; font-size: 28px; line-height: 1.35; margin: 32px 0 0; max-width: 900px; color: #ffffffe0; }
+
+  /* Cmp 3-col */
+  .cmp { display: grid; grid-template-columns: 1fr 1fr 1fr; margin-top: 24px; border: var(--hairline) solid var(--ink); }
+  .cmp .col { padding: 28px; border-right: var(--hairline) solid var(--ink); display: flex; flex-direction: column; }
+  .cmp .col:last-child { border-right: 0; }
+  .cmp .h { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); padding-bottom: 12px; margin-bottom: 16px; border-bottom: var(--hairline) solid var(--ink); }
+  .cmp h3 { font-family: var(--font-display); font-size: 40px; line-height: 0.95; margin: 0 0 18px; letter-spacing: -0.015em; }
+  .cmp ul { list-style: none; padding: 0; margin: 0; }
+  .cmp ul li { font-family: var(--font-body); font-size: 15px; line-height: 1.45; padding: 10px 0; border-top: var(--hairline) solid var(--rule-strong); }
+  .cmp ul li:first-child { border-top: 0; }
+  .cmp .col.rosso-c { background: var(--rosso); color: var(--paper); border-color: var(--ink); }
+  .cmp .col.rosso-c .h { color: #ffffffcc; border-bottom-color: #ffffff44; }
+  .cmp .col.rosso-c ul li { border-top-color: #ffffff33; }
+
+  /* Pull quote */
+  .pull-quote-slide { height: 100%; display: flex; flex-direction: column; justify-content: center; align-items: start; }
+  .pull-quote-slide blockquote { font-family: var(--font-display); font-style: italic; font-size: 80px; line-height: 1.1; letter-spacing: -0.015em; margin: 0; max-width: 1500px; quotes: none; }
+  .pull-quote-slide blockquote::before { content: "" "" ""; padding-right: 8px; color: var(--rosso); }
+  .pull-quote-slide .attr {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono); text-transform: uppercase;
+    color: var(--ink-mute); margin-top: 40px;
+    border-top: var(--hairline) solid var(--ink); padding-top: 16px; width: 600px;
+  }
+
+  /* Lead narrative — opening italic intro paragraph (public-facing) */
+  .lead-narrative {
+    font-family: var(--font-display); font-style: italic;
+    font-size: 26px; line-height: 1.35; color: var(--ink-2);
+    max-width: 1200px;
+    margin: 18px 0 28px;
+    padding-left: 22px;
+    border-left: 2px solid var(--rosso);
+  }
+  .lead-narrative b { font-style: normal; font-weight: 500; color: var(--ink); }
+  .slide.dark .lead-narrative { color: #ffffffd0; border-left-color: #E8C9A1; }
+  .slide.dark .lead-narrative b { color: var(--paper); }
+
+  /* Pull-quote inline — for embedding a quote on a content slide */
+  .pull-quote-inline {
+    font-family: var(--font-display); font-style: italic;
+    font-size: 38px; line-height: 1.18; color: var(--ink);
+    margin: 12px 0 24px;
+    max-width: 1500px;
+    letter-spacing: -0.01em;
+  }
+  .pull-quote-inline .open, .pull-quote-inline .close { color: var(--rosso); padding: 0 4px; }
+  .pull-quote-inline .attr {
+    display: block; font-family: var(--font-mono); font-style: normal; font-size: 12px;
+    letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute);
+    margin-top: 14px;
+  }
+  .slide.dark .pull-quote-inline { color: var(--paper); }
+  .slide.dark .pull-quote-inline .open, .slide.dark .pull-quote-inline .close { color: #E8C9A1; }
+  .slide.dark .pull-quote-inline .attr { color: #ffffff99; }
+
+  /* For-team callout box */
+  .for-team-box {
+    margin-top: 28px;
+    border: var(--hairline) solid var(--rosso);
+    background: var(--paper-2);
+    padding: 22px 28px;
+    display: grid;
+    grid-template-columns: 220px 1fr;
+    gap: 32px; align-items: start;
+  }
+  .for-team-box .label {
+    font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono);
+    text-transform: uppercase; color: var(--rosso); line-height: 1.3;
+  }
+  .for-team-box .body { font-family: var(--font-body); font-size: 16px; line-height: 1.5; color: var(--ink-2); }
+  .slide.dark .for-team-box { background: rgba(232,201,161,0.08); border-color: #E8C9A1; }
+  .slide.dark .for-team-box .label { color: #E8C9A1; }
+  .slide.dark .for-team-box .body { color: #ffffffcc; }
+
+  /* Try-now box */
+  .try-box {
+    margin-top: 24px;
+    border: 2px solid var(--rosso);
+    background: var(--paper);
+    padding: 20px 24px;
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 24px; align-items: start;
+  }
+  .try-box .label {
+    font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono);
+    text-transform: uppercase; color: var(--rosso); font-weight: 500;
+  }
+  .try-box .body { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--ink-2); }
+
+  /* GEO 9 metodi compact table */
+  .geo-table { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 24px; border: var(--hairline) solid var(--ink); }
+  .geo-row { display: grid; grid-template-columns: 1.5fr 1fr; padding: 14px 24px; align-items: center; border-bottom: var(--hairline) solid var(--rule-strong); }
+  .geo-row:nth-last-child(-n+2) { border-bottom: 0; }
+  .geo-row.head { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); background: var(--paper-2); border-bottom: var(--hairline) solid var(--ink); }
+  .geo-row .method { font-family: var(--font-body); font-size: 18px; line-height: 1.3; }
+  .geo-row .effect { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); }
+  .geo-row.top .method { font-weight: 500; color: var(--rosso); }
+  .geo-row.top .effect { color: var(--rosso); font-weight: 500; }
+  .geo-row.bad .method { color: var(--ink-mute); text-decoration: line-through; }
+
+  /* AI chatbot bar chart */
+  .pie-bars { display: flex; flex-direction: column; gap: 14px; margin-top: 24px; }
+  .pie-row { display: grid; grid-template-columns: 200px 1fr 100px; gap: 24px; align-items: center; }
+  .pie-row .name { font-family: var(--font-display); font-size: 28px; line-height: 1; }
+  .pie-row .bar { height: 28px; background: var(--paper-3); border: var(--hairline) solid var(--ink); position: relative; }
+  .pie-row .bar > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .pie-row.top .bar > span { background: var(--rosso); }
+  .pie-row .v { font-family: var(--font-display); font-size: 32px; line-height: 1; text-align: right; letter-spacing: -0.01em; }
+  .pie-row .v .s { font-size: 14px; color: var(--ink-mute); display: block; font-family: var(--font-mono); letter-spacing: var(--tr-mono); text-transform: uppercase; }
+
+  /* Tool table generic (Tool / Pricing / Difficulty) */
+  .tool-table { width: 100%; border-collapse: collapse; margin-top: 24px; font-family: var(--font-body); }
+  .tool-table th { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); text-align: left; padding: 12px 16px; border-bottom: var(--hairline) solid var(--ink); }
+  .tool-table td { padding: 16px; border-bottom: var(--hairline) solid var(--rule-strong); vertical-align: top; }
+  .tool-table td.tool-name { font-family: var(--font-display); font-size: 24px; line-height: 1; letter-spacing: -0.01em; width: 200px; }
+  .tool-table td.tool-use { font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+  .tool-table td.tool-price { font-family: var(--font-mono); font-size: 13px; letter-spacing: var(--tr-mono); color: var(--rosso); width: 200px; white-space: nowrap; }
+  .tool-table td.tool-diff { width: 140px; text-align: center; font-family: var(--font-mono); font-size: 16px; color: var(--rosso); letter-spacing: 2px; }
+
+  /* YouTube ranking factors table */
+  .rank-table { width: 100%; border: var(--hairline) solid var(--ink); margin-top: 24px; }
+  .rank-row { display: grid; grid-template-columns: 1.2fr 1fr 1.6fr; padding: 18px 24px; border-bottom: var(--hairline) solid var(--rule-strong); align-items: start; }
+  .rank-row:last-child { border-bottom: 0; }
+  .rank-row.head { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); background: var(--paper-2); border-bottom: var(--hairline) solid var(--ink); }
+  .rank-row .factor { font-family: var(--font-display); font-size: 24px; line-height: 1.1; letter-spacing: -0.01em; }
+  .rank-row .threshold { font-family: var(--font-mono); font-size: 14px; letter-spacing: var(--tr-mono); color: var(--rosso); line-height: 1.4; }
+  .rank-row .impl { font-family: var(--font-body); font-size: 16px; line-height: 1.45; color: var(--ink-2); }
+
+  /* Playbook checklist 2-col */
+  .playbook-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; margin-top: 24px; }
+  .playbook-col h4 { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--rosso); margin: 0 0 12px; padding-bottom: 8px; border-bottom: 2px solid var(--rosso); }
+  .playbook-col ul { display: flex; flex-direction: column; gap: 8px; }
+  .playbook-col ul li { display: grid; grid-template-columns: 20px 1fr; gap: 12px; font-size: 14px; line-height: 1.45; color: var(--ink-2); align-items: baseline; padding: 4px 0; }
+  .playbook-col ul li::before { content: "□"; font-family: var(--font-mono); color: var(--ink-mute); font-size: 16px; }
+  .playbook-col ul li b { font-weight: 500; color: var(--ink); }
+
+  /* Title vs title comparison */
+  .title-cmp { display: grid; grid-template-columns: 1fr 1fr; gap: 0; margin-top: 24px; border: var(--hairline) solid var(--ink); }
+  .title-cmp > div { padding: 20px 24px; border-right: var(--hairline) solid var(--ink); }
+  .title-cmp > div:last-child { border-right: 0; }
+  .title-cmp .head { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); text-transform: uppercase; padding-bottom: 12px; margin-bottom: 12px; border-bottom: var(--hairline) solid var(--ink); }
+  .title-cmp .bad .head { color: var(--ink-mute); }
+  .title-cmp .good .head { color: var(--rosso); }
+  .title-cmp ul li { font-family: var(--font-body); font-size: 16px; padding: 10px 0; line-height: 1.4; border-top: var(--hairline) solid var(--rule-strong); }
+  .title-cmp ul li:first-child { border-top: 0; }
+  .title-cmp .bad li { color: var(--ink-mute); text-decoration: line-through; }
+
+  /* YouTube surfaces visual */
+  .yt-surfaces { display: grid; grid-template-columns: 1fr 1fr 1fr 1fr; gap: 16px; margin-top: 24px; }
+  .yt-surf { border: var(--hairline) solid var(--ink); padding: 20px; background: var(--paper-3); display: flex; flex-direction: column; gap: 8px; min-height: 200px; }
+  .yt-surf .num-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--rosso); }
+  .yt-surf .name { font-family: var(--font-display); font-size: 32px; line-height: 0.95; letter-spacing: -0.01em; }
+  .yt-surf .logic { font-family: var(--font-body); font-size: 14px; line-height: 1.4; color: var(--ink-2); margin-top: auto; padding-top: 12px; border-top: var(--hairline) solid var(--rule-strong); }
+
+  /* Roadmap timeline */
+  .roadmap { width: 100%; border: var(--hairline) solid var(--ink); margin-top: 16px; }
+  .roadmap-row { display: grid; grid-template-columns: 140px 1.6fr 1fr 1fr; padding: 14px 20px; border-bottom: var(--hairline) solid var(--rule-strong); align-items: center; }
+  .roadmap-row:last-child { border-bottom: 0; }
+  .roadmap-row.head { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); background: var(--paper-2); border-bottom: var(--hairline) solid var(--ink); }
+  .roadmap-row .when { font-family: var(--font-display); font-size: 20px; line-height: 1; letter-spacing: -0.01em; color: var(--rosso); }
+  .roadmap-row .what { font-family: var(--font-body); font-size: 15px; line-height: 1.4; color: var(--ink-2); }
+  .roadmap-row .tools { font-family: var(--font-mono); font-size: 12px; letter-spacing: var(--tr-mono); color: var(--ink-mute); line-height: 1.4; }
+  .roadmap-row .owner { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink); line-height: 1.3; }
+
+  /* Brand-grid (case study cards) */
+  .brand-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 24px; margin-top: 24px; }
+  .brand-card {
+    border: var(--hairline) solid var(--ink); background: var(--paper-3);
+    padding: 28px;
+    display: flex; flex-direction: column;
+    min-height: 380px;
+  }
+  .brand-card .b-name { font-family: var(--font-display); font-size: 32px; line-height: 1; margin: 0 0 8px; letter-spacing: -0.01em; }
+  .brand-card .b-tag { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--rosso); margin-bottom: 20px; }
+  .brand-card .b-action { font-family: var(--font-body); font-size: 15px; line-height: 1.5; color: var(--ink-2); margin: 0 0 auto 0; }
+  .brand-card .b-result { font-family: var(--font-display); font-size: 32px; line-height: 1; letter-spacing: -0.015em; color: var(--rosso); margin-top: 20px; padding-top: 16px; border-top: var(--hairline) solid var(--rule-strong); }
+  .brand-card .b-result .small { font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; color: var(--ink-mute); display: block; margin-top: 6px; }
+
+  /* Trust bars */
+  .trust-bars { margin-top: 8px; }
+  .trust-row { display: grid; grid-template-columns: 240px 1fr 80px; gap: 24px; align-items: center; padding: 14px 0; border-top: var(--hairline) solid var(--rule-strong); }
+  .trust-row:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .trust-row .lab { font-family: var(--font-body); font-size: 17px; line-height: 1.2; }
+  .trust-row .bar { height: 20px; background: var(--paper-3); border: var(--hairline) solid var(--rule-strong); position: relative; }
+  .trust-row .bar > span { position: absolute; inset: 0 auto 0 0; background: var(--ink); }
+  .trust-row.r .bar > span { background: var(--rosso); }
+  .trust-row .v { font-family: var(--font-display); font-size: 28px; line-height: 1; text-align: right; }
+
+  /* Closing list */
+  .closing-list { list-style: none; padding: 0; margin: 20px 0 0; counter-reset: ci; }
+  .closing-list li {
+    counter-increment: ci;
+    display: grid; grid-template-columns: 72px 1fr;
+    gap: 24px; padding: 14px 0;
+    border-top: var(--hairline) solid var(--rule-strong);
+    align-items: baseline;
+  }
+  .closing-list li:last-child { border-bottom: var(--hairline) solid var(--rule-strong); }
+  .closing-list li::before {
+    content: counter(ci, decimal-leading-zero);
+    font-family: var(--font-display); font-size: 42px; line-height: 0.9;
+    color: var(--rosso); font-style: italic;
+  }
+  .closing-list .t { font-family: var(--font-display); font-size: 22px; line-height: 1.25; letter-spacing: -0.01em; }
+  .slide.dark .closing-list li { border-top-color: #ffffff22; }
+  .slide.dark .closing-list li:last-child { border-bottom-color: #ffffff22; }
+  .slide.dark .closing-list li::before { color: #E8C9A1; }
+
+  /* Reveal */
+  .reveal .controls { color: var(--ink); }
+  .reveal .controls button { opacity: 0.55; }
+  .reveal .controls button:hover { opacity: 1; }
+  .reveal .progress { color: var(--rosso); height: 3px; background: rgba(0,0,0,0.06); }
+  .reveal .slide-number { background: var(--ink); color: var(--paper); font-family: var(--font-mono); font-size: 11px; letter-spacing: var(--tr-mono); text-transform: uppercase; padding: 8px 14px; right: 24px; bottom: 24px; }
+  .reveal .slide-number a { color: var(--paper); }
+  .reveal .backgrounds .slide-background-content { background: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="reveal">
+<div class="slides">
+
+<!-- ============================================================ COVER ============================================================ -->
+<section class="slide dark" id="s1">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Modulo 4 / 4 · Team Edition</div>
+  </div>
+  <div class="cover-grid">
+    <div class="lead">
+      <div class="eyebrow" style="margin-bottom:32px;">§ 04 — Stack Operativo</div>
+      <h1 class="display">SEO · GEO<br/>YouTube<span class="x">.</span></h1>
+    </div>
+    <div class="meta">
+      <p class="sub">Lo stack AI per chi vende corsi alla Gen Alpha. Da Google ai LLM, dal canale YouTube alla roadmap 30/60/90.</p>
+      <dl>
+        <div><dt>Audience</dt><dd>Team Marangoni</dd></div>
+        <div><dt>Durata</dt><dd>2h · 100 min + 20 Q&amp;A</dd></div>
+        <div><dt>Focus</dt><dd>YouTube SEO · GEO · Toolkit AI</dd></div>
+        <div><dt>Edition</dt><dd>2026 / v2</dd></div>
+      </dl>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Edition · April 2026</div>
+    <div>N° 001 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ OBIETTIVI ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 00 · Intro</div>
+  </div>
+  <div class="body-wrap">
+    <div class="obj-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:24px;">Obiettivi della sessione</div>
+        <h2 class="display">Cosa<br/>portate <span class="it-rosso">a casa</span><br/>in 2 ore.</h2>
+      </div>
+      <ol class="obj-list">
+        <li><span class="n">01</span><span class="t">Capire cosa è cambiato nella SEO dopo gli <em>AI Overviews</em> di Google.</span></li>
+        <li><span class="n">02</span><span class="t">Conoscere la <em>GEO</em> e i metodi che funzionano per essere citati dai LLM.</span></li>
+        <li><span class="n">03</span><span class="t">Deep dive su come ottimizzare <em>YouTube</em> — SEO interno + GEO via citazioni AI.</span></li>
+        <li><span class="n">04</span><span class="t">Orientarsi nello stack <em>Martech 2026</em> per un team admissions.</span></li>
+        <li><span class="n">05</span><span class="t">Avere un <em>toolkit AI per ruolo</em> con prezzi e difficoltà.</span></li>
+        <li><span class="n">06</span><span class="t">Uscire con una <em>roadmap 30-60-90 giorni</em> da portare in riunione.</span></li>
+      </ol>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Modulo 4 · Stack Operativo</div>
+    <div>N° 002 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ DOMANDA APERTURA ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Interactive · alzata di mano</div>
+  </div>
+  <div class="body-wrap">
+    <div class="q-grid">
+      <div>
+        <div class="eyebrow" style="margin-bottom:32px;">Punto di partenza</div>
+        <h2 class="display">Quante volte avete cercato qualcosa su <span class="it-rosso">ChatGPT</span> invece che su Google, questa settimana?</h2>
+        <p style="font-family:var(--font-display); font-style:italic; font-size:28px; line-height:1.3; max-width:1100px; margin-top:48px; color:var(--ink-2);">Spoiler: 46% degli high schooler USA usa AI nella ricerca della scuola. Da pochi mesi a oggi. <em>I vostri prospect lo fanno più di voi.</em></p>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Slide interattiva · 2 min</div>
+    <div>N° 003 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ DIVIDER PARTE 1 ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 / 06</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 1</div>
+        <div class="num-huge">01</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">SEO classica,<br/>in <span class="it">sintesi</span>.</h2>
+        <p class="sub">Quello che resta vero — e cosa è già cambiato.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 15 min</div>
+    <div>Parte 1 di 6</div>
+  </div>
+</section>
+
+<!-- ============================================================ SEO HC + EEAT + CWV + LOCAL ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Tre pilastri tecnici</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">EEAT · Core Web Vitals · Local SEO</div>
+      <h2 class="display" style="font-size:64px;">Cosa pretende<br/>Google nel <span class="it-rosso">2026</span>.</h2>
+      <div class="cmp">
+        <div class="col">
+          <div class="h">01 · EEAT applicato</div>
+          <h3>Experience<br/>Expertise<br/>Trust</h3>
+          <ul>
+            <li><b>Per Marangoni:</b> backstage corsi, articoli firmati da docenti con bio reale</li>
+            <li>Citazioni Vogue, BoF, WWD, recensioni verificate</li>
+            <li>Schema Person + EducationalOrganization, scheda autore per ogni docente</li>
+          </ul>
+        </div>
+        <div class="col">
+          <div class="h">02 · Core Web Vitals</div>
+          <h3>LCP · INP<br/>CLS</h3>
+          <ul>
+            <li>Sito visivo con foto hi-res = penalizzato su LCP/CLS</li>
+            <li>Lazy load, font self-hosted, video portfolio in WebM/AVIF</li>
+            <li>Solo <em>47% dei siti</em> rispetta tutte e 3 le soglie nel 2025</li>
+          </ul>
+        </div>
+        <div class="col rosso-c">
+          <div class="h">03 · Local SEO</div>
+          <h3>L'isola<br/>che resta</h3>
+          <ul>
+            <li>Solo <em>7,9%</em> delle local search triggera AI Overviews</li>
+            <li>Local Pack CTR ~42% · 3-Pack: +126% traffico, +93% azioni</li>
+            <li>Una GBP per campus · pagine /campus/[city] · IT/EN/FR/ZH/AR</li>
+          </ul>
+        </div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Cosa significa<br/>per il team</div>
+        <div class="body">Il <b>Local SEO</b> è il frutto basso più maturo dello stack: piccolo investimento, alto ritorno, soprattutto per le sedi nuove o appena potenziate. Iniziate da lì.</div>
+      </div>
+      <div class="source">Search Quality Rater Guidelines 11 settembre 2025 · CrUX 2025 · Backlinko/SOCi 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO classica</div>
+    <div>N° 005 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ REGOLA D'ORO SERP ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Posizione #1 · pre vs post-AI</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Cosa vale oggi una posizione #1 su Google</div>
+      <blockquote style="font-family:var(--font-display); font-style:italic; font-size:60px; line-height:1.12; letter-spacing:-0.015em; margin:0; max-width:1700px; quotes:none;">«Ranking #1 oggi vale meno di quanto valeva la posizione <span class="it-rosso">#5 nel 2020</span>.»</blockquote>
+      <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); margin-top:18px; padding-top:14px; border-top:var(--hairline) solid var(--ink); width:600px;">Backlinko · GrowthSRC · Ahrefs Dec 2025</div>
+      <p class="lead-narrative" style="margin-top:24px; max-width:1500px;">L'arrivo degli AI Overviews ha riscritto la matematica della SEO. La <b>posizione #1</b> ha perso un terzo del suo CTR in un anno — e in alcuni settori, fra cui <em>fashion review</em>, il drop arriva al -58%. <b>Paradosso</b>: le posizioni 6-10 guadagnano traffico, perché chi clicca dopo l'AI Overview cerca una seconda opinione più approfondita.</p>
+    </div>
+    <div style="display:grid; grid-template-columns: 1fr 1fr; gap:48px; margin-top:24px;">
+      <div>
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink-mute); padding-bottom:8px; border-bottom: 2px solid var(--ink); margin-bottom:12px;">Pre-AI Overviews</div>
+        <ul class="data-list">
+          <li><div class="big" style="font-size:32px;">27,6%</div><div class="lab">CTR posizione #1</div></li>
+          <li><div class="big" style="font-size:32px;">54,4%</div><div class="lab">Traffico totale top 3</div></li>
+        </ul>
+      </div>
+      <div>
+        <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); padding-bottom:8px; border-bottom: 2px solid var(--rosso); margin-bottom:12px;">Post-AI Overviews</div>
+        <ul class="data-list">
+          <li><div class="big" style="font-size:32px; color:var(--rosso);">19%</div><div class="lab">CTR posizione #1 (-32%)</div></li>
+          <li><div class="big" style="font-size:32px; color:var(--rosso);">-58%</div><div class="lab">Drop massimo (Ahrefs Dec 2025)</div></li>
+          <li><div class="big" style="font-size:32px;">+30,6%</div><div class="lab">Paradosso: posizioni 6-10 guadagnano</div></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO classica</div>
+    <div>N° 006 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ ZERO-CLICK ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 01 · Zero-click search</div>
+  </div>
+  <div class="body-wrap">
+    <p class="pull-quote-inline"><span class="open">«</span>Se non siete <em>dentro</em> la risposta, il traffico non passa più dal vostro sito.<span class="close">»</span></p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Quasi 6 ricerche su 10 non producono click</div>
+        <div class="num">60<span class="unit">%</span></div>
+        <p class="lead-desc">Sei ricerche su dieci finiscono <b>dentro Google stesso</b>: nello snippet, nel pannello informazioni, o — sempre più spesso — dentro l'AI Overview. La SEO non muore: <em>cambia direzione</em>. Non basta più posizionarsi in pagina 1, bisogna comparire nella sintesi.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Le ricerche USA senza un click esterno.</p>
+        <ul>
+          <li><span class="yr">2024</span><span>58,5% zero-click</span></li>
+          <li><span class="yr">2025</span><span>60% zero-click</span></li>
+          <li><span class="yr">Mar 2024</span><span>44,2% click verso siti esterni</span></li>
+          <li><span class="yr">Mar 2025</span><span>40,3% click esterni (-3,9pt)</span></li>
+        </ul>
+        <div class="source">SparkToro / Datos 2024 · Search Engine Land 2025</div>
+      </div>
+    </div>
+    <div class="for-team-box" style="margin-top:28px;">
+      <div class="label">Cosa significa<br/>per il team Marangoni</div>
+      <div class="body">Quante delle vostre keyword strategiche oggi triggerano un AI Overview? In quante di queste compare Marangoni come fonte? <b>È la prima cosa da auditare nei prossimi 7 giorni</b> — la roadmap finale del modulo riprende esattamente questo punto.</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 1 · SEO classica</div>
+    <div>N° 007 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ DIVIDER PARTE 2 ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 / 06</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 2</div>
+        <div class="num-huge">02</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">GEO ·<br/>Generative<br/><span class="it">Engine</span><br/>Optimization.</h2>
+        <p class="sub">Da SEO a GEO. Tre layer dello stesso gioco — e YouTube al centro.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 20 min</div>
+    <div>Parte 2 di 6</div>
+  </div>
+</section>
+
+<!-- ============================================================ SEO → GEO → YOUTUBE ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Tre layer dello stesso gioco</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Da SEO a GEO — e ora anche YouTube</div>
+      <h2 class="display" style="font-size:64px;">Tre engine, tre <span class="it-rosso">logiche</span>.</h2>
+      <div class="cmp">
+        <div class="col">
+          <div class="h">01 · SEO</div>
+          <h3>Blue link<br/>ranking</h3>
+          <ul>
+            <li>Ottimizzare per ranking nei 10 risultati</li>
+            <li>Si misurano <em>click</em> e CTR</li>
+            <li>Engine: Google · Bing</li>
+            <li>Tattiche: keyword · backlink · technical SEO</li>
+          </ul>
+        </div>
+        <div class="col rosso-c">
+          <div class="h">02 · GEO</div>
+          <h3>AI<br/>citations</h3>
+          <ul>
+            <li>Essere citati, sintetizzati, menzionati nelle risposte</li>
+            <li>Si misurano <em>share of voice + citation rate</em></li>
+            <li>Engine: ChatGPT · Perplexity · Gemini · AI Overviews · Claude</li>
+            <li>Tattiche: dati originali · entity authority · citation-worthy</li>
+          </ul>
+        </div>
+        <div class="col">
+          <div class="h">03 · YouTube</div>
+          <h3>Video<br/>discovery</h3>
+          <ul>
+            <li>Essere visti nei suggested e in search YouTube</li>
+            <li>Si misurano <em>watch time, retention, CTR</em></li>
+            <li>Engine: algoritmo YouTube + Shorts feed</li>
+            <li>Tattiche: hook · thumbnail · series · playlist</li>
+          </ul>
+        </div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Punto chiave</div>
+        <div class="body">Non sono tre cose alternative, sono <b>tre layer dello stesso gioco</b>. YouTube è un caso particolare: insieme motore di ricerca, piattaforma di entertainment, e una delle <em>fonti più citate</em> dai LLM. Approfondiamo nella Parte 3.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 009 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ PAPER AGGARWAL ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Il paper accademico fondante</div>
+  </div>
+  <div class="body-wrap">
+    <p class="lead-narrative">Quando la GEO è uscita dal marketing-speak ed è diventata <b>scienza replicabile</b>: Princeton, Georgia Tech e Allen AI hanno costruito un benchmark di 10.000 query e testato 9 tecniche di scrittura. Verdetto: applicate insieme, le tecniche giuste alzano la probabilità di essere citati nelle risposte AI <em>fino al 40%</em>.</p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Aggarwal et al. · KDD 2024 Barcellona</div>
+        <div class="num" style="font-size:240px;">+40<span class="unit">%</span></div>
+        <p class="lead-desc">Non è un risultato di marketing — è un paper accademico peer-reviewed, replicabile, con metriche chiare. Nella prossima slide entriamo nel dettaglio: <em>cosa funziona davvero, e cosa invece danneggia</em>.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Il primo benchmark accademico per la GEO.</p>
+        <ul>
+          <li><span class="yr">Princeton</span><span>Princeton + Georgia Tech + Allen AI</span></li>
+          <li><span class="yr">Nov 2023</span><span>Pubblicato — KDD 2024 Barcellona</span></li>
+          <li><span class="yr">10K query</span><span>Benchmark GEO-BENCH su 9 domini</span></li>
+          <li><span class="yr">9 metodi</span><span>Testati per impatto su citation rate</span></li>
+        </ul>
+        <div class="source">arXiv:2311.09735 · doi 10.1145/3637528.3671900</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 010 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ 9 METODI GEO ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Cosa funziona, cosa no</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">I 9 metodi testati e il verdetto</div>
+      <h2 class="display" style="font-size:64px;">Statistics + Quotes <span class="it-rosso">vincono</span>.</h2>
+      <div class="geo-table">
+        <div class="geo-row head"><div>Metodo</div><div>Effetto</div></div>
+        <div class="geo-row top"><div class="method">Statistics Addition</div><div class="effect">+22-41% visibility · top performer</div></div>
+        <div class="geo-row top"><div class="method">Quotation Addition</div><div class="effect">Top performer (citazioni di esperti)</div></div>
+        <div class="geo-row"><div class="method">Authoritative Tone</div><div class="effect">Buono</div></div>
+        <div class="geo-row"><div class="method">Citing Sources</div><div class="effect">Buono</div></div>
+        <div class="geo-row"><div class="method">Fluency Optimization</div><div class="effect">Buono in combinata</div></div>
+        <div class="geo-row"><div class="method">Easy-to-Understand</div><div class="effect">Marginale</div></div>
+        <div class="geo-row"><div class="method">Technical Terms</div><div class="effect">Marginale</div></div>
+        <div class="geo-row"><div class="method">Unique Words</div><div class="effect">Marginale</div></div>
+        <div class="geo-row bad"><div class="method">Keyword Stuffing</div><div class="effect">Peggiora la performance</div></div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Take away<br/>per Marangoni</div>
+        <div class="body">Le pagine corso del sito vanno riscritte con <b>dati e numeri concreti</b> (rate of placement post-laurea, salari medi alumni, ore stage, partner industry) e con <b>citazioni testuali</b> di docenti e alumni. Esattamente il contrario delle pagine "marketing" generiche.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 011 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ CHATGPT 900M ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · ChatGPT — l'adozione</div>
+  </div>
+  <div class="body-wrap">
+    <p class="pull-quote-inline"><span class="open">«</span>Facebook impiegò 6 anni per raggiungere 100 milioni di utenti.<br/>ChatGPT, due mesi.<span class="close">»</span></p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Da 0 a 900M utenti settimanali in 39 mesi</div>
+        <div class="num" style="font-size:240px;">900<span class="unit">M</span></div>
+        <p class="lead-desc">La crescita più rapida di un prodotto consumer nella storia: <strong>5,35 miliardi di visite/mese</strong> e <strong>2,5 miliardi di prompt al giorno</strong>. Il prospect Gen Alpha che oggi si chiede <em>"where to study fashion in Italy"</em> prova prima ChatGPT, poi Google. Per lui, ChatGPT <b>è</b> Google.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Crescita esponenziale, in 39 mesi.</p>
+        <ul>
+          <li><span class="yr">Nov 2022</span><span>Lancio ChatGPT</span></li>
+          <li><span class="yr">Feb 2025</span><span>400M WAU</span></li>
+          <li><span class="yr">Ott 2025</span><span>800M WAU</span></li>
+          <li><span class="yr">Feb 2026</span><span>900M WAU · 5,35 mld visite/mese</span></li>
+          <li><span class="yr">Feb 2026</span><span><em style="color:var(--rosso)">50M</em> subscriber paganti · round $110B</span></li>
+          <li><span class="yr">Mar 2026</span><span>198M utenti in India (2° mercato dopo US 205M)</span></li>
+        </ul>
+        <div class="source">OpenAI · DemandSage · Similarweb feb 2026 · BestBrokers mar 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 012 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ MARKET SHARE AI CHATBOT ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Quote di mercato AI chatbot</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Similarweb · gennaio 2026</div>
+      <h2 class="display" style="font-size:60px;">ChatGPT ha perso <span class="it-rosso">22 punti</span> in 12 mesi.</h2>
+      <p class="lead-narrative">Quando il primo arrivato non resta l'unico player. Un anno fa ChatGPT aveva l'<b>86,7%</b> del mercato AI chatbot, oggi ne ha il 64,6%: la concorrenza ha iniziato a mangiare quote. Gemini quintuplica in un anno, Perplexity cresce del 370%. <em>Non state ottimizzando per ChatGPT — state ottimizzando per "la categoria AI search"</em>.</p>
+      <div class="pie-bars">
+        <div class="pie-row top"><div class="name">ChatGPT</div><div class="bar"><span style="width:64.6%"></span></div><div class="v">64,6%<span class="s">era 86,7%</span></div></div>
+        <div class="pie-row"><div class="name">Google Gemini</div><div class="bar"><span style="width:22%"></span></div><div class="v">22%<span class="s">+300% YoY</span></div></div>
+        <div class="pie-row"><div class="name">DeepSeek</div><div class="bar"><span style="width:4%"></span></div><div class="v">3,7-4%<span class="s">new entry</span></div></div>
+        <div class="pie-row"><div class="name">Grok</div><div class="bar"><span style="width:3.4%"></span></div><div class="v">3,4%<span class="s">stabile</span></div></div>
+        <div class="pie-row"><div class="name">Claude</div><div class="bar"><span style="width:2.1%"></span></div><div class="v">2,1%<span class="s">in crescita</span></div></div>
+        <div class="pie-row"><div class="name">Perplexity</div><div class="bar"><span style="width:1.9%"></span></div><div class="v">1,9%<span class="s">+370% YoY</span></div></div>
+        <div class="pie-row"><div class="name">Microsoft Copilot</div><div class="bar"><span style="width:1.1%"></span></div><div class="v">1,1%<span class="s">enterprise</span></div></div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Cosa significa<br/>per il team</div>
+        <div class="body">Non ottimizzate solo per ChatGPT. Gemini sta crescendo +300% YoY, Perplexity +370%. Il vostro audit di "comparizione AI" deve coprire <b>i top 4-5 engine</b>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 013 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ BEST PRACTICE LLM ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Best practice per essere citati</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Wikipedia + YouTube + Reddit + LinkedIn — i quattro canali di citazione AI nel 2026</div>
+      <h2 class="display" style="font-size:56px;">Cosa premia<br/>ChatGPT, Perplexity, <span class="it-rosso">Gemini</span>.</h2>
+      <p class="lead-narrative">I LLM <b>non leggono il vostro sito</b> — leggono ciò che gli <em>altri</em> dicono di voi. È un cambio di paradigma rispetto alla SEO: per essere citati conta più una voce Wikipedia che un meta-title perfetto, più un thread Reddit che un backlink, più un video YouTube ben trascritto che 50 articoli del blog aziendale.</p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top:18px;">
+        <ul class="data-list">
+          <li><div class="big" style="font-size:32px;">+22-41%</div><div class="lab"><b>Statistics + dati quantitativi</b> (Aggarwal 2024)</div></li>
+          <li><div class="big" style="font-size:32px;">0,664</div><div class="lab"><b>Brand mentions web ↔ AI citations</b>: correlazione <em>6× più forte dei backlink</em> (Ahrefs 75K-brand study, dic 2025)</div></li>
+          <li><div class="big" style="font-size:32px; color:var(--rosso);">47,9%</div><div class="lab"><b>Wikipedia</b> = quota citazioni top-10 ChatGPT (Bluefish/PikaSEO 2026)</div></li>
+          <li><div class="big" style="font-size:32px; color:var(--rosso);">16%</div><div class="lab"><b>YouTube</b> = <em style="color:var(--rosso)">#1 fonte AI globale</em> (5W feb 2026, 680M citazioni)</div></li>
+          <li><div class="big" style="font-size:32px;">91%</div><div class="lab">Risposte AI citano <b>third-party sources</b>; il sito proprio è solo il 9% (Ahrefs 2026)</div></li>
+        </ul>
+        <ul class="data-list">
+          <li><div class="big" style="font-size:32px; color:var(--rosso);">24% / 11,3%</div><div class="lab"><b>Reddit</b>: 24% Perplexity · 11,3% ChatGPT · solo 0,1% Gemini (Tinuiti Q1 2026)</div></li>
+          <li><div class="big" style="font-size:32px;">14,3%</div><div class="lab"><b>LinkedIn</b> ora in 14,3% delle risposte ChatGPT Search · da #11 a #5 in 3 mesi (SEMrush 325K prompts)</div></li>
+          <li><div class="big" style="font-size:32px;">0,737</div><div class="lab">Correlazione <b>LinkedIn + YouTube</b> = top combo per brand visibility AI (Profound 2026)</div></li>
+          <li><div class="big" style="font-size:32px;">28 vs 52</div><div class="lab">Giorni a <em>prima citazione ChatGPT</em>: con voce Wikipedia attiva vs senza (Erlin/Status Labs 2026)</div></li>
+          <li><div class="big" style="font-size:32px;">73%</div><div class="lab">Crescita citation share Reddit ott 2025-gen 2026 (Tinuiti)</div></li>
+        </ul>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Priorità ordinata<br/>per Marangoni</div>
+        <div class="body"><b>1. Wikipedia</b>: verificare voce Marangoni e voci collaterali ("fashion design education in Italy", "fashion school Milan") — il moltiplicatore #1 della citation share. <b>2. YouTube</b> (vedi Parte 3 deep dive). <b>3. LinkedIn</b>: posts firmati faculty, alumni stories, executive content — sottosvalutato fino a 6 mesi fa, oggi #5 fonte ChatGPT Search. <b>4. Reddit</b>: presidiare r/femalefashionadvice, r/findfashion, r/femalefashionadvice — anche solo monitorando.</div>
+      </div>
+      <div class="source">Aggarwal et al. 2024 · Ahrefs 75K-brand study dic 2025 · 5W AI Citation Source Index apr 2026 · Bluefish/PikaSEO 2026 · Tinuiti Q1 2026 AI Citation Trends · SEMrush 325K-prompts study 2026 · Profound 2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 014 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ CONVERSION DA LLM ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Il vero KPI da guardare</div>
+  </div>
+  <div class="body-wrap">
+    <p class="pull-quote-inline"><span class="open">«</span>Meno volume. Molto più qualificato.<span class="close">»</span></p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Conversion rate · sessioni AI-referred vs Google</div>
+        <div class="num" style="font-size:260px;">9<span class="unit">x</span></div>
+        <p class="lead-desc">Un visitatore arrivato da ChatGPT converte <b>nove volte meglio</b> di uno arrivato da Google organico. Non è un effetto-novità: le sessioni AI-referred crescono del +527% YoY e il dato si è stabilizzato. Chi arriva da una risposta AI ha già fatto <em>tre passaggi di ricerca</em> prima di voi — è già filtrato, già pre-deciso.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Conversion rate per fonte di traffico.</p>
+        <ul>
+          <li><span class="yr">ChatGPT</span><span><b>15,9%</b></span></li>
+          <li><span class="yr">Perplexity</span><span>10,5%</span></li>
+          <li><span class="yr">Claude</span><span>5%</span></li>
+          <li><span class="yr">Gemini</span><span>3%</span></li>
+          <li><span class="yr">Google organico</span><span>1,76% (baseline)</span></li>
+        </ul>
+        <div class="source">Seer/Semrush 2025 · position.digital 2026</div>
+      </div>
+    </div>
+    <div class="for-team-box" style="margin-top:24px;">
+      <div class="label">Cosa significa<br/>per il team Marangoni</div>
+      <div class="body">100 visitatori/mese da ChatGPT verso la pagina BA Fashion Design valgono, in conversioni, come <b>~900 visitatori da Google</b>. Il nuovo KPI da mettere in dashboard è semplice: <em>traffico AI-referred mensile + tasso di conversione ad application-start</em>. Non guardate più solo il volume — guardate la qualità della fonte.</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 015 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ TOOL GEO ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 02 · Tool GEO commerciali</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Mappa 2026 — misurare la visibilità AI</div>
+      <h2 class="display" style="font-size:60px;">Iniziate da <span class="it-rosso">Otterly</span> free trial.</h2>
+      <table class="tool-table">
+        <thead><tr><th>Tool</th><th>Cosa misura</th><th>Pricing</th></tr></thead>
+        <tbody>
+          <tr><td class="tool-name">Profound</td><td class="tool-use">Share of voice ChatGPT/Claude/Gemini/Perplexity · database 400M+ prompt</td><td class="tool-price">da $499/mese</td></tr>
+          <tr><td class="tool-name">AthenaHQ</td><td class="tool-use">GEO score unificato · fondato da ex-Google Search/DeepMind</td><td class="tool-price">$295/mese</td></tr>
+          <tr><td class="tool-name">Peec AI</td><td class="tool-use">Visibility · sentiment heatmap · competitor</td><td class="tool-price">~$99/mese</td></tr>
+          <tr><td class="tool-name">Otterly.AI</td><td class="tool-use">Brand mentions su AIO, ChatGPT, Perplexity, Gemini, Copilot</td><td class="tool-price">accessibile · free trial</td></tr>
+          <tr><td class="tool-name">Semrush AI Visibility</td><td class="tool-use">Add-on suite Semrush (settembre 2025)</td><td class="tool-price">add-on</td></tr>
+          <tr><td class="tool-name">LLMrefs</td><td class="tool-use">Tracking citazioni AI con storico</td><td class="tool-price">accessibile</td></tr>
+          <tr><td class="tool-name">Ahrefs Brand Radar</td><td class="tool-use">AI mention tracking + rank correlations</td><td class="tool-price">parte di Ahrefs</td></tr>
+        </tbody>
+      </table>
+      <div class="try-box">
+        <div class="label">[Prova ora]</div>
+        <div class="body">Aprire Otterly.AI o Profound free trial. Inserire query: <b>"best fashion school in Italy", "BA fashion design Milan", "where to study fashion in Europe"</b>. Vedere chi viene citato e con quale share of voice.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 2 · GEO</div>
+    <div>N° 016 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ DIVIDER PARTE 3 — YOUTUBE ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 / 06</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 3 — sezione cruciale</div>
+        <div class="num-huge">03</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">YouTube ·<br/>il deep dive<br/><span class="it">operativo</span>.</h2>
+        <p class="sub">Search engine, ranking factors, playbook ottimizzazione canale, doppio risultato GEO.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 25 min · sezione cruciale</div>
+    <div>Parte 3 di 6</div>
+  </div>
+</section>
+
+<!-- ============================================================ YOUTUBE COME MOTORE DI RICERCA ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · YouTube — motore di ricerca</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Il 2° search engine al mondo è YouTube</div>
+      <h2 class="display" style="font-size:60px;">Quattro <span class="it-rosso">superfici</span> da capire.</h2>
+      <p class="lead-narrative">Quando un prospect digita "fashion school Milan" su YouTube, sta facendo <b>ricerca</b>, non intrattenimento. È una mente in modalità "valuto le mie opzioni". Le quattro superfici sotto sono i <em>quattro modi</em> in cui YouTube risponde a quella richiesta — ciascuna con una logica diversa di matching.</p>
+      <div class="yt-surfaces">
+        <div class="yt-surf"><div class="num-tag">01</div><div class="name">Search bar</div><div class="logic">Ricerca esplicita. Premia chiarezza e match keyword/intent. Cuore di YouTube SEO.</div></div>
+        <div class="yt-surf"><div class="num-tag">02</div><div class="name">Suggested<br/>videos</div><div class="logic">Colonna a destra del player. Premia <em>session continuity</em>: video coerenti col precedente.</div></div>
+        <div class="yt-surf"><div class="num-tag">03</div><div class="name">Home<br/>(For You)</div><div class="logic">Personalizzazione per utente. Premia retention storica e segnali engagement individuali.</div></div>
+        <div class="yt-surf"><div class="num-tag">04</div><div class="name">Shorts<br/>feed</div><div class="logic">Algoritmo separato. Premia <em>completion rate</em>, audio trending, hashtag (fino a 30).</div></div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Cosa significa<br/>per il team</div>
+        <div class="body">Quando un prospect cerca "fashion school Milan" su YouTube, sta facendo <b>ricerca</b>, non intrattenimento. Il vostro canale deve coprire le keyword del journey: scoperta scuola → confronto corsi → vita campus → application e visa.</div>
+      </div>
+      <div class="source">Alphabet 10-K 2025 · Sprout Social YouTube Algorithm Guide 2026 · SocialBee 2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · YouTube deep dive</div>
+    <div>N° 018 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ YOUTUBE RANKING FACTORS ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Ranking factors 2026</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">I 4 fattori ufficiali — e cosa significano per voi</div>
+      <h2 class="display" style="font-size:56px;">Watch time, CTR, velocity, <span class="it-rosso">metadata</span>.</h2>
+      <p class="lead-narrative">Nel 2026 l'algoritmo ha fatto un salto silenzioso ma profondo: dalla logica del <em>"quanto a lungo ti tiene attaccato"</em> a quella del <em>"quanto sei soddisfatto dopo"</em>. Un video di 3 minuti con alta retention oggi batte un video di 30 con metà retention. <b>La durata non è più una virtù in sé</b>.</p>
+      <div class="rank-table">
+        <div class="rank-row head"><div>Fattore</div><div>Soglia 2026</div><div>Implicazione operativa</div></div>
+        <div class="rank-row">
+          <div class="factor">Watch time +<br/>retention</div>
+          <div class="threshold">Avg view duration<br/>&gt;50% (elite &gt;70%)</div>
+          <div class="impl">Hook nei primi 8-30 secondi · tagliare filler · series format</div>
+        </div>
+        <div class="rank-row">
+          <div class="factor">CTR<br/>(Click-Through Rate)</div>
+          <div class="threshold">Sotto 3% dopo 48h<br/>= cambia titolo/thumb</div>
+          <div class="impl">Thumbnail con A/B test in YouTube Studio · titolo &lt;60 char · keyword nei primi 40</div>
+        </div>
+        <div class="rank-row">
+          <div class="factor">Velocity engagement<br/>primi 48h</div>
+          <div class="threshold">Segnale algoritmico<br/>più forte</div>
+          <div class="impl">Rispondere ai primi 20-30 commenti entro 24h → 2-5x push iniziale</div>
+        </div>
+        <div class="rank-row">
+          <div class="factor">Rilevanza<br/>metadata</div>
+          <div class="threshold">Trascrizioni, tag,<br/>descrizioni accurate</div>
+          <div class="impl">Captions multilingua (IT/EN/FR/ZH/AR) → reach + AI citation</div>
+        </div>
+      </div>
+      <div style="margin-top:20px; display:grid; grid-template-columns: 1fr 1fr 1fr; gap:14px;">
+        <div style="border:var(--hairline) solid var(--rosso); padding:14px 18px; background:var(--paper);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:6px;">Satisfaction signal · feb 2026</div>
+          <div style="font-family:var(--font-body); font-size:14px; line-height:1.45;">YouTube ha ufficialmente <b>spostato il ranking da watch time a satisfaction</b>: Return Rate &lt;48h + shares valutati <em>10× i commenti</em>. <span style="font-size:11px; color:var(--ink-mute);">(Nebula Odyssey 2026)</span></div>
+        </div>
+        <div style="border:var(--hairline) solid var(--rosso); padding:14px 18px; background:var(--paper);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:6px;">Hype feature · live 39 paesi</div>
+          <div style="font-family:var(--font-body); font-size:14px; line-height:1.45;">Canali &lt;500K sub: i fan possono "hypare" <b>3 video/settimana</b>; "fewer subs = bigger bonus" · Marangoni è nel range. <span style="font-size:11px; color:var(--ink-mute);">(YouTube Blog ago 2025)</span></div>
+        </div>
+        <div style="border:var(--hairline) solid var(--rosso); padding:14px 18px; background:var(--paper);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:6px;">Auto-dubbing 27 lingue · feb 2026</div>
+          <div style="font-family:var(--font-body); font-size:14px; line-height:1.45;">Aperto a <b>tutti i creator</b> (4 feb 2026): 27 lingue, Expressive Speech in 8, video dubbati entrano in <em>nuovi pool linguistici</em>. Game-changer per scuole multi-sede.</div>
+        </div>
+        <div style="border:var(--hairline) solid var(--ink); padding:14px 18px; background:var(--paper-3);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink); margin-bottom:6px;">A/B test titolo+thumb</div>
+          <div style="font-family:var(--font-body); font-size:14px; line-height:1.45;">YouTube Studio ora testa <b>3 varianti titolo + thumbnail</b> simultanee · winner scelto su <em>share of watch time</em>, non CTR. <span style="font-size:11px; color:var(--ink-mute);">(TubeAnalytics apr 2026)</span></div>
+        </div>
+        <div style="border:var(--hairline) solid var(--ink); padding:14px 18px; background:var(--paper-3);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink); margin-bottom:6px;">CTR benchmark 2026</div>
+          <div style="font-family:var(--font-body); font-size:14px; line-height:1.45;">Mediano YouTube = <b>4,1%</b> (Backlinko 1,3M video). 2-4% sotto media · 4-7% buono · <em>7-10% forte</em>.</div>
+        </div>
+        <div style="border:var(--hairline) solid var(--ink); padding:14px 18px; background:var(--paper-3);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink); margin-bottom:6px;">Regola 30% Shorts · mar 2026</div>
+          <div style="font-family:var(--font-body); font-size:14px; line-height:1.45;">Se &gt;30% degli utenti <b>swipa nei primi 3 secondi</b>, l'algoritmo <em>uccide il reach</em>. Target: 85% view-through.</div>
+        </div>
+      </div>
+      <div class="source">YouTube Blog 2025-26 · Nebula Odyssey feb 2026 · TechCrunch ago 2025 · TubeAnalytics apr 2026 · Backlinko · BrightEdge · Kiran Voleti LinkedIn mar 2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · YouTube deep dive</div>
+    <div>N° 019 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ PLAYBOOK PARTE 1 — PER VIDEO ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Playbook ottimizzazione · per video</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Checklist da applicare a ogni video</div>
+      <h2 class="display" style="font-size:60px;">Per <span class="it-rosso">ogni</span> video<br/>che caricate.</h2>
+      <div class="playbook-grid">
+        <div class="playbook-col">
+          <h4>Asset di canale</h4>
+          <ul>
+            <li><span><b>Channel art</b> con value proposition leggibile in 5s</span></li>
+            <li><span><b>Trailer canale</b> &lt;60s: chi siete, cosa imparano, dove vi trovano</span></li>
+            <li><span><b>Sezioni Home</b> per corso/destinatario (BA, Master, Pro)</span></li>
+            <li><span><b>About</b> con keyword strategiche, link sito, link Open Day</span></li>
+          </ul>
+          <h4 style="margin-top:24px;">Pre-upload</h4>
+          <ul>
+            <li><span><b>Nome file</b> con keyword principale prima del caricamento</span></li>
+            <li><span><b>Esempio:</b> <code style="font-size:12px; background:var(--paper-2); padding:2px 4px;">marangoni-milan-bachelor-fashion-design-campus-tour.mp4</code></span></li>
+          </ul>
+        </div>
+        <div class="playbook-col">
+          <h4>Per ogni video</h4>
+          <ul>
+            <li><span><b>Titolo</b> ≤60 char · keyword primi 40 · power words</span></li>
+            <li><span><b>Thumbnail</b> leggibile small · volti studenti reali · max 3 elementi · A/B test</span></li>
+            <li><span><b>Descrizione</b> strutturata: gancio → keyword → timestamp → link landing</span></li>
+            <li><span><b>Hook</b> nei primi 8-30 secondi</span></li>
+            <li><span><b>Trascrizione</b> accurata (non auto-caption) → SEO + LLM citation</span></li>
+            <li><span><b>Captions multilingua</b> (almeno EN/IT, idealmente FR/ZH/AR)</span></li>
+            <li><span><b>End screen</b> + Cards: CTA Open Day request + video successivo serie</span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">[Esercizio<br/>in aula]</div>
+        <div class="body">Prendere il video più recente del canale Marangoni. Misurarlo contro questa checklist. Identificare le <b>3 voci più impattanti da fixare nei prossimi 7 giorni</b>.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · YouTube deep dive</div>
+    <div>N° 020 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ PLAYBOOK PARTE 2 — ARCHITETTURA + TITOLI ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Playbook · architettura + esempi</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Architettura canale + esempi titoli buoni vs cattivi</div>
+      <h2 class="display" style="font-size:60px;">Format · cadenza · <span class="it-rosso">callback</span>.</h2>
+      <div class="playbook-grid" style="grid-template-columns: 1fr 1fr; gap:32px; margin-top:24px;">
+        <div class="playbook-col">
+          <h4>Architettura canale</h4>
+          <ul>
+            <li><span><b>Playlist tematiche</b> 5+ (Sprout: +22% session views): "Day in the life", "Talk with our faculty", "Alumni stories", "Campus tour multi-sede"</span></li>
+            <li><span><b>Series format</b> con nome ricorrente, numero progressivo, stesso thumbnail style</span></li>
+            <li><span><b>Cadenza prevedibile</b> · 1 video buono/settimana &gt; 3 mediocri</span></li>
+            <li><span><b>Hype mobilization</b> · 500-500K sub range = chiedere ad alumni di "hypare" nelle prime 24h</span></li>
+            <li><span><b>Reply ai commenti</b> nei primi 20-30 entro 24h</span></li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:12px; padding-bottom:8px; border-bottom:2px solid var(--rosso);">Esempi di titoli</div>
+          <div class="title-cmp">
+            <div class="bad">
+              <div class="head">✗ Cattivo</div>
+              <ul>
+                <li>Open Day Marangoni Milano 2026</li>
+                <li>Intervista al docente di Fashion Design</li>
+                <li>I nostri studenti raccontano</li>
+              </ul>
+            </div>
+            <div class="good">
+              <div class="head">✓ Buono</div>
+              <ul>
+                <li><b>Marangoni Milano Open Day:</b> cosa portare, cosa chiedere, come prepararsi</li>
+                <li><b>Honest review</b> of Marangoni Fashion Design BA from a 2nd-year student</li>
+                <li><b>What I wish I knew</b> before starting fashion school in Milan</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Pattern<br/>vincente</div>
+        <div class="body">Titoli "buoni" hanno tre cose: <b>keyword chiare</b> (nome scuola, città, livello corso), <b>tono peer/honest</b> (non istituzionale), <b>promessa specifica</b> di cosa imparerà chi guarda.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · YouTube deep dive</div>
+    <div>N° 021 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ YOUTUBE + GEO DOPPIO RISULTATO ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · YouTube + GEO · doppio risultato</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Un video YouTube ben fatto è doppia visibilità · dati 2026</div>
+      <h2 class="display" style="font-size:60px;">Piattaforma + <span class="it-rosso">AI citation</span>.</h2>
+      <p class="lead-narrative">Per Marangoni questa è la slide a maggior leva del modulo: <b>un solo video, pubblicato bene, lavora due volte</b>. Una volta come video su YouTube, ricercabile e raccomandabile dall'algoritmo. Una seconda come <em>fonte testuale</em> per i LLM, che leggono la sua trascrizione e la citano nelle risposte AI. È l'unica forma di contenuto che attraversa entrambi i mondi.</p>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:48px; margin-top:18px;">
+        <ul class="data-list">
+          <li><div class="big" style="font-size:38px;">16%</div><div class="lab">YouTube è ora la <em style="color:var(--rosso)">#1 fonte citata dagli AI</em> globalmente · 680M citazioni tracciate gen-apr 2026 (vs Reddit 10%, Wikipedia 7%, LinkedIn 4%)</div></li>
+          <li><div class="big" style="font-size:38px;">29,5%</div><div class="lab">YouTube compare negli <b>AI Overviews di Google</b> · "primary source" nel ~60% delle branded query enterprise (BrightEdge feb 2026)</div></li>
+          <li><div class="big" style="font-size:38px;">200×</div><div class="lab">YouTube è citato dagli LLM <em>200 volte più di altre piattaforme video</em> (Adweek/Bluefish via PikaSEO, gen 2026)</div></li>
+          <li><div class="big" style="font-size:38px;">14,2%</div><div class="lab">Conversion rate AI search vs <b>2,8% Google</b> (PikaSEO 2026) — il prospect che arriva da AI è 5× più qualificato</div></li>
+          <li><div class="big" style="font-size:38px;">→</div><div class="lab">I LLM leggono <em>trascrizioni e descrizioni</em>, <b>non i video stessi</b> → la trascrizione è il vostro testo SEO/GEO; views/like/sub NON correlano con citation frequency</div></li>
+        </ul>
+        <div style="border:var(--hairline) solid var(--rosso); padding:24px 28px; background:var(--paper-2);">
+          <div style="font-family:var(--font-mono); font-size:12px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:16px;">Esempio concreto · flusso</div>
+          <ol style="display:flex; flex-direction:column; gap:14px; list-style:none; padding:0;">
+            <li style="display:grid; grid-template-columns:32px 1fr; gap:16px; font-size:15px; line-height:1.5; color:var(--ink-2);"><span style="font-family:var(--font-display); font-style:italic; font-size:24px; color:var(--rosso); line-height:1;">1.</span><span>Caricate <b>"Honest review of Marangoni Fashion Design BA from a 2nd-year student"</b> con trascrizione ricca, captions multilingua, descrizione strutturata.</span></li>
+            <li style="display:grid; grid-template-columns:32px 1fr; gap:16px; font-size:15px; line-height:1.5; color:var(--ink-2);"><span style="font-family:var(--font-display); font-style:italic; font-size:24px; color:var(--rosso); line-height:1;">2.</span><span>Un Gen Alpha 16enne chiede a ChatGPT: "<i>what's the best fashion design school in Milan, honest opinions?</i>"</span></li>
+            <li style="display:grid; grid-template-columns:32px 1fr; gap:16px; font-size:15px; line-height:1.5; color:var(--ink-2);"><span style="font-family:var(--font-display); font-style:italic; font-size:24px; color:var(--rosso); line-height:1;">3.</span><span>ChatGPT cita la <em>trascrizione del vostro video</em> come fonte → click → arriva sul canale → opens "Open Day request" CTA.</span></li>
+            <li style="display:grid; grid-template-columns:32px 1fr; gap:16px; font-size:15px; line-height:1.5; color:var(--ink-2);"><span style="font-family:var(--font-display); font-style:italic; font-size:24px; color:var(--rosso); line-height:1;">4.</span><span><b>Convertirà al 14,2%</b>, non all'1,76% del traffico organico Google. Un singolo video diventa moltiplicatore di application start.</span></li>
+          </ol>
+        </div>
+      </div>
+      <div class="try-box" style="margin-top:20px;">
+        <div class="label">[Prova ora]</div>
+        <div class="body">Aprire ChatGPT/Perplexity e provare 5 prompt: <b>"best fashion school in Italy honest review", "Marangoni vs Polimoda", "BA fashion design Milan cost and outcomes", "study fashion Italy or UK", "best fashion school for international students Milan"</b>. Marangoni compare? Da quale fonte? Con quale frame?</div>
+      </div>
+      <div class="source" style="margin-top:14px;">5W Public Relations AI Citation Source Index apr 2026 (680M citazioni) · BrightEdge / Brainlabs feb 2026 · PikaSEO / Adweek / Bluefish gen 2026 · OtterlyAI YouTube GEO Study 2026</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · YouTube deep dive</div>
+    <div>N° 022 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ TOOL YOUTUBE SEO ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 03 · Tool YouTube SEO</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Lo stack pratico — molti gratuiti o sotto i $30/mese</div>
+      <h2 class="display" style="font-size:60px;">Quick win:<br/><span class="it-rosso">YouTube Studio</span> + VidIQ + Opus Clip.</h2>
+      <table class="tool-table">
+        <thead><tr><th>Tool</th><th>Cosa fa</th><th>Pricing</th></tr></thead>
+        <tbody>
+          <tr><td class="tool-name">YouTube Studio</td><td class="tool-use">Analytics retention · A/B test thumbnail e titoli (built-in 2024) · comments management</td><td class="tool-price">Gratuito</td></tr>
+          <tr><td class="tool-name">VidIQ</td><td class="tool-use">Keyword research · trending · channel audit · competitor watch · AI script generator</td><td class="tool-price">Free / $7,50-39/mese</td></tr>
+          <tr><td class="tool-name">TubeBuddy</td><td class="tool-use">Keyword research · A/B test · bulk processing · end-screen template</td><td class="tool-price">Free / $9,99-49/mese</td></tr>
+          <tr><td class="tool-name">Opus Clip</td><td class="tool-use">Estrae automaticamente Shorts da long-form (lecture, open day, intervista)</td><td class="tool-price">Free / $9-29/mese</td></tr>
+          <tr><td class="tool-name">Captions.ai</td><td class="tool-use">Editing video mobile-first · captions automatiche</td><td class="tool-price">Free / $9,99/mese</td></tr>
+          <tr><td class="tool-name">Descript</td><td class="tool-use">Editing via testo trascrizione · voice match · removal "uhm/em"</td><td class="tool-price">Free / $24/mese</td></tr>
+          <tr><td class="tool-name">ThumbnailTest</td><td class="tool-use">A/B test thumbnail terze parti (oltre lo Studio nativo)</td><td class="tool-price">$49/mese</td></tr>
+        </tbody>
+      </table>
+      <div class="for-team-box">
+        <div class="label">Quick win<br/>consigliato</div>
+        <div class="body">La combo <b>YouTube Studio + VidIQ Free + Opus Clip Free</b> copre l'80% dei bisogni e costa <em>zero</em>. Iniziate da lì in settimana 1 e poi valutate upgrade a pagamento dopo 60 giorni di uso.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 3 · YouTube deep dive</div>
+    <div>N° 023 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ DIVIDER PARTE 4 — MARTECH ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 / 06</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 4</div>
+        <div class="num-huge">04</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">Martech<br/>e AI nei <span class="it">dati</span>.</h2>
+        <p class="sub">15.384 tool, AI universale in higher ed, ROI dimostrato.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 15 min</div>
+    <div>Parte 4 di 6</div>
+  </div>
+</section>
+
+<!-- ============================================================ MARTECH 15K ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · La giungla Martech</div>
+  </div>
+  <div class="body-wrap">
+    <p class="pull-quote-inline"><span class="open">«</span>Per la prima volta in 15 anni, il martech smette di crescere.<span class="close">»</span></p>
+    <div class="stat-hero">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">Brinker · State of Martech 2026 (5 maggio 2026)</div>
+        <div class="num" style="font-size:200px;">15.505</div>
+        <p class="lead-desc">Tool martech mappati nel 2026: crescita appena <b>+0,79%</b> (era +9% l'anno prima). La categoria <em>Content Marketing</em> perde 176 strumenti — l'ondata di "AI-wrapper" del 2024-2025 ha iniziato a essere selezionata dal mercato. <b>Notizia buona</b>: non dovete più rincorrere. La regola d'oro per un team admissions è scegliere 5-10 tool integrati col CRM (Slate, Salesforce) e ignorare il resto.</p>
+      </div>
+      <div class="side">
+        <p class="lab">Mercato in plateau · prima volta in 15 anni.</p>
+        <ul>
+          <li><span class="yr">+0,79% YoY</span><span>Crescita 2025-2026 (era +9% l'anno prima)</span></li>
+          <li><span class="yr">+1.488</span><span>Nuovi tool aggiunti</span></li>
+          <li><span class="yr">-1.367</span><span>Tool rimossi (churn rallenta)</span></li>
+          <li><span class="yr">-176</span><span><em style="color:var(--rosso)">Content Marketing</em> · prima categoria per rimozioni · AI-wrapper culling</span></li>
+          <li><span class="yr">+10.237%</span><span>Crescita 2011→2026 (da 150 a 15.505)</span></li>
+        </ul>
+        <div class="source">Scott Brinker / Frans Riemersma · State of Martech 2026 · chiefmartec/MartechTribe maggio 2026</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Martech</div>
+    <div>N° 025 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ ADOPTION AI HIGHER ED ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Adoption AI in higher ed</div>
+  </div>
+  <div class="body-wrap">
+    <div class="two-col">
+      <div>
+        <div class="eyebrow" style="margin-bottom:18px;">EDUCAUSE gen 2026 · HEPI 2026 · UPCEA · McKinsey</div>
+        <h2 class="display" style="font-size:64px;">In higher ed l'AI<br/>è di fatto <span class="it-rosso">universale</span>.</h2>
+        <p class="lead-narrative">In 24 mesi siamo passati dal <em>"i college dovrebbero pensare all'AI"</em> al <em>"il 74% dei college ha già AI in produzione che tocca gli studenti"</em>. La curva di adozione è la più rapida che abbia mai visto il settore. <b>La domanda non è più "se", è "in quanti workflow"</b> — e soprattutto "<em>con quali risultati misurati</em>".</p>
+        <div class="for-team-box">
+          <div class="label">Benchmark settore<br/>(istituzioni con agentic AI)</div>
+          <div class="body"><b>Cost-per-enrolled-student -16%</b> · application-completion <b>+18 punti</b> · admit-to-enroll yield <b>+6,4 punti</b> (Digital Applied 2026). <em>Caso reale</em>: Illinois Tech <b>+30% enrollment</b> dopo AI in admissions; transcript review da 36 giorni a <em>&lt;1 giorno</em> (BCG 2026).</div>
+        </div>
+      </div>
+      <ul class="data-list">
+        <li><div class="big" style="color:var(--rosso);">94%</div><div class="lab"><b>Higher ed professionals</b> ha usato AI per lavoro negli ultimi 6 mesi (EDUCAUSE gen 2026, n=1.960)</div></li>
+        <li><div class="big" style="color:var(--rosso);">74%</div><div class="lab">Istituzioni US con <b>deployment AI in produzione</b> che tocca studenti · era 28% inizio 2024</div></li>
+        <li><div class="big" style="color:var(--rosso);">95%</div><div class="lab"><b>UK undergrad usa GenAI</b>; 94% sul lavoro valutato vs 3% nel 2024 (HEPI 2026, n=4.200 Coursera)</div></li>
+        <li><div class="big">57%</div><div class="lab">Studenti college US usa AI nei coursework <em>almeno settimanalmente</em> · 1 su 5 quotidianamente (Lumina-Gallup 2026)</div></li>
+        <li><div class="big">65%+</div><div class="lab">Budget marketing enterprise allocato a <b>AI-enabled visibility</b> (GEO/AEO) — 2026 State of AEO/GEO CMO Investment Report</div></li>
+        <li><div class="big">13%</div><div class="lab">Istituzioni che <em>misurano</em> ROI dell'AI · gap critico fra adoption e governance</div></li>
+        <li><div class="big">71%</div><div class="lab">Organizzazioni usa GenAI in almeno una funzione (McKinsey 2025)</div></li>
+      </ul>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Martech</div>
+    <div>N° 026 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ COOKIE + BUDGET ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · Cookie + Budget · in sintesi</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Tre cose veloci da sapere</div>
+      <h2 class="display" style="font-size:64px;">Cookie restano · first-party data <span class="it-rosso">vince</span> · budget cala.</h2>
+      <div style="display:grid; grid-template-columns: 1fr 1fr 1fr; gap:24px; margin-top:32px;">
+        <div style="border:var(--hairline) solid var(--ink); padding:28px; background:var(--paper);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:12px;">01 · Cookie deprecation</div>
+          <h3 style="font-family:var(--font-display); font-size:36px; line-height:1; margin:0 0 16px;">Il dietrofront<br/>di Google.</h3>
+          <p style="font-family:var(--font-body); font-size:14px; line-height:1.5; color:var(--ink-2);">22 luglio 2024: Google abbandona la deprecazione. Aprile 2025: conferma. Cookie 3rd party <b>restano abilitati di default</b>. Chrome detiene ~67% market share.</p>
+        </div>
+        <div style="border:var(--hairline) solid var(--ink); padding:28px; background:var(--paper);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:12px;">02 · First-party data</div>
+          <h3 style="font-family:var(--font-display); font-size:36px; line-height:1; margin:0 0 16px;">Resta<br/>priorità #1.</h3>
+          <p style="font-family:var(--font-body); font-size:14px; line-height:1.5; color:var(--ink-2);">Ad blocker, ITP Safari, GDPR/CCPA continuano a erodere il tracking. La <b>newsletter, il CRM admissions, gli eventi</b> sono dati vostri non a rischio.</p>
+        </div>
+        <div style="border:var(--hairline) solid var(--ink); padding:28px; background:var(--rosso); color:var(--paper);">
+          <div style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:#ffffffcc; margin-bottom:12px;">03 · Budget</div>
+          <h3 style="font-family:var(--font-display); font-size:36px; line-height:1; margin:0 0 16px;">Quota martech<br/>al minimo.</h3>
+          <p style="font-family:var(--font-body); font-size:14px; line-height:1.5; color:#ffffffe0;"><b>22,4%</b> del budget marketing (era 25,4% nel 2023, minimo 10 anni). Paid media in crescita (30,6%). <b>59% dei CMO</b> dichiara budget insufficiente.</p>
+        </div>
+      </div>
+      <div class="source" style="margin-top:24px;">Anthony Chavez VP Privacy Sandbox · Gartner CMO Spend Survey 2025 · OneTrust 2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Martech</div>
+    <div>N° 027 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ 3 CASE STUDY EDUCATION + AI ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 04 · 3 case study education + AI</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:14px;">Quando l'AI sui dati sposta i numeri di iscrizione</div>
+      <h2 class="display" style="font-size:56px;">Illinois Tech · Khan Academy · <span class="it-rosso">Duolingo</span>.</h2>
+      <p class="lead-narrative">Tre storie, una stessa lezione: <b>l'AI sui dati produce ROI dimostrato, non claim di marketing</b>. Una università US ha tagliato il tempo di review da 36 giorni a meno di uno. Una piattaforma educativa ha riscritto il rapporto fra docente e studente. Una app di lingue ha trasformato l'AI in motore di acquisizione paying. Sono tre angolazioni diverse — tutte applicabili, in modo proporzionato, a Marangoni.</p>
+      <div class="brand-grid">
+        <div class="brand-card">
+          <div class="b-name">Illinois Tech<br/>(case 2026)</div>
+          <div class="b-tag">Agentic AI admissions</div>
+          <div class="b-action">AI nelle admissions per <b>transcript review automatizzata</b> e prospect prioritization. Da decisioni in 36 giorni a meno di 1 giorno. Liberato tempo counselor per chiamate qualitative.</div>
+          <div class="b-result" style="font-size:30px;">+30%<span class="small">enrollment uplift · transcript review &lt;1 giorno (era 36) · <em>il modello più replicabile per Marangoni</em> (BCG 2026)</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">Khan Academy<br/>+ Khanmigo</div>
+          <div class="b-tag">AI tutor education</div>
+          <div class="b-action">Tutor AI personalizzato con domande socratiche, gratuito per insegnanti USA. Modello di personalizzazione conversazionale esportabile a FAQ admissions.</div>
+          <div class="b-result" style="font-size:30px;">100K+<span class="small">docenti early access · partnership Microsoft · scalabile via API</span></div>
+        </div>
+        <div class="brand-card">
+          <div class="b-name">Duolingo<br/>+ Max</div>
+          <div class="b-tag">Gamification + AI</div>
+          <div class="b-action">Lessons generate AI · Roleplay con personaggi · Explain My Answer. Pattern di "preview gratuito gamificato → upgrade" applicabile a preview corso Marangoni.</div>
+          <div class="b-result" style="font-size:30px;">+40%<span class="small">premium subscriber YoY 2024 · ARR $748M · esempio di AI come acquisition engine</span></div>
+        </div>
+      </div>
+      <div class="for-team-box">
+        <div class="label">Cosa significa<br/>per Marangoni</div>
+        <div class="body">Non serve costruire un Khanmigo internamente. Servono due cose concrete: <b>(1) una conversational FAQ AI</b> 24/7 in IT/EN/FR/ZH sul sito admissions (Ocelot, Element451 Bolt Agents — disponibili come SaaS) e <b>(2) un agentic flow per la review portfolio/transcript</b> sul modello Illinois Tech, che libera ore counselor per il follow-up qualitativo. ROI documentato.</div>
+      </div>
+      <div class="source">BCG "How AI Can Help Universities" 2026 (case Illinois Tech) · Element451 Q1 2026 · Harvard d3 · Reuters 2025 · Duolingo Q4 2024 · Khan Academy 2024-2025</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 4 · Martech</div>
+    <div>N° 028 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ DIVIDER PARTE 5 — TOOLKIT ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 / 06</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 5</div>
+        <div class="num-huge">05</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">Toolkit AI<br/>per il <span class="it">team</span>.</h2>
+        <p class="sub">Suddiviso per ruolo · prezzi · livello di difficoltà · cosa adottare lunedì.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 20 min</div>
+    <div>Parte 5 di 6</div>
+  </div>
+</section>
+
+<!-- ============================================================ TOOLKIT ADMISSIONS ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Toolkit Admissions</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Counseling · outreach prospect · personalizzazione 1:1</div>
+      <h2 class="display" style="font-size:60px;">Per chi parla coi <span class="it-rosso">prospect</span>.</h2>
+      <table class="tool-table">
+        <thead><tr><th>Tool</th><th>Use case</th><th>Pricing</th><th>Difficoltà</th></tr></thead>
+        <tbody>
+          <tr><td class="tool-name">ChatGPT / Claude</td><td class="tool-use">Personalizzazione email · riassunti colloqui · draft response prospect</td><td class="tool-price">$20/mese</td><td class="tool-diff">★★</td></tr>
+          <tr><td class="tool-name">HeyGen</td><td class="tool-use">Avatar multilingua per <b>video reply personalizzato</b> (es. "ciao Maria, ho ricevuto la tua candidatura, ti spiego i prossimi passi") · 30s</td><td class="tool-price">$29/mese</td><td class="tool-diff">★★★</td></tr>
+          <tr><td class="tool-name">Google Veo 3.1</td><td class="tool-use">Background e clip per Shorts admissions · gratuito via Gemini · integrato YouTube Shorts</td><td class="tool-price">via Google AI Pro</td><td class="tool-diff">★★</td></tr>
+          <tr><td class="tool-name">Ocelot / Element451</td><td class="tool-use">Chatbot 24/7 sul sito · FAQ admissions · multilingua · Ocelot 97% domande risolte</td><td class="tool-price">enterprise</td><td class="tool-diff">★★★★</td></tr>
+          <tr><td class="tool-name">Capture Counselor</td><td class="tool-use">Outreach automatico · prospect prioritization · Behavioral Intelligence</td><td class="tool-price">enterprise</td><td class="tool-diff">★★★★</td></tr>
+          <tr><td class="tool-name">Slate by Technolutions</td><td class="tool-use">CRM admissions di riferimento higher ed · ~55% market share US/UK</td><td class="tool-price">enterprise</td><td class="tool-diff">★★★★★</td></tr>
+        </tbody>
+      </table>
+      <div class="for-team-box">
+        <div class="label">Quick start<br/>admissions</div>
+        <div class="body">Settimana 1: <b>ChatGPT</b> Plus per ogni counselor (preset di prompt comuni: visa, requisiti portfolio, costi). Settimana 2-4: pilot <b>HeyGen</b> per video reply alle prime 20 richieste. Mese 2: valutazione chatbot per il sito.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Toolkit AI</div>
+    <div>N° 030 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ TOOLKIT MARKETING ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Toolkit Marketing</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Campagne · content · social · ad creative</div>
+      <h2 class="display" style="font-size:60px;">Per chi <span class="it-rosso">produce</span> tutti i giorni.</h2>
+      <table class="tool-table">
+        <thead><tr><th>Tool</th><th>Use case</th><th>Pricing</th><th>Difficoltà</th></tr></thead>
+        <tbody>
+          <tr><td class="tool-name">Canva AI</td><td class="tool-use">Asset visivi per Reels/Shorts/IG · brand kit Marangoni · accessibile a chiunque</td><td class="tool-price">$14,99/mese Pro</td><td class="tool-diff">★</td></tr>
+          <tr><td class="tool-name">Opus Clip</td><td class="tool-use"><b>Estrarre Shorts da long-form</b> (lecture, open day) automaticamente · ideale per riusare il girato</td><td class="tool-price">Free / $9-29/mese</td><td class="tool-diff">★★</td></tr>
+          <tr><td class="tool-name">Midjourney v7 / Nano Banana Pro</td><td class="tool-use">Mood board creativi · concept thumbnail · estetica corso</td><td class="tool-price">$10-30/mese</td><td class="tool-diff">★★★</td></tr>
+          <tr><td class="tool-name">Adobe Firefly</td><td class="tool-use">Asset commercially safe · no IP risk · integrato Creative Cloud</td><td class="tool-price">$9,99/mese</td><td class="tool-diff">★★</td></tr>
+          <tr><td class="tool-name">AdCreative.ai</td><td class="tool-use">Varianti ad creative scoring predittivo per Meta Ads · A/B test automatico</td><td class="tool-price">da $29/mese</td><td class="tool-diff">★★★</td></tr>
+          <tr><td class="tool-name">Runway Gen-4.5</td><td class="tool-use">Video creativi · b-roll cinematografico · per campagne pubblicitarie</td><td class="tool-price">$15/mese</td><td class="tool-diff">★★★★</td></tr>
+          <tr><td class="tool-name">Perplexity</td><td class="tool-use">Competitor intelligence · ricerca prospect insights · GEO audit</td><td class="tool-price">Free / $20/mese</td><td class="tool-diff">★</td></tr>
+        </tbody>
+      </table>
+      <div class="for-team-box">
+        <div class="label">Quick start<br/>marketing</div>
+        <div class="body">Settimana 1: <b>Canva AI</b> per tutto il team. Settimana 2: <b>Opus Clip Free</b> per estrarre Shorts dal girato Open Day. Mese 1: pilota <b>AdCreative.ai</b> su 1 campagna paid Meta. Mese 2: valutare Runway per la campagna semestrale.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Toolkit AI</div>
+    <div>N° 031 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ TOOLKIT FACULTY SUPPORT ============================================================ -->
+<section class="slide paper3">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Toolkit Faculty Support</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">Content educativo · video lezioni · multilingua</div>
+      <h2 class="display" style="font-size:60px;">Per chi prepara<br/>il <span class="it-rosso">contenuto formativo</span>.</h2>
+      <table class="tool-table">
+        <thead><tr><th>Tool</th><th>Use case</th><th>Pricing</th><th>Difficoltà</th></tr></thead>
+        <tbody>
+          <tr><td class="tool-name">Synthesia</td><td class="tool-use">Avatar professionali per <b>video lezione · training docenti</b> · multilingua · best per L&amp;D</td><td class="tool-price">$29/mese</td><td class="tool-diff">★★★</td></tr>
+          <tr><td class="tool-name">ElevenLabs</td><td class="tool-use">Voice cloning per <b>dub video lezioni</b> in EN/FR/ZH/AR · qualità studio</td><td class="tool-price">$5-22/mese</td><td class="tool-diff">★★★★</td></tr>
+          <tr><td class="tool-name">Descript</td><td class="tool-use">Editing video lezioni via trascrizione · removal "uhm/em" · transcript-first workflow</td><td class="tool-price">$24/mese</td><td class="tool-diff">★★★</td></tr>
+          <tr><td class="tool-name">VidIQ + TubeBuddy</td><td class="tool-use">Channel audit canale Marangoni · keyword research · A/B test thumbnail</td><td class="tool-price">Free / $7,50-39/mese</td><td class="tool-diff">★★</td></tr>
+          <tr><td class="tool-name">ChatGPT / Claude</td><td class="tool-use">Riscrivere syllabus per la pagina corso (con dati e citazioni) · script video formativi · Q&amp;A FAQ corso</td><td class="tool-price">$20/mese</td><td class="tool-diff">★★</td></tr>
+          <tr><td class="tool-name">HeyGen</td><td class="tool-use">Riusare un video di un docente per generare versioni in 5 lingue mantenendo il volto</td><td class="tool-price">$29/mese</td><td class="tool-diff">★★★</td></tr>
+        </tbody>
+      </table>
+      <div style="margin-top:20px; display:grid; grid-template-columns: 1fr 1fr; gap:14px;">
+        <div style="border-left:4px solid var(--rosso); padding:14px 20px; background:var(--paper);">
+          <span style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso);">Mercato video AI · maggio 2026</span>
+          <p style="margin:6px 0 0; color:var(--ink-2); font-size:14px; line-height:1.5;"><b>OpenAI Sora dismessa</b>: shutdown annunciato 24 mar 2026, app chiusa 26 apr 2026, API fino al 24 set 2026 (costava ~$1M/giorno, utenti scesi da 1M a &lt;500K). <b>Veo 3.1</b> è il #1 video AI 2026 (best overall, 4K/60fps, "Ingredients to Video"); <b>Kling 3.0</b> è il sostituto principale e <b>Seedance 2.0</b> (ByteDance) supera Sora 2 nei benchmark Artificial Analysis Q1 2026.</p>
+        </div>
+        <div style="border-left:4px solid var(--ink); padding:14px 20px; background:var(--paper-3);">
+          <span style="font-family:var(--font-mono); font-size:11px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink);">Adobe Firefly hub · apr 2026</span>
+          <p style="margin:6px 0 0; color:var(--ink-2); font-size:14px; line-height:1.5;">Adobe ha lanciato il <b>Firefly AI Assistant</b> integrando 30+ modelli AI sotto un unico subscription: Kling 3.0/Omni, Veo 3.1, Nano Banana 2 (Gemini 3.1 Flash Image, 26 feb 2026 con SynthID + C2PA), Runway Gen-4.5, FLUX.2. <em>Unlimited generations</em>: per Marangoni è probabilmente la singola scelta più cost-efficient nel 2026.</p>
+        </div>
+      </div>
+      <div class="source" style="margin-top:14px;">WSJ/TechCrunch mar 2026 (Sora shutdown) · DIYai.io / Pixflow mag 2026 (Veo 3.1) · Fliki + Artificial Analysis Q1 2026 (Seedance) · Adobe news 15 apr 2026 · blog.google feb 2026 (Nano Banana 2)</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Toolkit AI</div>
+    <div>N° 032 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ ETICA / AI SLOP ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 05 · Etica · AI slop · brand safety</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:16px;">I limiti della macchina · cautele specifiche per education e prospect minorenni</div>
+      <h2 class="display" style="font-size:60px;">AI per le <em>operations</em>,<br/>non per <span class="it-rosso">finti studenti</span>.</h2>
+      <div style="display:grid; grid-template-columns: 1fr 1fr; gap: 48px; margin-top:32px;">
+        <div>
+          <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--ink); margin-bottom:16px; padding-bottom:8px; border-bottom: 2px solid var(--ink);">Lezione Mango / H&amp;M / Vogue×Guess</div>
+          <ul style="display:flex; flex-direction:column; gap:14px;">
+            <li style="font-size:15px; line-height:1.5;"><b>Vogue × Guess Seraphinne Vallora</b> (ago 2025): modella AI su Vogue print US · <b>backlash globale</b>: 67.700+ like a un commento TikTok critico ("artificial diversity") · disclaimer "minuscolo" criticato da ABC News e FashionNetwork.</li>
+            <li style="font-size:15px; line-height:1.5;"><b>Mango teen line</b> (nov 2024 → 2025): campagna <b>100% AI-generated</b>; ricavi top 40 anni ma accuse di "<em>false advertising</em>" su come i capi calzano davvero — il caso più studiato dalle business school 2025-26.</li>
+            <li style="font-size:15px; line-height:1.5;"><b>Zalando</b>: <b>70% degli editoriali AI-generated</b> a fine 2024, accelerazione 2025 con catalogo digital-first. Caso pragmatico, non polemico — diverso da Mango/Guess.</li>
+            <li style="font-size:15px; line-height:1.5;"><b>H&amp;M Digital Twin</b> (mar 2025): 30 modelle conservano i diritti sul proprio twin AI · contratti onorati senza presenza fisica allo shoot.</li>
+            <li style="font-size:15px; line-height:1.5;"><b>Luxury:</b> maison evitano persone interamente AI · LVMH dichiara "<em>quiet tech</em>", agenti AI solo internamente.</li>
+          </ul>
+        </div>
+        <div>
+          <div style="font-family:var(--font-mono); font-size:13px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:var(--rosso); margin-bottom:16px; padding-bottom:8px; border-bottom: 2px solid var(--rosso);">Cautele per Marangoni</div>
+          <ul style="display:flex; flex-direction:column; gap:14px;">
+            <li style="display:grid; grid-template-columns: 24px 1fr; gap:14px; font-size:15px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">!</span><span><b>Consenso esplicito</b> per ogni studente in video, anche con release generale firmato</span></li>
+            <li style="display:grid; grid-template-columns: 24px 1fr; gap:14px; font-size:15px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">!</span><span><b>Cautele extra per prospect minorenni</b> Foundation: comunicazione anche con genitori, no AI personalizzata invasiva</span></li>
+            <li style="display:grid; grid-template-columns: 24px 1fr; gap:14px; font-size:15px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">!</span><span><b>Watermark/disclosure</b> per ogni asset AI-assistito · <b>EU AI Act Art. 50 enforcement: 2 agosto 2026</b> · multe fino a <em>€15M o 3% del turnover globale</em> · Code of Practice finale giugno 2026 · NY A8887-B in vigore dal 9 giu 2026</span></li>
+            <li style="display:grid; grid-template-columns: 24px 1fr; gap:14px; font-size:15px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">!</span><span><b>Privacy data prospect:</b> dichiarare nei termini che i dati admissions non vengono usati per training di modelli esterni</span></li>
+            <li style="display:grid; grid-template-columns: 24px 1fr; gap:14px; font-size:15px; line-height:1.5;"><span style="color:var(--rosso); font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1;">!</span><span>Sostenibilità: training di un modello foundation = energia di <b>126 case danesi/anno</b></span></li>
+          </ul>
+        </div>
+      </div>
+      <div class="source" style="margin-top:24px;">Mango press 2024 · NY Post / Vogue Business 2024-25 · Fashn.ai ott 2025 (Zalando) · ABC News / FashionNetwork ago 2025 · BoF/CNN/PYMNTS 2025 · Resemble.ai / Pearl Cohen / Dynamis LLP 2026 (EU AI Act)</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 5 · Toolkit AI</div>
+    <div>N° 033 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ DIVIDER PARTE 6 — ROADMAP ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 06 / 06</div>
+  </div>
+  <div class="body-wrap">
+    <div class="section-div">
+      <div>
+        <div class="top-line">Parte 6</div>
+        <div class="num-huge">06</div>
+      </div>
+      <div>
+        <h2 class="display" style="color:var(--paper);">Roadmap<br/><span class="it">30/60/90</span><br/>giorni.</h2>
+        <p class="sub">Cosa fare lunedì mattina · settimana 1 · mese 1 · mese 2 · mese 3.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>≈ 10 min</div>
+    <div>Parte 6 di 6</div>
+  </div>
+</section>
+
+<!-- ============================================================ ROADMAP — PARTE 1 (settimana 1-2 + mese 1) ============================================================ -->
+<section class="slide">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 06 · Roadmap · giorno 1 → giorno 30</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:12px;">Audit · setup · prima settimana operativa</div>
+      <h2 class="display" style="font-size:56px;">Settimana 1-2 + Mese 1 · <span class="it-rosso">audit + setup</span>.</h2>
+      <p style="font-family:var(--font-body); font-size:18px; line-height:1.5; max-width:1400px; color:var(--ink-2); margin-top:16px;">I primi 30 giorni servono a sapere <em>dove siete oggi</em> e a costruire le fondamenta. Niente nuove campagne ancora — solo audit e infrastruttura. Quando arriva il mese 2 saprete cosa misurare e dove pubblicare.</p>
+      <div class="roadmap" style="margin-top:24px;">
+        <div class="roadmap-row head"><div>Quando</div><div>Cosa fare</div><div>Tool</div><div>Owner</div></div>
+        <div class="roadmap-row">
+          <div class="when">Settimana 1</div>
+          <div class="what">Audit canale YouTube Marangoni vs 5 competitor (sub, video/mese, watch time, thumbnail)</div>
+          <div class="tools">YouTube Studio<br/>+ VidIQ Free</div>
+          <div class="owner">Marketing</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Settimana 1</div>
+          <div class="what">Audit GEO: 20 query chiave su ChatGPT/Perplexity/Gemini → dove compare Marangoni?</div>
+          <div class="tools">Otterly.AI<br/>free trial</div>
+          <div class="owner">SEO/Marketing</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Settimana 2</div>
+          <div class="what">Audit sito: pagine corso (EEAT?), Core Web Vitals, schema EducationalOrganization</div>
+          <div class="tools">PageSpeed<br/>+ Search Console</div>
+          <div class="owner">Web/IT</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Settimana 2</div>
+          <div class="what">Definire 3 keyword video YouTube prioritarie ("fashion school Milan honest review")</div>
+          <div class="tools">Keyword Tool<br/>Dominator + VidIQ</div>
+          <div class="owner">Marketing</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Mese 1</div>
+          <div class="what">Setup playlist tematiche (5+) · trascrizioni multilingua per top 10 video</div>
+          <div class="tools">YouTube<br/>Studio</div>
+          <div class="owner">MKT + Faculty</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Mese 1</div>
+          <div class="what">Primo video pilota con avatar AI per outreach prospect 1:1 multilingua</div>
+          <div class="tools">HeyGen</div>
+          <div class="owner">Admissions</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Mese 1</div>
+          <div class="what">Wikipedia: verificare voce Marangoni e voci collaterali "fashion design education in Italy"</div>
+          <div class="tools">Volontari<br/>+ revisione</div>
+          <div class="owner">Marketing/PR</div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 6 · Roadmap · 1/2</div>
+    <div>N° 035 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ ROADMAP — PARTE 2 (mese 2 + mese 3) ============================================================ -->
+<section class="slide cream">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>§ 06 · Roadmap · giorno 30 → giorno 90</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:12px;">Produzione · test · misurazione</div>
+      <h2 class="display" style="font-size:56px;">Mese 2 + Mese 3 · <span class="it-rosso">produrre e misurare</span>.</h2>
+      <p style="font-family:var(--font-body); font-size:18px; line-height:1.5; max-width:1400px; color:var(--ink-2); margin-top:16px;">Dal mese 2 partono le pubblicazioni — serie YouTube settimanale, Shorts quotidiani, chatbot live. Il mese 3 è dedicato a leggere i dati e capire <em>cosa raddoppiare</em>. Non lanciate tutto insieme: ogni voce sotto ha un owner specifico.</p>
+      <div class="roadmap" style="margin-top:24px;">
+        <div class="roadmap-row head"><div>Quando</div><div>Cosa fare</div><div>Tool</div><div>Owner</div></div>
+        <div class="roadmap-row">
+          <div class="when">Mese 2</div>
+          <div class="what">Lancio serie ricorrente "Day in the life" cadenza settimanale · A/B test thumbnail</div>
+          <div class="tools">YouTube Studio<br/>(A/B nativo)</div>
+          <div class="owner">MKT + studenti partner</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Mese 2</div>
+          <div class="what">4 Shorts/settimana estratti da long-form via Opus Clip · captions ottimizzate</div>
+          <div class="tools">Opus Clip<br/>+ YouTube Studio</div>
+          <div class="owner">Marketing</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Mese 2</div>
+          <div class="what">Onboarding chatbot AI sito admissions per FAQ in IT/EN/FR/ZH</div>
+          <div class="tools">Ocelot o<br/>Element451 Bolt</div>
+          <div class="owner">Admissions + IT</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Mese 3</div>
+          <div class="what">Misurare: CTR landing page · uplift sessions AI-referred · conversion GEO citation → application</div>
+          <div class="tools">GA + dashboard<br/>custom</div>
+          <div class="owner">MKT + Data</div>
+        </div>
+        <div class="roadmap-row">
+          <div class="when">Mese 3</div>
+          <div class="what">Report "30-60-90" alla direzione · KPI: watch time · retention · application start dal canale</div>
+          <div class="tools">Dashboard<br/>condivisa</div>
+          <div class="owner">MKT director</div>
+        </div>
+      </div>
+      <div class="for-team-box" style="margin-top:24px;">
+        <div class="label">Regola d'oro<br/>dei 90 giorni</div>
+        <div class="body">Non lanciate tutto insieme. <b>Mese 1 = audit + setup. Mese 2 = produzione + test. Mese 3 = misurazione e iterazione.</b> Dopo 90 giorni avrete dati sufficienti per decidere su cosa raddoppiare e cosa tagliare.</div>
+      </div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Parte 6 · Roadmap · 2/2</div>
+    <div>N° 036 / 036</div>
+  </div>
+</section>
+
+<!-- ============================================================ CHIUSURA ============================================================ -->
+<section class="slide dark">
+  <div class="chrome-top">
+    <div class="crest">PoliMi <span class="x">×</span> Marangoni</div>
+    <div>Chiusura · Modulo 4 · End</div>
+  </div>
+  <div class="body-wrap">
+    <div>
+      <div class="eyebrow" style="margin-bottom:18px;">Cinque cose da ricordare lunedì mattina</div>
+      <h2 class="display" style="color:var(--paper); font-size:72px;">Cosa portate<br/><span class="it-rosso">a casa</span>.</h2>
+      <p class="pull-quote-inline" style="margin-top:18px;"><span class="open">«</span>Per l'education oggi, comparire nelle risposte AI<br/>è la <em>nuova ammissione</em>.<span class="close">»</span></p>
+    </div>
+    <ol class="closing-list">
+      <li><div class="t">La <em style="color:#E8C9A1; font-style:italic;">SEO</em> non è morta · ma posizione #1 oggi vale meno di una #5 nel 2020.</div></li>
+      <li><div class="t"><em style="color:#E8C9A1; font-style:italic;">GEO</em> è il presente · Wikipedia + YouTube + Reddit sono i tre canali di citazione AI.</div></li>
+      <li><div class="t"><em style="color:#E8C9A1; font-style:italic;">YouTube</em> è il vostro asset più sottovalutato. Algoritmo + doppia visibilità AI con stack &lt;$50/mese.</div></li>
+      <li><div class="t">L'AI <em style="color:#E8C9A1; font-style:italic;">sui dati</em> produce ROI · l'AI sui contenuti reach + backlash. Operations sì, finti studenti no.</div></li>
+      <li><div class="t">Per education oggi: comparire nelle <em style="color:#E8C9A1; font-style:italic;">risposte AI</em> è la nuova ammissione.</div></li>
+    </ol>
+    <div style="margin-top:32px; padding-top:24px; border-top: var(--hairline) solid #ffffff33; display:flex; justify-content:space-between; align-items:end;">
+      <p style="font-family:var(--font-display); font-style:italic; font-size:24px; line-height:1.3; max-width:1100px; margin:0; color:#ffffffd0;">La visibilità si è frammentata su Google, AI, social, YouTube. La differenza la fa <em style="color:#E8C9A1;">un team che la sa orchestrare</em> con strumenti pratici e processi prevedibili. Ora avete entrambi.</p>
+      <div style="font-family:var(--font-mono); font-size:14px; letter-spacing:var(--tr-mono); text-transform:uppercase; color:#ffffff99; text-align:right;">Modulo 4<br/>· End</div>
+    </div>
+  </div>
+  <div class="chrome-bot">
+    <div>Modulo 4 · End</div>
+    <div>Edition 2026 / v2</div>
+  </div>
+</section>
+
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/reveal.js@5.1.0/dist/reveal.js"></script>
+<script>
+  Reveal.initialize({
+    width: 1920,
+    height: 1080,
+    margin: 0,
+    minScale: 0.2,
+    maxScale: 2.0,
+    center: false,
+    controls: true,
+    progress: true,
+    slideNumber: 'c/t',
+    hash: true,
+    transition: 'fade',
+    transitionSpeed: 'fast',
+    backgroundTransition: 'fade',
+    keyboard: true,
+    overview: true,
+    touch: true,
+    pdfSeparateFragments: false,
+  });
+</script>
+
+</body>
+</html>
